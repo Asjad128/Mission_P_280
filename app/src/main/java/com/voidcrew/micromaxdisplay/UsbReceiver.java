@@ -1,11 +1,9 @@
-
 package com.voidcrew.micromaxdisplay;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.Log;
 
-import java.util.ArrayList;
 import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,6 +11,8 @@ import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.BlockingQueue;
@@ -25,21 +25,23 @@ public final class UsbReceiver {
     public static final int PORT = 27183;
 
     private static final String TAG = "UsbReceiver";
+    private static final int MAX_PACKET_SIZE = 4 * 1024 * 1024;
 
-    private static final int MAX_FRAME_SIZE = 4 * 1024 * 1024;
-    private static final int HEADER_SIZE = 4;
-    private static final int H264_HEADER_SIZE = 12;
+    // PC -> tablet: length:u32 | type:u8 | flags:u8 | reserved:u16 | payload (big-endian)
+    private static final int HEADER_SIZE = 8;
+    private static final int PKT_CONFIG = 1;   // w:u16 h:u16 spsLen:u16 ppsLen:u16 | SPS | PPS
+    private static final int PKT_H264 = 2;     // one Annex-B access unit
+    private static final int PKT_JPEG = 3;     // one JPEG image
+    private static final int FLAG_KEYFRAME = 1;
 
-    private static final byte[] H264_MAGIC = {
-            'H', '2', '6', '4'
-    };
-
+    // Tablet -> PC: 16 bytes, big-endian.
     // TCH1 | action:u8 | pointerId:u8 | reserved:u16 | x:f32 | y:f32
     public static final int TOUCH_HELLO = 0;
     public static final int TOUCH_DOWN = 1;
     public static final int TOUCH_MOVE = 2;
     public static final int TOUCH_UP = 3;
     public static final int TOUCH_CANCEL = 4;
+    public static final int TOUCH_KEYFRAME = 5; // ask the PC for a fresh keyframe
 
     private static final int TOUCH_PACKET_SIZE = 16;
 
@@ -52,13 +54,14 @@ public final class UsbReceiver {
 
     public interface Listener {
         void onStatus(String status);
-        void onFrame(Bitmap frame);
+        void onFrame(Bitmap frame);                       // JPEG path
+        void onVideoConfig(int width, int height, byte[] sps, byte[] pps);
+        void onVideoPacket(byte[] accessUnit, boolean keyframe);
         void onError(String message, Exception exception);
         void onConnectionState(int state);
     }
 
     private final Listener listener;
-
     private final Object decodeLock = new Object();
 
     private volatile boolean running;
@@ -68,42 +71,27 @@ public final class UsbReceiver {
 
     private Thread receiverThread;
     private Thread decoderThread;
-
     private volatile Thread touchWriterThread;
     private volatile Socket touchSocket;
-
-    /*
-     * H.264 decoder is created and owned by MainActivity.
-     * MainActivity must attach it before starting this receiver.
-     */
-    private volatile H264Decoder h264Decoder;
 
     private final BlockingQueue<byte[]> touchQueue =
             new ArrayBlockingQueue<byte[]>(128);
 
-    // JPEG latest-frame slot.
+    // JPEG path, one-slot queue: only the newest compressed frame is kept.
     private byte[] latestJpeg;
 
     private final AtomicInteger receivedFrames = new AtomicInteger();
     private final AtomicInteger decodedFrames = new AtomicInteger();
-    private final AtomicInteger displayedFrames = new AtomicInteger();
     private final AtomicInteger replacedFrames = new AtomicInteger();
-    private final AtomicInteger staleFrames = new AtomicInteger();
-
     private final AtomicLong decodeTimeNanos = new AtomicLong();
 
-    private final BitmapFactory.Options decodeOptions =
-            new BitmapFactory.Options();
+    private final BitmapFactory.Options decodeOptions = new BitmapFactory.Options();
 
     private final Object bitmapPoolLock = new Object();
-
-    private final ArrayList<Bitmap> bitmapPool =
-            new ArrayList<Bitmap>();
-
+    private final ArrayList<Bitmap> bitmapPool = new ArrayList<Bitmap>();
     private static final int MAX_BITMAP_POOL_SIZE = 3;
 
     public UsbReceiver(Listener listener) {
-
         this.listener = listener;
 
         decodeOptions.inPreferredConfig = Bitmap.Config.RGB_565;
@@ -113,25 +101,53 @@ public final class UsbReceiver {
         decodeOptions.inTempStorage = new byte[16 * 1024];
     }
 
-    /**
-     * Attach the decoder before calling start().
-     */
-    public void setH264Decoder(H264Decoder decoder) {
-        this.h264Decoder = decoder;
+    // ----------------------------------------------------------- bitmap pool
+
+    private Bitmap acquireBitmap() {
+        synchronized (bitmapPoolLock) {
+            int size = bitmapPool.size();
+            return size == 0 ? null : bitmapPool.remove(size - 1);
+        }
     }
 
-    public synchronized void start() {
-
-        if (running) {
+    public void releaseBitmap(Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
             return;
         }
 
+        synchronized (bitmapPoolLock) {
+            if (!running || bitmapPool.size() >= MAX_BITMAP_POOL_SIZE) {
+                bitmap.recycle();
+                return;
+            }
+            bitmapPool.add(bitmap);
+        }
+    }
+
+    private void clearBitmapPool() {
+        synchronized (bitmapPoolLock) {
+            for (int i = 0; i < bitmapPool.size(); i++) {
+                Bitmap bitmap = bitmapPool.get(i);
+                if (bitmap != null && !bitmap.isRecycled()) {
+                    bitmap.recycle();
+                }
+            }
+            bitmapPool.clear();
+        }
+    }
+
+    // ------------------------------------------------------------- lifecycle
+
+    public synchronized void start() {
+        if (running) {
+            return;
+        }
         running = true;
 
         decoderThread = new Thread(new Runnable() {
             @Override
             public void run() {
-                decodeLoop();
+                jpegDecodeLoop();
             }
         }, "JpegDecoder");
 
@@ -147,7 +163,6 @@ public final class UsbReceiver {
     }
 
     public void stop() {
-
         running = false;
 
         synchronized (decodeLock) {
@@ -165,7 +180,6 @@ public final class UsbReceiver {
         synchronized (this) {
             receiver = receiverThread;
             decoder = decoderThread;
-
             receiverThread = null;
             decoderThread = null;
         }
@@ -173,144 +187,66 @@ public final class UsbReceiver {
         if (receiver != null) {
             receiver.interrupt();
         }
-
         if (decoder != null) {
             decoder.interrupt();
         }
-
         clearBitmapPool();
     }
 
-    private Bitmap acquireBitmap() {
-
-        synchronized (bitmapPoolLock) {
-
-            int size = bitmapPool.size();
-
-            if (size == 0) {
-                return null;
-            }
-
-            return bitmapPool.remove(size - 1);
-        }
-    }
-
-    public void releaseBitmap(Bitmap bitmap) {
-
-        if (bitmap == null || bitmap.isRecycled()) {
-            return;
-        }
-
-        synchronized (bitmapPoolLock) {
-
-            if (!running || bitmapPool.size() >= MAX_BITMAP_POOL_SIZE) {
-                bitmap.recycle();
-                return;
-            }
-
-            bitmapPool.add(bitmap);
-        }
-    }
-
-    private void clearBitmapPool() {
-
-        synchronized (bitmapPoolLock) {
-
-            for (int i = 0; i < bitmapPool.size(); i++) {
-
-                Bitmap bitmap = bitmapPool.get(i);
-
-                if (bitmap != null && !bitmap.isRecycled()) {
-                    bitmap.recycle();
-                }
-            }
-
-            bitmapPool.clear();
-        }
-    }
-
     private void runServer() {
-
         try {
-
             serverSocket = new ServerSocket(PORT);
-
             listener.onStatus("Listening on port " + PORT);
 
             while (running) {
-
                 listener.onConnectionState(STATE_WAITING);
                 listener.onStatus("Waiting for Windows...");
 
                 boolean wasConnected = false;
 
                 try {
-
                     clientSocket = serverSocket.accept();
                     clientSocket.setTcpNoDelay(true);
 
                     wasConnected = true;
-
                     listener.onConnectionState(STATE_CONNECTED);
                     listener.onStatus("Windows connected");
 
                     startTouchWriter(clientSocket);
-
-                    receiveFrames(clientSocket);
+                    receivePackets(clientSocket);
 
                 } catch (SocketException exception) {
-
                     if (running) {
-                        listener.onError(
-                                "Receiver socket error",
-                                exception
-                        );
+                        listener.onError("Receiver socket error", exception);
                     }
-
                 } catch (IOException exception) {
-
                     if (running) {
-                        listener.onError(
-                                "Connection error",
-                                exception
-                        );
+                        listener.onError("Connection error", exception);
                     }
-
                 } finally {
-
                     closeClient();
                 }
 
                 if (running && wasConnected) {
-
                     listener.onConnectionState(STATE_LOST);
                     listener.onStatus("Connection lost");
 
                     try {
-                        Thread.sleep(1500);
+                        Thread.sleep(1500); // let "Connection lost" be visible briefly
                     } catch (InterruptedException ignored) {
-                        Thread.currentThread().interrupt();
                     }
                 }
             }
 
         } catch (IOException exception) {
-
             if (running) {
-
                 listener.onConnectionState(STATE_ERROR);
-
-                listener.onError(
-                        "Unable to listen on port " + PORT,
-                        exception
-                );
+                listener.onError("Unable to listen on port " + PORT, exception);
             }
 
         } finally {
-
             closeClient();
             closeServer();
-
             running = false;
 
             synchronized (decodeLock) {
@@ -319,247 +255,146 @@ public final class UsbReceiver {
         }
     }
 
-    /**
-     * Reads either JPEG or H.264 packets.
-     *
-     * JPEG:
-     * [4-byte length][JPEG payload]
-     *
-     * H.264:
-     * [H264][4-byte length][4-byte sequence][Annex-B access unit]
-     */
-    private void receiveFrames(Socket socket) throws IOException {
+    // ------------------------------------------------------------- receiving
 
-        InputStream input =
-                new BufferedInputStream(socket.getInputStream());
-
-        byte[] firstFourBytes = new byte[HEADER_SIZE];
+    private void receivePackets(Socket socket) throws IOException {
+        InputStream input = new BufferedInputStream(socket.getInputStream(), 64 * 1024);
+        byte[] header = new byte[HEADER_SIZE];
 
         while (running && !socket.isClosed()) {
 
-            if (!readFully(
-                    input,
-                    firstFourBytes,
-                    0,
-                    HEADER_SIZE)) {
-
+            if (!readFully(input, header, 0, HEADER_SIZE)) {
                 return;
             }
 
-            if (isH264Magic(firstFourBytes)) {
+            int size = ((header[0] & 0xff) << 24)
+                    | ((header[1] & 0xff) << 16)
+                    | ((header[2] & 0xff) << 8)
+                    | (header[3] & 0xff);
+            int type = header[4] & 0xff;
+            int flags = header[5] & 0xff;
 
-                receiveH264AccessUnit(input);
+            if (size <= 0 || size > MAX_PACKET_SIZE) {
+                throw new IOException("Invalid packet size: " + size);
+            }
 
-            } else {
+            byte[] payload = new byte[size];
+            if (!readFully(input, payload, 0, size)) {
+                return;
+            }
 
-                receiveJpegFrame(input, firstFourBytes);
+            switch (type) {
+                case PKT_CONFIG:
+                    handleConfig(payload);
+                    break;
+
+                case PKT_H264:
+                    receivedFrames.incrementAndGet();
+                    listener.onVideoPacket(payload, (flags & FLAG_KEYFRAME) != 0);
+                    break;
+
+                case PKT_JPEG:
+                    receivedFrames.incrementAndGet();
+                    synchronized (decodeLock) {
+                        if (latestJpeg != null) {
+                            replacedFrames.incrementAndGet();
+                        }
+                        latestJpeg = payload;
+                        decodeLock.notifyAll();
+                    }
+                    break;
+
+                default:
+                    Log.w(TAG, "Unknown packet type " + type);
+                    break;
             }
         }
     }
 
-    private boolean isH264Magic(byte[] header) {
+    private void handleConfig(byte[] p) throws IOException {
+        if (p.length < 8) {
+            throw new IOException("Short config packet");
+        }
 
-        return header[0] == H264_MAGIC[0]
-                && header[1] == H264_MAGIC[1]
-                && header[2] == H264_MAGIC[2]
-                && header[3] == H264_MAGIC[3];
+        int width = ((p[0] & 0xff) << 8) | (p[1] & 0xff);
+        int height = ((p[2] & 0xff) << 8) | (p[3] & 0xff);
+        int spsLength = ((p[4] & 0xff) << 8) | (p[5] & 0xff);
+        int ppsLength = ((p[6] & 0xff) << 8) | (p[7] & 0xff);
+
+        if (8 + spsLength + ppsLength > p.length) {
+            throw new IOException("Bad config packet");
+        }
+
+        byte[] sps = Arrays.copyOfRange(p, 8, 8 + spsLength);
+        byte[] pps = Arrays.copyOfRange(p, 8 + spsLength, 8 + spsLength + ppsLength);
+
+        Log.i(TAG, "Video config " + width + "x" + height
+                + " sps=" + spsLength + " pps=" + ppsLength);
+        listener.onVideoConfig(width, height, sps, pps);
     }
+
+    // ----------------------------------------------------------------- touch
 
     /**
-     * Reads the remaining 8 bytes of the H264 header:
-     *
-     * length:u32
-     * sequence:u32
-     *
-     * Then reads one complete Annex-B access unit.
+     * Queue a normalized touch event for Windows (coordinates 0..1).
+     * Socket I/O is done by TouchWriter, never on the caller/UI thread.
      */
-    private void receiveH264AccessUnit(InputStream input)
-            throws IOException {
-
-        byte[] remainingHeader = new byte[8];
-
-        if (!readFully(
-                input,
-                remainingHeader,
-                0,
-                remainingHeader.length)) {
-
-            throw new IOException("Incomplete H.264 packet header");
-        }
-
-        int frameSize = readIntBigEndian(
-                remainingHeader,
-                0
-        );
-
-        int sequence = readIntBigEndian(
-                remainingHeader,
-                4
-        );
-
-        if (frameSize <= 0 || frameSize > MAX_FRAME_SIZE) {
-
-            throw new IOException(
-                    "Invalid H.264 access unit size: " + frameSize
-            );
-        }
-
-        H264Decoder decoder = h264Decoder;
-
-        if (decoder == null || !decoder.isRunning()) {
-
-            throw new IOException(
-                    "H.264 decoder is not running. "
-                            + "Attach and start it before starting UsbReceiver."
-            );
-        }
-
-        byte[] accessUnit = new byte[frameSize];
-
-        if (!readFully(
-                input,
-                accessUnit,
-                0,
-                frameSize)) {
-
-            throw new IOException(
-                    "Incomplete H.264 access unit. Sequence: " + sequence
-            );
-        }
-
-        /*
-         * Do not replace or discard compressed H.264 frames.
-         * Preserve their order for reference-frame decoding.
-         */
-        boolean accepted = decoder.queueAccessUnit(accessUnit);
-
-        if (!accepted && running) {
-
-            throw new IOException(
-                    "H.264 decoder rejected access unit. Sequence: "
-                            + sequence
-            );
-        }
-
-        listener.onConnectionState(STATE_STREAMING);
-    }
-
-    private void receiveJpegFrame(
-            InputStream input,
-            byte[] header) throws IOException {
-
-        int frameSize = readIntBigEndian(header, 0);
-
-        if (frameSize <= 0 || frameSize > MAX_FRAME_SIZE) {
-
-            throw new IOException(
-                    "Invalid JPEG frame size: " + frameSize
-            );
-        }
-
-        byte[] jpeg = new byte[frameSize];
-
-        if (!readFully(input, jpeg, 0, frameSize)) {
-            throw new IOException("Incomplete JPEG frame");
-        }
-
-        receivedFrames.incrementAndGet();
-
-        synchronized (decodeLock) {
-
-            if (latestJpeg != null) {
-                replacedFrames.incrementAndGet();
-            }
-
-            latestJpeg = jpeg;
-
-            decodeLock.notifyAll();
-        }
-    }
-
-    private static int readIntBigEndian(byte[] data, int offset) {
-
-        return ((data[offset] & 0xff) << 24)
-                | ((data[offset + 1] & 0xff) << 16)
-                | ((data[offset + 2] & 0xff) << 8)
-                | (data[offset + 3] & 0xff);
-    }
-
-    /**
-     * Queue a normalized touch event for Windows.
-     * Socket I/O is performed by TouchWriter, never on the UI thread.
-     */
-    public boolean sendTouchEvent(
-            int action,
-            int pointerId,
-            float normalizedX,
-            float normalizedY) {
+    public boolean sendTouchEvent(int action, int pointerId,
+                                  float normalizedX, float normalizedY) {
 
         if (action < TOUCH_DOWN || action > TOUCH_CANCEL) {
             return false;
         }
-
         if (!running || touchSocket == null || touchSocket.isClosed()) {
             return false;
         }
 
         float x = Math.max(0.0f, Math.min(1.0f, normalizedX));
         float y = Math.max(0.0f, Math.min(1.0f, normalizedY));
-
-        byte[] packet = createTouchPacket(
-                action,
-                pointerId,
-                x,
-                y
-        );
+        byte[] packet = createTouchPacket(action, pointerId, x, y);
 
         if (touchQueue.offer(packet)) {
             return true;
         }
 
+        // Never block the UI thread if the bounded queue is full.
+        // MOVE events are expendable; DOWN/UP/CANCEL transitions are not.
         if (action == TOUCH_MOVE) {
             return false;
         }
 
         byte[][] retained = new byte[touchQueue.size()][];
         int count = 0;
-
         byte[] queued;
 
         while ((queued = touchQueue.poll()) != null) {
-
-            if (queued[4] != (byte) TOUCH_MOVE
-                    && count < retained.length) {
-
+            if (queued[4] != (byte) TOUCH_MOVE && count < retained.length) {
                 retained[count++] = queued;
             }
         }
-
         for (int i = 0; i < count; i++) {
             touchQueue.offer(retained[i]);
         }
-
         return touchQueue.offer(packet);
     }
 
-    private byte[] createTouchPacket(
-            int action,
-            int pointerId,
-            float x,
-            float y) {
+    /** Ask Windows to send an IDR keyframe now (decoder start, resync, resume). */
+    public void requestKeyframe() {
+        if (!running || touchSocket == null || touchSocket.isClosed()) {
+            return;
+        }
+        touchQueue.offer(createTouchPacket(TOUCH_KEYFRAME, 0, 0.0f, 0.0f));
+    }
 
+    private byte[] createTouchPacket(int action, int pointerId, float x, float y) {
         byte[] packet = new byte[TOUCH_PACKET_SIZE];
 
         packet[0] = 'T';
         packet[1] = 'C';
         packet[2] = 'H';
         packet[3] = '1';
-
         packet[4] = (byte) action;
         packet[5] = (byte) (pointerId & 0xff);
-
-        packet[6] = 0;
-        packet[7] = 0;
 
         int xBits = Float.floatToIntBits(x);
         int yBits = Float.floatToIntBits(y);
@@ -578,303 +413,175 @@ public final class UsbReceiver {
     }
 
     private void startTouchWriter(final Socket socket) {
-
         touchQueue.clear();
         touchSocket = socket;
 
         touchWriterThread = new Thread(new Runnable() {
-
             @Override
             public void run() {
-
                 try {
-
                     OutputStream output = socket.getOutputStream();
 
-                    output.write(createTouchPacket(
-                            TOUCH_HELLO,
-                            0,
-                            0.0f,
-                            0.0f
-                    ));
-
+                    // Validates the Android -> Windows direction.
+                    output.write(createTouchPacket(TOUCH_HELLO, 0, 0.0f, 0.0f));
                     output.flush();
-
                     Log.i(TAG, "Touch channel handshake sent");
 
-                    while (running
-                            && !socket.isClosed()
-                            && touchSocket == socket) {
-
-                        byte[] packet = touchQueue.poll(
-                                500,
-                                TimeUnit.MILLISECONDS
-                        );
-
+                    while (running && !socket.isClosed() && touchSocket == socket) {
+                        byte[] packet = touchQueue.poll(500, TimeUnit.MILLISECONDS);
                         if (packet != null) {
-
                             output.write(packet);
                             output.flush();
                         }
                     }
 
                 } catch (InterruptedException ignored) {
-
                     Thread.currentThread().interrupt();
 
                 } catch (IOException exception) {
-
                     if (running && !socket.isClosed()) {
-
-                        Log.w(
-                                TAG,
-                                "Touch channel writer stopped",
-                                exception
-                        );
+                        Log.w(TAG, "Touch channel writer stopped", exception);
                     }
 
                 } finally {
-
                     if (touchSocket == socket) {
                         touchSocket = null;
                     }
                 }
             }
-
         }, "TouchWriter");
 
         touchWriterThread.start();
     }
 
     private void stopTouchWriter() {
-
         touchSocket = null;
         touchQueue.clear();
 
         Thread writer = touchWriterThread;
         touchWriterThread = null;
-
         if (writer != null) {
             writer.interrupt();
         }
     }
 
-    /**
-     * Existing JPEG decoding path.
-     */
-    private void decodeLoop() {
+    // ------------------------------------------------------------ JPEG decode
 
+    private void jpegDecodeLoop() {
         long statsStart = System.nanoTime();
 
         while (running) {
-
             byte[] jpeg;
 
             synchronized (decodeLock) {
-
                 while (latestJpeg == null && running) {
-
                     try {
                         decodeLock.wait();
-
                     } catch (InterruptedException exception) {
-
                         if (!running) {
                             return;
                         }
                     }
                 }
-
                 if (!running) {
                     return;
                 }
-
                 jpeg = latestJpeg;
                 latestJpeg = null;
             }
 
             long decodeStart = System.nanoTime();
 
-            Bitmap reusableBitmap = acquireBitmap();
+            Bitmap reusable = acquireBitmap();
             Bitmap frame = null;
 
-            if (reusableBitmap != null) {
-
-                decodeOptions.inBitmap = reusableBitmap;
-
+            if (reusable != null) {
+                decodeOptions.inBitmap = reusable;
                 try {
-
-                    frame = BitmapFactory.decodeByteArray(
-                            jpeg,
-                            0,
-                            jpeg.length,
-                            decodeOptions
-                    );
-
+                    frame = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length, decodeOptions);
                 } catch (IllegalArgumentException exception) {
-
-                    reusableBitmap.recycle();
-
+                    // Android 4.2 needs identical dimensions; fall back to a fresh bitmap.
+                    reusable.recycle();
                 } finally {
-
                     decodeOptions.inBitmap = null;
                 }
             }
 
             if (frame == null) {
-
                 decodeOptions.inBitmap = null;
-
-                frame = BitmapFactory.decodeByteArray(
-                        jpeg,
-                        0,
-                        jpeg.length,
-                        decodeOptions
-                );
+                frame = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.length, decodeOptions);
             }
 
-            long decodeDuration =
-                    System.nanoTime() - decodeStart;
-
-            decodeTimeNanos.addAndGet(decodeDuration);
+            decodeTimeNanos.addAndGet(System.nanoTime() - decodeStart);
             decodedFrames.incrementAndGet();
 
             if (frame == null) {
-
-                listener.onError(
-                        "Received malformed JPEG frame",
-                        null
-                );
-
+                listener.onError("Received malformed JPEG frame", null);
                 continue;
             }
 
             if (!running) {
-
                 if (!frame.isRecycled()) {
                     frame.recycle();
                 }
-
                 return;
             }
 
-            long callbackStart = System.nanoTime();
-
             listener.onFrame(frame);
 
-            long callbackDuration =
-                    System.nanoTime() - callbackStart;
-
-            displayedFrames.incrementAndGet();
-
             long now = System.nanoTime();
-
-            if (now - statsStart >= 2_000_000_000L) {
-
-                double seconds =
-                        (now - statsStart) / 1_000_000_000.0;
-
+            if (now - statsStart >= 2000000000L) {
+                double seconds = (now - statsStart) / 1000000000.0;
                 int rx = receivedFrames.getAndSet(0);
                 int decoded = decodedFrames.getAndSet(0);
-                int displayed = displayedFrames.getAndSet(0);
-
                 int replaced = replacedFrames.getAndSet(0);
-                int staleSkipped = staleFrames.getAndSet(0);
+                long totalDecode = decodeTimeNanos.getAndSet(0);
 
-                long totalDecode =
-                        decodeTimeNanos.getAndSet(0);
-
-                double rxFps = rx / seconds;
-                double decodeFps = decoded / seconds;
-                double displayFps = displayed / seconds;
-
-                double avgDecodeMs = decoded > 0
-                        ? (totalDecode / 1_000_000.0) / decoded
-                        : 0.0;
-
-                double callbackMs =
-                        callbackDuration / 1_000_000.0;
-
-                Log.i(TAG, String.format(
-                        Locale.US,
-                        "RX: %.1f FPS"
-                                + " | Decode: %.1f FPS"
-                                + " | Display: %.1f FPS"
-                                + " | Avg decode: %.1f ms"
-                                + " | Replaced: %d"
-                                + " | Stale skipped: %d"
-                                + " | Callback: %.2f ms"
-                                + " | Bitmap: %s",
-                        rxFps,
-                        decodeFps,
-                        displayFps,
-                        avgDecodeMs,
-                        replaced,
-                        staleSkipped,
-                        callbackMs,
-                        frame.getConfig()
-                ));
-
+                Log.i(TAG, String.format(Locale.US,
+                        "JPEG RX: %.1f FPS | Decode: %.1f FPS | Avg decode: %.1f ms | Replaced: %d",
+                        rx / seconds,
+                        decoded / seconds,
+                        decoded > 0 ? (totalDecode / 1000000.0) / decoded : 0.0,
+                        replaced));
                 statsStart = now;
             }
         }
     }
 
-    private static boolean readFully(
-            InputStream input,
-            byte[] buffer,
-            int offset,
-            int length
-    ) throws IOException {
+    // ---------------------------------------------------------------- helpers
 
-        int remaining = length;
+    private static boolean readFully(InputStream input, byte[] buffer,
+                                     int offset, int length) throws IOException {
+        int done = 0;
 
-        while (remaining > 0) {
-
-            int count = input.read(
-                    buffer,
-                    offset + (length - remaining),
-                    remaining
-            );
-
+        while (done < length) {
+            int count = input.read(buffer, offset + done, length - done);
             if (count < 0) {
                 return false;
             }
-
-            if (count == 0) {
-                continue;
-            }
-
-            remaining -= count;
+            done += count;
         }
-
         return true;
     }
 
     private synchronized void closeClient() {
-
         stopTouchWriter();
 
         if (clientSocket != null) {
-
             try {
                 clientSocket.close();
             } catch (IOException ignored) {
             }
-
             clientSocket = null;
         }
     }
 
     private synchronized void closeServer() {
-
         if (serverSocket != null) {
-
             try {
                 serverSocket.close();
             } catch (IOException ignored) {
             }
-
             serverSocket = null;
         }
     }

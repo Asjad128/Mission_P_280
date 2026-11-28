@@ -59,8 +59,8 @@ DEVICE_IDX = None
 OUTPUT_IDX = None
 
 # Frame sent to the tablet (always landscape, matches the tablet screen).
-WIDTH = 800
-HEIGHT = 480
+WIDTH = 100 * 6
+HEIGHT = 60 * 6
 
 # "auto": rotate ccw only when the captured frame is portrait. Also: "ccw", "cw", "none".
 ROTATION = "auto"
