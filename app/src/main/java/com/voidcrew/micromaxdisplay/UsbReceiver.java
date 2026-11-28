@@ -42,6 +42,12 @@ public final class UsbReceiver {
     public static final int TOUCH_UP = 3;
     public static final int TOUCH_CANCEL = 4;
     public static final int TOUCH_KEYFRAME = 5; // ask the PC for a fresh keyframe
+    public static final int TOUCH_PING = 6;     // keep-alive: lets the PC detect a dead tablet
+
+    // The PC streams continuously (it repeats frames even on a static screen),
+    // so 6 s of silence means the cable or the PC program is gone.
+    private static final int RX_TIMEOUT_MS = 6000;
+    private static final long PING_INTERVAL_MS = 1000;
 
     private static final int TOUCH_PACKET_SIZE = 16;
 
@@ -207,6 +213,7 @@ public final class UsbReceiver {
                 try {
                     clientSocket = serverSocket.accept();
                     clientSocket.setTcpNoDelay(true);
+                    clientSocket.setSoTimeout(RX_TIMEOUT_MS);
 
                     wasConnected = true;
                     listener.onConnectionState(STATE_CONNECTED);
@@ -427,11 +434,20 @@ public final class UsbReceiver {
                     output.flush();
                     Log.i(TAG, "Touch channel handshake sent");
 
+                    long lastWrite = System.currentTimeMillis();
+
                     while (running && !socket.isClosed() && touchSocket == socket) {
                         byte[] packet = touchQueue.poll(500, TimeUnit.MILLISECONDS);
+                        long now = System.currentTimeMillis();
+
                         if (packet != null) {
                             output.write(packet);
                             output.flush();
+                            lastWrite = now;
+                        } else if (now - lastWrite >= PING_INTERVAL_MS) {
+                            output.write(createTouchPacket(TOUCH_PING, 0, 0.0f, 0.0f));
+                            output.flush();
+                            lastWrite = now;
                         }
                     }
 
