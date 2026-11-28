@@ -1,0 +1,1101 @@
+
+=== 2026-11-28 20:55:16 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Touch channel ready: Android handshake received.
+H.264 encoder: libx264
+Capture 29.5 | Encode 21.5 | Sent 21.5 FPS | Prep 6.6 ms | Encode 10.9 ms | Send 0.3 ms | 0.48 Mbit/s | Skipped 0
+Gesture: Click
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 12.9 ms | Encode 19.4 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 19.4 ms | Send 0.3 ms | 0.49 Mbit/s | Skipped 0
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.6 ms | Encode 18.5 ms | Send 0.3 ms | 0.27 Mbit/s | Skipped 0
+Capture 30.2 | Encode 30.7 | Sent 30.7 FPS | Prep 12.6 ms | Encode 18.6 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.9 ms | Encode 17.9 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.2 ms | Encode 17.5 ms | Send 0.4 ms | 0.30 Mbit/s | Skipped 0
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 13.2 ms | Encode 18.8 ms | Send 0.5 ms | 0.84 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 11.8 ms | Encode 16.7 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 4.8 ms | Encode 6.8 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.5 | Encode 30.5 | Sent 30.5 FPS | Prep 12.4 ms | Encode 18.5 ms | Send 0.4 ms | 0.28 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 11.8 ms | Encode 18.8 ms | Send 0.4 ms | 1.99 Mbit/s | Skipped 0
+Capture 29.8 | Encode 29.8 | Sent 29.8 FPS | Prep 9.4 ms | Encode 12.1 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.3 | Encode 29.8 | Sent 29.8 FPS | Prep 9.5 ms | Encode 12.1 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.6 ms | Encode 6.0 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 29.8 | Encode 29.8 | Sent 29.8 FPS | Prep 4.7 ms | Encode 6.1 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 29.8 | Encode 30.3 | Sent 30.3 FPS | Prep 9.1 ms | Encode 12.5 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 0
+Capture 29.8 | Encode 30.3 | Sent 30.3 FPS | Prep 12.0 ms | Encode 17.2 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 0
+Capture 29.8 | Encode 30.3 | Sent 30.3 FPS | Prep 12.4 ms | Encode 18.1 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Capture 29.6 | Encode 30.1 | Sent 30.1 FPS | Prep 13.0 ms | Encode 23.1 ms | Send 0.4 ms | 1.72 Mbit/s | Skipped 0
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 12.7 ms | Encode 24.5 ms | Send 0.3 ms | 3.32 Mbit/s | Skipped 0
+Capture 30.3 | Encode 30.3 | Sent 30.3 FPS | Prep 12.7 ms | Encode 24.6 ms | Send 0.3 ms | 3.11 Mbit/s | Skipped 0
+Capture 30.4 | Encode 29.9 | Sent 29.9 FPS | Prep 11.8 ms | Encode 20.5 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 11.2 ms | Encode 13.7 ms | Send 0.2 ms | 1.05 Mbit/s | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 9.0 ms | Encode 15.4 ms | Send 0.3 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.7 ms | Encode 23.8 ms | Send 0.3 ms | 2.46 Mbit/s | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Right click
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 10.8 ms | Encode 18.3 ms | Send 0.4 ms | 1.29 Mbit/s | Skipped 0
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.2 ms | Encode 20.4 ms | Send 0.5 ms | 1.04 Mbit/s | Skipped 0
+
+=== 2026-11-28 21:18:26 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-28 21:21:39 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 30.0 | Encode 9.0 | Sent 9.0 FPS | Prep 6.7 ms | Encode 11.0 ms | Send 0.2 ms | 0.00 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Touch channel ready: Android handshake received.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.4 ms | Encode 21.5 ms | Send 0.4 ms | 2.07 Mbit/s | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.9 ms | Encode 7.6 ms | Send 0.2 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 6.8 ms | Send 0.2 ms | 1.04 Mbit/s | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Touch channel ready: Android handshake received.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.5 ms | Encode 7.2 ms | Send 0.2 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.6 ms | Encode 8.3 ms | Send 0.2 ms | 1.04 Mbit/s | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Gesture: Cancelled
+Sender stopped.
+
+=== 2026-11-28 21:26:34 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-28 21:26:59 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-28 21:27:20 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+
+=== 2026-11-28 21:27:20 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-28 21:27:41 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+H.264 encoder: libx264
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Capture 26.0 | Encode 10.0 | Sent 10.0 FPS | Prep 6.2 ms | Encode 12.5 ms | Send 0.3 ms | 1.83 Mbit/s | Skipped 1
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.7 ms | Encode 9.7 ms | Send 0.2 ms | 0.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 11.2 ms | Encode 19.6 ms | Send 0.3 ms | 1.84 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Gesture: Drag
+Gesture: Drag end
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Gesture: Click
+Android receiver connected.
+Gesture: Click
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 6.4 ms | Encode 12.8 ms | Send 0.3 ms | 3.27 Mbit/s | Skipped 0
+Touch reader started.
+H.264 encoder: libx264
+Gesture: Click
+Gesture: Click
+Gesture: Right click
+Gesture: Right click
+Gesture: Right click
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Gesture: Click
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 14.0 ms | Encode 24.7 ms | Send 0.3 ms | 2.72 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 9.3 ms | Encode 15.9 ms | Send 0.3 ms | 2.09 Mbit/s | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 13.7 ms | Encode 24.1 ms | Send 0.3 ms | 2.29 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 13.7 ms | Encode 23.5 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.6 ms | Encode 23.5 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 13.4 ms | Encode 23.6 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.6 ms | Encode 23.7 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 29.3 | Encode 29.8 | Sent 29.8 FPS | Prep 13.6 ms | Encode 24.9 ms | Send 0.4 ms | 2.49 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 27.5 | Encode 28.0 | Sent 28.0 FPS | Prep 13.7 ms | Encode 23.5 ms | Send 0.4 ms | 1.08 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.8 ms | Encode 23.5 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 21.7 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.8 ms | Encode 20.3 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.7 ms | Encode 18.2 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.1 ms | Encode 22.1 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.5 ms | Encode 11.3 ms | Send 0.3 ms | 3.74 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.5 ms | Encode 9.3 ms | Send 0.2 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 7.8 ms | Send 0.3 ms | 1.40 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Connection to the tablet lost.Touch reader stopped.
+Capture 30.5 | Encode 0.0 | Sent 0.0 FPS | Prep 13.0 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.9 ms | Encode 24.9 ms | Send 0.4 ms | 2.73 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 5.0 | Sent 5.0 FPS | Prep 12.8 ms | Encode 27.2 ms | Send 0.4 ms | 0.92 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.8 ms | Encode 22.6 ms | Send 0.4 ms | 2.73 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Connection to the tablet lost.Touch reader stopped.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.9 | Encode 2.0 | Sent 2.0 FPS | Prep 13.1 ms | Encode 25.6 ms | Send 0.5 ms | 0.43 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 13.0 ms | Encode 23.3 ms | Send 0.4 ms | 2.06 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 30.0 | Encode 0.0 | Sent 0.0 FPS | Prep 13.1 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 28.3 | Encode 28.8 | Sent 28.8 FPS | Prep 13.5 ms | Encode 23.3 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+
+=== 2026-11-28 21:50:59 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Touch channel ready: Android handshake received.
+Capture 26.5 | Encode 0.0 | Sent 0.0 FPS | Prep 10.3 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+H.264 encoder: libx264
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264Touch channel ready: Android handshake received.
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.9 ms | Encode 24.9 ms | Send 0.4 ms | 1.82 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.0 ms | Encode 18.5 ms | Send 0.4 ms | 1.03 Mbit/s | Skipped 0
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 12.7 ms | Encode 23.1 ms | Send 0.3 ms | 1.11 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 11.9 ms | Encode 16.5 ms | Send 0.4 ms | 0.60 Mbit/s | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 10.0 ms | Encode 14.0 ms | Send 0.3 ms | 0.32 Mbit/s | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-28 22:00:20 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+USB forwarding ready.
+Sender stopped.
+Sender stopped.
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1794, in <module>
+    main()
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1722, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1572, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1366, 768) Rot:0 Primary:True
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1794, in <module>
+    main()
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1722, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1572, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1366, 768) Rot:0 Primary:True
+
+=== 2026-11-28 22:00:56 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+
+=== 2026-11-28 22:00:56 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Sender stopped.
+USB forwarding ready.
+Sender stopped.
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1794, in <module>
+    main()
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1722, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1572, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1024, 768) Rot:0 Primary:True
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1794, in <module>
+    main()
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1722, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1572, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1024, 768) Rot:0 Primary:True
+
+=== 2026-11-28 22:01:07 sender started ===
+Windows timer resolution: 1 ms
+
+=== 2026-11-28 22:01:07 sender started ===
+Windows timer resolution: 1 ms
+Process priority: high
+Process priority: high
+Power throttling (EcoQoS): disabled
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Sender stopped.
+Traceback (most recent call last):
+USB forwarding ready.
+Sender stopped.
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1794, in <module>
+    main()
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1722, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1572, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1024, 768) Rot:0 Primary:True
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1794, in <module>
+    main()
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1722, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 1572, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1024, 768) Rot:0 Primary:True
+
+=== 2026-11-28 22:02:32 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+
+=== 2026-11-28 22:02:32 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Android receiver connected.
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+H.264 encoder: libx264
+Capture 28.4 | Encode 12.9 | Sent 12.9 FPS | Prep 12.9 ms | Encode 25.4 ms | Send 0.4 ms | 2.05 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 31.0 | Encode 30.0 | Sent 30.0 FPS | Prep 14.2 ms | Encode 24.2 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 1
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.1 ms | Encode 22.7 ms | Send 0.3 ms | 2.07 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.4 ms | Encode 22.4 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.6 ms | Encode 20.6 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.8 ms | Encode 23.0 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.0 ms | Encode 23.4 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.5 | Encode 16.5 | Sent 16.5 FPS | Prep 12.6 ms | Encode 24.2 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.8 | Encode 30.3 | Sent 30.3 FPS | Prep 12.8 ms | Encode 24.3 ms | Send 0.3 ms | 2.06 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Capture 29.9 | Encode 9.5 | Sent 9.5 FPS | Prep 13.5 ms | Encode 25.7 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 10.2 ms | Encode 18.7 ms | Send 0.4 ms | 1.43 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 17.5 | Sent 17.5 FPS | Prep 13.0 ms | Encode 23.7 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 11.2 ms | Encode 20.8 ms | Send 0.4 ms | 1.12 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 22.7 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.3 ms | Encode 23.3 ms | Send 0.3 ms | 2.07 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.7 ms | Encode 24.3 ms | Send 0.3 ms | 1.05 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 30.1 | Encode 30.1 | Sent 30.1 FPS | Prep 12.8 ms | Encode 24.3 ms | Send 0.3 ms | 2.15 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 29.9 | Encode 15.0 | Sent 15.0 FPS | Prep 12.9 ms | Encode 24.5 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 30.0 | Encode 0.0 | Sent 0.0 FPS | Prep 13.0 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-28 22:07:10 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Capture 30.0 | Encode 0.5 | Sent 0.5 FPS | Prep 12.9 ms | Encode 24.4 ms | Send 0.4 ms | 0.00 Mbit/s | Skipped 0
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.5 ms | Encode 22.4 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+
+=== 2026-11-28 22:07:34 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.7 ms | Encode 23.2 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.4 ms | Encode 23.3 ms | Send 0.3 ms | 2.07 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.9 ms | Encode 22.1 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+
+=== 2026-11-28 22:08:14 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+adb forward failed: Command '['F:\\platform-tools\\adb.exe', 'forward', 'tcp:27183', 'tcp:27183']' returned non-zero exit status 1.
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x0000015C744DB380>
+Traceback (most recent call last):
+
+=== 2026-11-28 23:04:28 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Capture 29.0 | Encode 25.0 | Sent 25.0 FPS | Prep 5.2 ms | Encode 9.9 ms | Send 0.2 ms | 3.91 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.6 ms | Encode 7.2 ms | Send 0.2 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.8 ms | Encode 8.1 ms | Send 0.2 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 6.4 ms | Encode 9.5 ms | Send 0.2 ms | 0.71 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.2 ms | Encode 15.5 ms | Send 0.3 ms | 0.28 Mbit/s | Skipped 1
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 9.6 ms | Encode 15.4 ms | Send 0.3 ms | 0.53 Mbit/s | Skipped 0
+Capture 29.5 | Encode 29.0 | Sent 29.0 FPS | Prep 8.9 ms | Encode 13.2 ms | Send 0.2 ms | 0.30 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 20.6 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 4.6 ms | Encode 6.2 ms | Send 0.2 ms | 0.28 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.1 ms | Encode 6.9 ms | Send 0.2 ms | 0.06 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.5 ms | Encode 6.5 ms | Send 0.2 ms | 0.06 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.3 ms | Encode 5.5 ms | Send 0.2 ms | 0.06 Mbit/s | Skipped 0
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.5 ms | Encode 9.2 ms | Send 0.2 ms | 0.08 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 9.0 ms | Encode 12.5 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 1
+Capture 30.5 | Encode 29.5 | Sent 29.5 FPS | Prep 7.7 ms | Encode 10.9 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 1
+Capture 30.5 | Encode 29.5 | Sent 29.5 FPS | Prep 8.0 ms | Encode 10.9 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.9 ms | Encode 14.6 ms | Send 0.3 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.9 ms | Encode 16.3 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.2 ms | Encode 6.7 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.0 ms | Encode 6.4 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.2 ms | Encode 6.7 ms | Send 0.2 ms | 0.30 Mbit/s | Skipped 0
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.7 ms | Encode 7.9 ms | Send 0.2 ms | 0.27 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 5.5 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.4 ms | Encode 6.8 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.4 ms | Encode 6.9 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.0 ms | Encode 6.3 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 4.8 ms | Encode 6.0 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.5 ms | Encode 5.6 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.0 ms | Encode 6.4 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.4 ms | Encode 7.5 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 4.4 ms | Encode 5.4 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.5 ms | Encode 5.6 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.8 ms | Encode 6.1 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 5.5 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 5.5 ms | Encode 6.9 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.8 ms | Encode 7.4 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.5 ms | Encode 7.1 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.9 ms | Encode 6.2 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 29.0 | Encode 28.5 | Sent 28.5 FPS | Prep 6.7 ms | Encode 7.5 ms | Send 0.2 ms | 0.31 Mbit/s | Skipped 1
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x0000020C6D05B380>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x0000020C6D05B380>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.5 ms | Encode 7.4 ms | Send 0.2 ms | 0.29 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 10.1 ms | Encode 14.4 ms | Send 0.3 ms | 0.28 Mbit/s | Skipped 0
+Capture 30.5 | Encode 29.5 | Sent 29.5 FPS | Prep 12.1 ms | Encode 16.6 ms | Send 0.4 ms | 0.83 Mbit/s | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.3 ms | Encode 17.3 ms | Send 0.4 ms | 0.29 Mbit/s | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.5 ms | Encode 17.8 ms | Send 0.4 ms | 0.56 Mbit/s | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-28 23:49:36 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Touch channel ready: Android handshake received.
+Capture 27.5 | Encode 0.0 | Sent 0.0 FPS | Prep 12.4 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+H.264 encoder: libx264
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Touch channel ready: Android handshake received.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.3 ms | Encode 15.7 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.5 ms | Encode 22.9 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.4 ms | Encode 15.7 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 11.1 ms | Encode 19.3 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.5 ms | Encode 15.1 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.5 ms | Encode 14.8 ms | Send 0.3 ms | 1.03 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.3 ms | Encode 24.4 ms | Send 0.4 ms | 2.97 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.1 ms | Encode 23.7 ms | Send 0.4 ms | 2.36 Mbit/s | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.8 ms | Encode 23.1 ms | Send 0.3 ms | 1.09 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.0 ms | Encode 21.2 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 12.8 ms | Encode 23.9 ms | Send 0.4 ms | 3.67 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.6 ms | Encode 23.1 ms | Send 0.4 ms | 3.36 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.5 ms | Encode 19.2 ms | Send 0.4 ms | 1.42 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.4 ms | Encode 18.3 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 24.0 ms | Send 0.4 ms | 2.19 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.8 ms | Encode 22.6 ms | Send 0.3 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.0 ms | Encode 20.9 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 10.6 ms | Encode 17.3 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.0 ms | Encode 18.7 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.5 ms | Encode 23.4 ms | Send 0.4 ms | 3.13 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 11.1 ms | Encode 18.5 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 11.5 ms | Encode 18.8 ms | Send 0.4 ms | 1.43 Mbit/s | Skipped 0
+Capture 29.8 | Encode 29.3 | Sent 29.3 FPS | Prep 13.0 ms | Encode 23.8 ms | Send 0.4 ms | 1.96 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 12.5 ms | Encode 22.5 ms | Send 0.3 ms | 1.32 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.4 ms | Encode 17.8 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.0 ms | Encode 21.0 ms | Send 0.5 ms | 1.43 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.7 ms | Encode 18.4 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 13.0 ms | Encode 24.4 ms | Send 0.4 ms | 2.60 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.6 ms | Encode 19.0 ms | Send 0.3 ms | 1.32 Mbit/s | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 9.8 ms | Encode 17.5 ms | Send 0.4 ms | 1.05 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.4 ms | Encode 20.2 ms | Send 0.3 ms | 1.04 Mbit/s | Skipped 0
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 11.9 ms | Encode 20.6 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 23.7 ms | Send 0.4 ms | 1.75 Mbit/s | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 13.0 ms | Encode 25.1 ms | Send 0.4 ms | 3.50 Mbit/s | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.

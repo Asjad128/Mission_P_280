@@ -1,0 +1,505 @@
+"""
+P280 Display - tray launcher
+============================
+Runs sender.py in the background (no console window) and gives you a tray
+icon to start/stop it, see what it is doing, and change the common settings.
+
+    pythonw tray.py        no console window
+    python tray.py         same, with a console
+
+Needs:  pip install pystray pillow
+Icon colours:  grey = stopped | yellow = waiting | blue = connected |
+               green = streaming | orange = reconnecting | red = error
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+from collections import deque
+
+APP_NAME = "P280 Display"
+HERE = os.path.dirname(os.path.abspath(__file__))
+SENDER = os.path.join(HERE, "sender.py")
+CONFIG = os.path.join(HERE, "sender_config.json")
+LOG = os.path.join(HERE, "sender.log")
+LOG_MAX_BYTES = 2 * 1024 * 1024
+
+# --------------------------------------------------------------------------
+# States
+# --------------------------------------------------------------------------
+
+STOPPED, STARTING, WAITING_TABLET, WAITING_APP, CONNECTED, STREAMING, \
+    RECONNECTING, ERROR = range(8)
+
+STATE_TEXT = {
+    STOPPED: "Stopped",
+    STARTING: "Starting...",
+    WAITING_TABLET: "Waiting for the tablet (plug in USB)",
+    WAITING_APP: "Open the app on the tablet",
+    CONNECTED: "Connected",
+    STREAMING: "Streaming",
+    RECONNECTING: "Reconnecting...",
+    ERROR: "Error",
+}
+
+STATE_COLOR = {
+    STOPPED: (130, 130, 130, 255),
+    STARTING: (230, 190, 40, 255),
+    WAITING_TABLET: (230, 190, 40, 255),
+    WAITING_APP: (230, 190, 40, 255),
+    CONNECTED: (60, 140, 230, 255),
+    STREAMING: (60, 200, 90, 255),
+    RECONNECTING: (240, 140, 40, 255),
+    ERROR: (220, 60, 60, 255),
+}
+
+# First matching rule wins. These match what sender.py prints.
+RULES = [
+    (re.compile(r"Waiting for the tablet"), WAITING_TABLET),
+    (re.compile(r"Waiting for Android receiver"), WAITING_APP),
+    (re.compile(r"Android receiver connected"), CONNECTED),
+    (re.compile(r"Connection to the tablet lost|Transmission interrupted|"
+                r"Tablet stopped responding|Touch reader stopped|No frames for"),
+     RECONNECTING),
+    (re.compile(r"Stream error|capture error|Traceback|RuntimeError|"
+                r"No H\.264 encoder|Could not (read|uniquely)", re.I), ERROR),
+]
+STATS = re.compile(r"Sent\s+([\d.]+)\s+FPS")
+
+
+def parse_line(line):
+    """Returns (state or None, fps or None) for one line of sender output."""
+    match = STATS.search(line)
+    if match:
+        return None, float(match.group(1))
+    for pattern, state in RULES:
+        if pattern.search(line):
+            return state, None
+    return None, None
+
+
+# --------------------------------------------------------------------------
+# The sender process
+# --------------------------------------------------------------------------
+
+def sender_python():
+    """The sender needs python.exe (console subsystem) so its output can be read,
+    even when this launcher itself runs under pythonw.exe."""
+    exe = sys.executable
+    if os.name == "nt":
+        folder, name = os.path.split(exe)
+        if name.lower() == "pythonw.exe":
+            candidate = os.path.join(folder, "python.exe")
+            if os.path.isfile(candidate):
+                return candidate
+    return exe
+
+
+def rotate_log():
+    try:
+        if os.path.getsize(LOG) > LOG_MAX_BYTES:
+            os.replace(LOG, LOG + ".old")
+    except OSError:
+        pass
+
+
+class SenderProcess:
+
+    def __init__(self, on_change, sender_path=None, python=None):
+        self.on_change = on_change
+        self.sender_path = sender_path or SENDER
+        self.python = python or sender_python()
+        self.lock = threading.RLock()
+        self.proc = None
+        self.state = STOPPED
+        self.fps = 0.0
+        self.detail = ""
+        self.stopping = False
+        self.tail = deque(maxlen=6)
+        self.stats_lines = 0
+
+    @property
+    def running(self):
+        proc = self.proc
+        return proc is not None and proc.poll() is None
+
+    # ---- state ----
+
+    def _set(self, state=None, fps=None, detail=None):
+        with self.lock:
+            changed = False
+            if state is not None and state != self.state:
+                self.state = state
+                changed = True
+            if fps is not None and round(fps) != round(self.fps):
+                changed = True
+            if fps is not None:
+                self.fps = fps
+            if detail is not None:
+                self.detail = detail
+        if changed:
+            self.on_change(self.state, self.status_text())
+
+    def status_text(self):
+        text = STATE_TEXT[self.state]
+        if self.state == STREAMING:
+            text += f" - {self.fps:.0f} FPS"
+        if self.state == ERROR and self.detail:
+            text += f": {self.detail}"
+        return text[:90]
+
+    # ---- lifecycle ----
+
+    def start(self):
+        with self.lock:
+            if self.running:
+                return
+            self.stopping = False
+            self.fps = 0.0
+            self.detail = ""
+            self.tail.clear()
+            self.stats_lines = 0
+
+        env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
+        flags = 0x08000000 if os.name == "nt" else 0       # CREATE_NO_WINDOW
+        rotate_log()
+
+        self._set(STARTING)
+        try:
+            proc = subprocess.Popen(
+                [self.python, "-u", self.sender_path, "--control-stdin"],
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                cwd=os.path.dirname(self.sender_path), env=env, creationflags=flags,
+                text=True, encoding="utf-8", errors="replace", bufsize=1)
+        except OSError as error:
+            self._set(ERROR, detail=str(error))
+            return
+
+        with self.lock:
+            self.proc = proc
+        threading.Thread(target=self._read_output, args=(proc,), daemon=True,
+                         name="SenderOutput").start()
+
+    def stop(self):
+        with self.lock:
+            proc = self.proc
+            self.stopping = True
+        if proc is None or proc.poll() is not None:
+            self._set(STOPPED)
+            return
+
+        try:                                   # graceful: the sender cleans up after itself
+            proc.stdin.write("quit\n")
+            proc.stdin.flush()
+            proc.stdin.close()
+        except (OSError, ValueError):
+            pass
+        try:
+            proc.wait(timeout=8)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(3)
+
+    def restart(self):
+        self.stop()
+        time.sleep(0.3)
+        self.start()
+
+    # ---- output ----
+
+    def _read_output(self, proc):
+        try:
+            with open(LOG, "a", encoding="utf-8") as log:
+                log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} sender started ===\n")
+                for raw in proc.stdout:
+                    line = raw.rstrip()
+                    if not line:
+                        continue
+                    self.tail.append(line)
+                    state, fps = parse_line(line)
+
+                    if fps is not None:
+                        self.stats_lines += 1
+                        if self.stats_lines % 15 == 1:             # keep the log small
+                            log.write(line + "\n")
+                    else:
+                        log.write(line + "\n")
+                    log.flush()
+
+                    if fps is not None:
+                        if fps >= 1.0:
+                            self._set(STREAMING, fps=fps)
+                        elif self.state == STREAMING:
+                            self._set(CONNECTED, fps=0.0)
+                    elif state is not None:
+                        self._set(state, detail=line[:70] if state == ERROR else None)
+        except (OSError, ValueError):
+            pass
+
+        code = proc.wait()
+        with self.lock:
+            requested = self.stopping
+            last = self.tail[-1] if self.tail else ""
+        if requested or code == 0:
+            self._set(STOPPED, fps=0.0)
+        else:
+            self._set(ERROR, fps=0.0, detail=(last or f"exit code {code}")[:70])
+
+
+# --------------------------------------------------------------------------
+# Settings (shared with sender.py through sender_config.json)
+# --------------------------------------------------------------------------
+
+DEFAULTS = {"fps": 30, "crf": 23, "cursor": True, "cursor_scale": 1.5,
+            "natural_scroll": True, "boost": False, "capture_mode": "video"}
+
+QUALITY_PRESETS = [
+    ("Light  (24 FPS)", {"fps": 24, "crf": 26}),
+    ("Balanced  (30 FPS)", {"fps": 30, "crf": 23}),
+    ("Sharp  (30 FPS)", {"fps": 30, "crf": 19}),
+    ("Fast  (60 FPS)", {"fps": 60, "crf": 23}),
+]
+POINTER_SIZES = [("Small", 1.0), ("Normal", 1.5), ("Large", 2.0)]
+
+
+def read_config():
+    try:
+        with open(CONFIG, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def setting(key):
+    return read_config().get(key, DEFAULTS[key])
+
+
+def update_config(changes):
+    data = read_config()
+    data.update(changes)
+    with open(CONFIG, "w", encoding="utf-8") as handle:
+        json.dump(data, handle, indent=2)
+
+
+# --------------------------------------------------------------------------
+# Windows integration
+# --------------------------------------------------------------------------
+
+RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
+RUN_NAME = "P280Display"
+
+
+def pythonw_path():
+    folder, name = os.path.split(sys.executable)
+    if name.lower() == "python.exe":
+        candidate = os.path.join(folder, "pythonw.exe")
+        if os.path.isfile(candidate):
+            return candidate
+    return sys.executable
+
+
+def autostart_enabled():
+    if os.name != "nt":
+        return False
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY) as key:
+            winreg.QueryValueEx(key, RUN_NAME)
+            return True
+    except OSError:
+        return False
+
+
+def set_autostart(enabled):
+    if os.name != "nt":
+        return
+    import winreg
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+        if enabled:
+            command = f'"{pythonw_path()}" "{os.path.abspath(__file__)}"'
+            winreg.SetValueEx(key, RUN_NAME, 0, winreg.REG_SZ, command)
+        else:
+            try:
+                winreg.DeleteValue(key, RUN_NAME)
+            except OSError:
+                pass
+
+
+def already_running():
+    """Two launchers would fight over the same USB port. A named mutex stops that."""
+    if os.name != "nt":
+        return False
+    import ctypes
+    ctypes.windll.kernel32.CreateMutexW(None, False, "Local\\P280DisplayTray")
+    return ctypes.windll.kernel32.GetLastError() == 183       # ERROR_ALREADY_EXISTS
+
+
+def open_file(path):
+    try:
+        if os.name == "nt":
+            os.startfile(path)
+        else:
+            subprocess.Popen(["xdg-open", path])
+    except OSError:
+        pass
+
+
+# --------------------------------------------------------------------------
+# Tray
+# --------------------------------------------------------------------------
+
+def make_icon(state):
+    from PIL import Image, ImageDraw
+    image = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((5, 11, 59, 53), radius=7, fill=(35, 35, 35, 255),
+                           outline=(235, 235, 235, 255), width=3)
+    draw.rounded_rectangle((12, 18, 52, 46), radius=3, fill=STATE_COLOR[state])
+    return image
+
+
+class TrayApp:
+
+    def __init__(self):
+        self.sender = SenderProcess(self._on_sender_change)
+        self.icon = None
+        self.pystray = None
+        self.notified_error = False
+
+    # ---- helpers ----
+
+    def _async(self, function):
+        threading.Thread(target=function, daemon=True).start()
+
+    def _on_sender_change(self, state, text):
+        icon = self.icon
+        if icon is None:
+            return
+        try:
+            icon.icon = make_icon(state)
+            icon.title = f"{APP_NAME} - {text}"[:120]
+            icon.update_menu()
+            if state == ERROR and not self.notified_error:
+                self.notified_error = True
+                icon.notify(text, APP_NAME)
+            elif state != ERROR:
+                self.notified_error = False
+        except Exception:
+            pass
+
+    def _apply(self, changes):
+        """Save settings; if streaming, restart so they take effect."""
+        update_config(changes)
+        if self.sender.running:
+            self._async(self.sender.restart)
+        else:
+            self._on_sender_change(self.sender.state, self.sender.status_text())
+
+    def _toggle_stream(self):
+        self._async(self.sender.stop if self.sender.running else self.sender.start)
+
+    def _quit(self):
+        def work():
+            self.sender.stop()
+            if self.icon is not None:
+                self.icon.stop()
+        self._async(work)
+
+    def _open_settings(self):
+        if not os.path.exists(CONFIG):
+            update_config(dict(DEFAULTS))
+        open_file(CONFIG)
+
+    def _open_log(self):
+        if os.path.exists(LOG):
+            open_file(LOG)
+
+    def _toggle_autostart(self):
+        try:
+            set_autostart(not autostart_enabled())
+        except OSError:
+            pass
+
+    # ---- menu ----
+
+    def build_menu(self):
+        Item, Menu = self.pystray.MenuItem, self.pystray.Menu
+
+        # pystray only accepts actions with 0-2 positional arguments, so lambdas with
+        # default arguments (v=v) are rejected. These factories avoid that.
+        def apply_action(values):
+            return lambda icon, item: self._apply(values)
+
+        def quality_checked(values):
+            return lambda item: (setting("fps") == values["fps"]
+                                 and setting("crf") == values["crf"])
+
+        def size_checked(value):
+            return lambda item: abs(float(setting("cursor_scale")) - value) < 0.01
+
+        quality_items = [
+            Item(name, apply_action(values), checked=quality_checked(values), radio=True)
+            for name, values in QUALITY_PRESETS
+        ]
+        pointer_items = [
+            Item(name, apply_action({"cursor_scale": value}),
+                 checked=size_checked(value), radio=True)
+            for name, value in POINTER_SIZES
+        ]
+
+        return Menu(
+            Item(lambda item: self.sender.status_text(), None, enabled=False),
+            Item(lambda item: "Stop streaming" if self.sender.running else "Start streaming",
+                 lambda icon, item: self._toggle_stream(), default=True),
+            Menu.SEPARATOR,
+            Item("Quality", Menu(*quality_items)),
+            Item("Show mouse pointer",
+                 lambda icon, item: self._apply({"cursor": not setting("cursor")}),
+                 checked=lambda item: bool(setting("cursor"))),
+            Item("Pointer size", Menu(*pointer_items)),
+            Item("Natural scrolling",
+                 lambda icon, item: self._apply({"natural_scroll": not setting("natural_scroll")}),
+                 checked=lambda item: bool(setting("natural_scroll"))),
+            Menu.SEPARATOR,
+            Item("Performance", Menu(
+                Item("Low-CPU capture (skips unchanged frames)",
+                     lambda icon, item: self._apply({"capture_mode": "video"
+                                                     if setting("capture_mode") == "grab" else "grab"}),
+                     checked=lambda item: setting("capture_mode") == "grab"),
+                Item("High process priority (boost)",
+                     lambda icon, item: self._apply({"boost": not setting("boost")}),
+                     checked=lambda item: bool(setting("boost"))),
+            )),
+            Menu.SEPARATOR,
+            Item("Start with Windows", lambda icon, item: self._toggle_autostart(),
+                 checked=lambda item: autostart_enabled(),
+                 visible=os.name == "nt"),
+            Item("Open settings file", lambda icon, item: self._open_settings()),
+            Item("Open log", lambda icon, item: self._open_log()),
+            Menu.SEPARATOR,
+            Item("Quit", lambda icon, item: self._quit()),
+        )
+
+    def run(self):
+        import pystray
+        self.pystray = pystray
+        self.icon = pystray.Icon("p280display", make_icon(STOPPED), APP_NAME,
+                                 self.build_menu())
+        self._async(self.sender.start)
+        self.icon.run()
+
+
+def main():
+    if already_running():
+        print("P280 Display is already running (check the tray).")
+        return
+    TrayApp().run()
+
+
+if __name__ == "__main__":
+    main()

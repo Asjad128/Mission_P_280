@@ -32,6 +32,7 @@ public final class UsbReceiver {
     private static final int PKT_CONFIG = 1;   // w:u16 h:u16 spsLen:u16 ppsLen:u16 | SPS | PPS
     private static final int PKT_H264 = 2;     // one Annex-B access unit
     private static final int PKT_JPEG = 3;     // one JPEG image
+    private static final int PKT_PING = 4;     // seq:u32, answered with TOUCH_PONG (link latency probe)
     private static final int FLAG_KEYFRAME = 1;
 
     // Tablet -> PC: 16 bytes, big-endian.
@@ -43,6 +44,7 @@ public final class UsbReceiver {
     public static final int TOUCH_CANCEL = 4;
     public static final int TOUCH_KEYFRAME = 5; // ask the PC for a fresh keyframe
     public static final int TOUCH_PING = 6;     // keep-alive: lets the PC detect a dead tablet
+    public static final int TOUCH_PONG = 7;     // reply to PKT_PING, x = sequence number
 
     // The PC streams continuously (it repeats frames even on a static screen),
     // so 6 s of silence means the cable or the PC program is gone.
@@ -298,6 +300,17 @@ public final class UsbReceiver {
                 case PKT_H264:
                     receivedFrames.incrementAndGet();
                     listener.onVideoPacket(payload, (flags & FLAG_KEYFRAME) != 0);
+                    break;
+
+                case PKT_PING:
+                    if (payload.length >= 4) {
+                        int seq = ((payload[0] & 0xff) << 24)
+                                | ((payload[1] & 0xff) << 16)
+                                | ((payload[2] & 0xff) << 8)
+                                | (payload[3] & 0xff);
+                        // Small sequence numbers survive the trip as a float exactly.
+                        touchQueue.offer(createTouchPacket(TOUCH_PONG, 0, (float) seq, 0.0f));
+                    }
                     break;
 
                 case PKT_JPEG:

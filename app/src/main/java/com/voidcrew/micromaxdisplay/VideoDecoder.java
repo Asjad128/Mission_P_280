@@ -34,9 +34,11 @@ public final class VideoDecoder {
 
     private static final class Unit {
         final byte[] data;
+        final long arrivalUs;   // used as the presentation time, to measure decoder latency
 
-        Unit(byte[] data) {
+        Unit(byte[] data, long arrivalUs) {
             this.data = data;
+            this.arrivalUs = arrivalUs;
         }
     }
 
@@ -207,7 +209,7 @@ public final class VideoDecoder {
             needKeyframe = false;
         }
 
-        if (!queue.offer(new Unit(accessUnit))) {
+        if (!queue.offer(new Unit(accessUnit, System.nanoTime() / 1000L))) {
             // Decoder is behind. Drop everything and resync on the next IDR
             // rather than letting latency grow.
             queue.clear();
@@ -231,6 +233,9 @@ public final class VideoDecoder {
         ByteBuffer[] inputBuffers = c.getInputBuffers();
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
         long statsStart = System.nanoTime();
+        long latencySumUs = 0;
+        long latencyMaxUs = 0;
+        int latencyCount = 0;
 
         try {
             while (running) {
@@ -246,7 +251,7 @@ public final class VideoDecoder {
                         if (unit.data.length <= buffer.capacity()) {
                             buffer.put(unit.data);
                             c.queueInputBuffer(index, 0, unit.data.length,
-                                    System.nanoTime() / 1000L, 0);
+                                    unit.arrivalUs, 0);
                         } else {
                             c.queueInputBuffer(index, 0, 0, 0, 0);
                             needKeyframe = true;
@@ -269,6 +274,16 @@ public final class VideoDecoder {
                         c.releaseOutputBuffer(out, !endOfStream); // render immediately
                         framesShown++;
 
+                        // Time from "packet arrived" to "picture handed to the screen".
+                        long latencyUs = System.nanoTime() / 1000L - info.presentationTimeUs;
+                        if (latencyUs >= 0 && latencyUs < 10000000L) {
+                            latencySumUs += latencyUs;
+                            latencyCount++;
+                            if (latencyUs > latencyMaxUs) {
+                                latencyMaxUs = latencyUs;
+                            }
+                        }
+
                         if (!firstFrameReported) {
                             firstFrameReported = true;
                             listener.onFirstFrame();
@@ -285,9 +300,15 @@ public final class VideoDecoder {
                 long now = System.nanoTime();
                 if (now - statsStart >= 2000000000L) {
                     Log.i(TAG, "Decode: " + (framesShown * 1000000000L / (now - statsStart))
-                            + " FPS | dropped/resync: " + framesDropped);
+                            + " FPS | dropped/resync: " + framesDropped
+                            + " | in-decoder latency avg "
+                            + (latencyCount > 0 ? latencySumUs / latencyCount / 1000 : 0)
+                            + " ms, max " + (latencyMaxUs / 1000) + " ms");
                     framesShown = 0;
                     framesDropped = 0;
+                    latencySumUs = 0;
+                    latencyMaxUs = 0;
+                    latencyCount = 0;
                     statsStart = now;
                 }
             }
