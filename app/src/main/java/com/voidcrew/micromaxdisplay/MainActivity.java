@@ -212,6 +212,14 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
             }
 
             @Override
+            public void onStats(float fps, float avgLatencyMs, int dropped) {
+                UsbReceiver r = receiver;
+                if (r != null) {
+                    r.sendStats(fps, avgLatencyMs, dropped);
+                }
+            }
+
+            @Override
             public void onDecoderError(String message) {
                 updateStatus(message);
             }

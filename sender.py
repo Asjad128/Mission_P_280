@@ -75,7 +75,8 @@ FIT_MODE = "letterbox"
 # Video
 FPS = 30                    # capture and send rate
 CODEC = "h264"              # "h264" (hardware decoded on the tablet) or "jpeg" (old path)
-ENCODER = "libx264"         # libx264 | h264_nvenc | h264_qsv | h264_amf (falls back to libx264)
+ENCODER = "auto"            # auto = GPU if one works (NVIDIA / Intel / AMD), else CPU
+                            # or force one: libx264 | h264_nvenc | h264_qsv | h264_amf
 H264_CRF = 23               # lower = sharper, bigger. 20-26 is a good range
 H264_KEYFRAME_SECONDS = 2   # periodic keyframe (safety net, the tablet can also request one)
 H264_MAX_KBPS = 12000       # peak bitrate cap (keeps keyframes from spiking)
@@ -94,7 +95,18 @@ NATURAL_SCROLL = True           # True: content follows the fingers (phone style
 CURSOR_OVERLAY = True
 CURSOR_SCALE = 1.5          # sprite size multiplier; the tablet frame is smaller than the monitor
 
-# Reliability / performance
+# Efficiency
+DISABLE_POWER_THROTTLING = True # opt out of Windows "efficiency mode" (EcoQoS). A windowless
+                                # background process gets pushed onto slow cores, which made
+                                # encoding ~5x slower. ON by default.
+BOOST = False                   # high process priority. OFF by default: it can delay adb and
+                                # the display driver, and the line above does the real work
+CAPTURE_MODE = "video"          # "video": DXcam capture thread (default)
+                                # "grab":  our own paced loop, lowest CPU, skips unchanged frames
+IDLE_KEEPALIVE_SECONDS = 0.25   # grab mode: resend an unchanged screen at least this often
+DXCAM_BUFFER_FRAMES = 8         # DXcam's default is 64 frames (~190 MB at 1280x768!)
+
+# Reliability
 KEEP_AWAKE = True               # stop Windows sleeping while streaming
 CAPTURE_STALL_SECONDS = 5       # restart DXcam if no frame arrives for this long
 RX_TIMEOUT_SECONDS = 8.0        # drop the link if the tablet is silent this long
@@ -109,15 +121,16 @@ DEBUG_TOUCH = False
 # TCH1 | action:u8 | pointer_id:u8 | reserved:u16 | x:f32 | y:f32   (big-endian, 16 bytes)
 TOUCH_PACKET = struct.Struct("!4sBBHff")
 
-TOUCH_HELLO, TOUCH_DOWN, TOUCH_MOVE, TOUCH_UP, TOUCH_CANCEL, TOUCH_KEYFRAME, TOUCH_PING = range(7)
-TOUCH_NAMES = {0: "HELLO", 1: "DOWN", 2: "MOVE", 3: "UP", 4: "CANCEL", 5: "KEYFRAME", 6: "PING"}
+TOUCH_HELLO, TOUCH_DOWN, TOUCH_MOVE, TOUCH_UP, TOUCH_CANCEL, TOUCH_KEYFRAME, TOUCH_PING, TOUCH_PONG, \
+    TOUCH_STATS = range(9)      # STATS: x = decoder latency ms, y = decode FPS, pointer = dropped
+TOUCH_NAMES = {0: "HELLO", 1: "DOWN", 2: "MOVE", 3: "UP", 4: "CANCEL", 5: "KEYFRAME", 6: "PING", 7: "PONG", 8: "STATS"}
 
 # PC -> tablet video packets:  length:u32 | type:u8 | flags:u8 | reserved:u16 | payload
 #   CONFIG payload: width:u16 height:u16 sps_len:u16 pps_len:u16 | SPS | PPS  (Annex-B, with start codes)
 #   H264   payload: one access unit (Annex-B).  flags bit0 = keyframe
 #   JPEG   payload: one JPEG image
 VIDEO_HEADER = struct.Struct(">IBBH")
-PKT_CONFIG, PKT_H264, PKT_JPEG = 1, 2, 3
+PKT_CONFIG, PKT_H264, PKT_JPEG, PKT_PING = 1, 2, 3, 4   # PING payload: seq:u32, answered with TOUCH_PONG(x=seq)
 FLAG_KEYFRAME = 1
 
 
@@ -212,6 +225,78 @@ def tablet_to_source(nx, ny, src_w, src_h):
 # GEOMETRY-END
 
 
+class FramePreparer:
+    """Same result as prepare_frame(), without allocating anything per frame.
+
+    The old path allocated a resized frame, a bordered frame and a rotated
+    frame every time (plus a full-size copy for the cursor): well over 100 MB/s
+    of allocate-and-free at 30 FPS. Here all buffers are created once.
+    The cursor is drawn into the resized picture BEFORE rotation, so it needs
+    no rotation maths of its own and can never leave marks on the black bars.
+    """
+
+    SLOTS = 4        # rotating output buffers: the stream thread may still hold an older one
+
+    def __init__(self):
+        self.key = None
+
+    def _configure(self, src_w, src_h):
+        mode = resolve_rotation(src_w, src_h)
+        rotating = mode != "none"
+        canvas_w, canvas_h = (HEIGHT, WIDTH) if rotating else (WIDTH, HEIGHT)
+
+        if FIT_MODE == "stretch":
+            new_w, new_h = canvas_w, canvas_h
+        else:
+            scale = min(canvas_w / src_w, canvas_h / src_h)
+            new_w = min(canvas_w, max(1, round(src_w * scale)))
+            new_h = min(canvas_h, max(1, round(src_h * scale)))
+
+        self.mode = mode
+        self.rotating = rotating
+        self.size = (new_w, new_h)
+        self.offset = ((canvas_w - new_w) // 2, (canvas_h - new_h) // 2)
+        self.exact = (src_w, src_h) == (canvas_w, canvas_h)
+        self.rotate_code = (cv2.ROTATE_90_COUNTERCLOCKWISE if mode == "ccw"
+                            else cv2.ROTATE_90_CLOCKWISE)
+
+        slots = 1 if rotating else self.SLOTS
+        self.canvases = [np.zeros((canvas_h, canvas_w, 3), np.uint8) for _ in range(slots)]
+        self.outputs = ([np.zeros((HEIGHT, WIDTH, 3), np.uint8) for _ in range(self.SLOTS)]
+                        if rotating else self.canvases)
+        self.index = 0
+        self.key = (src_w, src_h, WIDTH, HEIGHT, ROTATION, FIT_MODE)
+
+    def prepare(self, frame, overlay=None, mouse=None):
+        """Returns (frame_for_the_tablet, rotation_mode). The returned array is one of a
+        few reused buffers, so treat it as read-only and short-lived."""
+        src_h, src_w = frame.shape[:2]
+        if self.key != (src_w, src_h, WIDTH, HEIGHT, ROTATION, FIT_MODE):
+            self._configure(src_w, src_h)
+
+        self.index = (self.index + 1) % self.SLOTS
+        canvas = self.canvases[0 if self.rotating else self.index]
+
+        left, top = self.offset
+        new_w, new_h = self.size
+        region = canvas[top:top + new_h, left:left + new_w]
+
+        if self.exact:
+            np.copyto(region, frame)
+        else:
+            cv2.resize(frame, (new_w, new_h), dst=region, interpolation=cv2.INTER_LINEAR)
+
+        if overlay is not None:
+            overlay.draw(region, mouse)
+
+        if self.rotating:
+            out = self.outputs[self.index]
+            cv2.rotate(canvas, self.rotate_code, dst=out)
+            return out, self.mode
+        return canvas, self.mode
+
+
+
 # --------------------------------------------------
 # CONFIG FILE (sender_config.json next to this script)
 # --------------------------------------------------
@@ -242,6 +327,11 @@ CONFIG_FIELDS = {
     "long_press_seconds": ("LONG_PRESS_SECONDS", float),
     "scroll_pixels_per_notch": ("SCROLL_PIXELS_PER_NOTCH", float),
     "keep_awake": ("KEEP_AWAKE", bool),
+    "boost": ("BOOST", bool),
+    "disable_power_throttling": ("DISABLE_POWER_THROTTLING", bool),
+    "capture_mode": ("CAPTURE_MODE", str),
+    "idle_keepalive_seconds": ("IDLE_KEEPALIVE_SECONDS", float),
+    "dxcam_buffer_frames": ("DXCAM_BUFFER_FRAMES", int),
     "capture_stall_seconds": ("CAPTURE_STALL_SECONDS", float),
     "rx_timeout_seconds": ("RX_TIMEOUT_SECONDS", float),
 }
@@ -606,16 +696,30 @@ gdi32.GdiFlush.restype = wintypes.BOOL
 
 
 class CursorOverlay:
+    """Draws the real Windows pointer into the (already resized) picture.
+    Shapes are rendered once; per frame this is one GetCursorInfo call and a
+    blend of a ~30x30 pixel sprite."""
 
-    MAX_CACHED_SHAPES = 64
+    MAX_CACHED = 64
 
     def __init__(self, scale):
         self.scale = scale
-        self.cache = {}
+        self.raw = {}           # handle -> (black render, white render, hot_x, hot_y)
+        self.sprites = {}       # (handle, scale) -> CursorSprite
         self.info = CURSORINFO()
         self.info.cbSize = ctypes.sizeof(CURSORINFO)
 
-    def _render_sprite(self, hcursor):
+    def poll(self):
+        """(handle, x, y) in screen pixels, or None if the pointer is hidden.
+        Cheap; also used to notice pointer changes when the screen itself is static."""
+        info = self.info
+        if not user32.GetCursorInfo(ctypes.byref(info)):
+            return None
+        if not (info.flags & CURSOR_SHOWING) or not info.hCursor:
+            return None
+        return (int(info.hCursor), info.ptScreenPos.x, info.ptScreenPos.y)
+
+    def _render_raw(self, hcursor):
         icon = ICONINFO()
         if not user32.GetIconInfo(hcursor, ctypes.byref(icon)):
             return None
@@ -667,40 +771,75 @@ class CursorOverlay:
             gdi32.DeleteDC(memory_dc)
             user32.ReleaseDC(None, screen_dc)
 
-        return sprite_from_renders(black, white, hot_x, hot_y, self.scale)
+        return black, white, hot_x, hot_y
 
-    def draw(self, frame, mouse):
-        """Returns the frame with the cursor blended in. Copies the frame first
-        because DXcam reuses its buffer and a drawn cursor would leave a trail."""
-        info = self.info
-        if not user32.GetCursorInfo(ctypes.byref(info)):
-            return frame
-        if not (info.flags & CURSOR_SHOWING) or not info.hCursor:
-            return frame
+    def _sprite(self, handle, scale):
+        key = (handle, round(scale, 2))
+        sprite = self.sprites.get(key)
+        if sprite is not None:
+            return sprite
 
-        key = int(info.hCursor)
-        sprite = self.cache.get(key)
+        raw = self.raw.get(handle)
+        if raw is None:
+            raw = self._render_raw(handle)
+            if raw is None:
+                return None
+            if len(self.raw) >= self.MAX_CACHED:
+                self.raw.clear()
+                self.sprites.clear()
+            self.raw[handle] = raw
+
+        if len(self.sprites) >= self.MAX_CACHED * 2:
+            self.sprites.clear()
+        black, white, hot_x, hot_y = raw
+        sprite = sprite_from_renders(black, white, hot_x, hot_y, scale)
+        self.sprites[key] = sprite
+        return sprite
+
+    def draw(self, region, mouse):
+        """Blend the pointer into `region`, the resized picture (BGR, in place).
+        `region` is a view of a reused buffer that is rewritten every frame,
+        so nothing needs copying and no trail can remain."""
+        current = self.poll()
+        if current is None:
+            return
+        handle, screen_x, screen_y = current
+
+        region_h, region_w = region.shape[:2]
+        # monitor pixels -> picture pixels, times the user's size setting
+        factor = region_w / mouse.monitor_width
+        sprite = self._sprite(handle, self.scale * factor)
         if sprite is None:
-            sprite = self._render_sprite(info.hCursor)
-            if sprite is None:
-                return frame
-            if len(self.cache) >= self.MAX_CACHED_SHAPES:
-                self.cache.clear()
-            self.cache[key] = sprite
+            return
 
-        frame_h, frame_w = frame.shape[:2]
-        x = (info.ptScreenPos.x - mouse.monitor_left) * frame_w / mouse.monitor_width
-        y = (info.ptScreenPos.y - mouse.monitor_top) * frame_h / mouse.monitor_height
+        x = (screen_x - mouse.monitor_left) * factor
+        y = (screen_y - mouse.monitor_top) * region_h / mouse.monitor_height
+        composite_sprite(region, sprite, round(x) - sprite.hot_x, round(y) - sprite.hot_y)
 
-        left = round(x) - sprite.hot_x
-        top = round(y) - sprite.hot_y
-        if (left >= frame_w or top >= frame_h
-                or left + sprite.width <= 0 or top + sprite.height <= 0):
-            return frame                    # pointer is on another monitor
 
-        frame = frame.copy()
-        composite_sprite(frame, sprite, left, top)
-        return frame
+class SafeOverlay:
+    """A broken cursor must never break streaming: disable it after the first error."""
+
+    def __init__(self, inner):
+        self.inner = inner
+        self.enabled = True
+
+    def poll(self):
+        if not self.enabled:
+            return None
+        try:
+            return self.inner.poll()
+        except Exception:
+            return None
+
+    def draw(self, region, mouse):
+        if not self.enabled:
+            return
+        try:
+            self.inner.draw(region, mouse)
+        except Exception as error:
+            print("Cursor overlay disabled:", error)
+            self.enabled = False
 
 
 # --------------------------------------------------
@@ -921,11 +1060,17 @@ stats_lock = threading.Lock()
 force_keyframe = threading.Event()
 
 latest_frame = None         # newest capture, already fitted/rotated to WIDTH x HEIGHT
+latest_frame_time = 0.0     # perf_counter() when it was captured
 frame_generation = 0
+
+ping_times = {}             # seq -> time sent (for the link round-trip measurement)
+last_rtt_ms = 0.0
+tablet_stats = {"fps": 0.0, "latency_ms": 0.0, "dropped": 0, "time": 0.0}
 
 stats = {
     "captured": 0, "encoded": 0, "sent": 0, "skipped": 0,
-    "wait_ms": 0.0, "prep_ms": 0.0, "encode_ms": 0.0, "send_ms": 0.0, "bytes": 0,
+    "wait_ms": 0.0, "prep_ms": 0.0, "encode_ms": 0.0, "send_ms": 0.0, "pipe_ms": 0.0,
+    "bytes": 0,
 }
 
 mouse_controller = None
@@ -936,12 +1081,15 @@ cursor_overlay = None
 # --------------------------------------------------
 # PROCESS PERFORMANCE
 # --------------------------------------------------
-# Windows (especially 11 on laptops) pushes console processes that are not
-# in the foreground onto slow "efficiency" cores / low clocks (EcoQoS). The
-# symptom is encode and resize times that get WORSE when the screen is idle.
-# Opting out of that throttling and raising the priority fixes it.
+# Two separate switches, because they do different things:
+#  DISABLE_POWER_THROTTLING (on):  Windows treats a process without a visible
+#      window as background work and runs it on slow cores / low clocks. Measured
+#      here: Prep 10-22 ms and Encode 20-38 ms throttled vs 4-6 / 6-8 ms normally.
+#  BOOST (off): high process priority. Can also delay other programs (adb, the
+#      display driver), so it is opt-in:  --boost on  /  "boost": true
 
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+psapi = ctypes.WinDLL("psapi", use_last_error=True)
 
 kernel32.GetCurrentProcess.restype = wintypes.HANDLE
 kernel32.GetCurrentThread.restype = wintypes.HANDLE
@@ -951,6 +1099,10 @@ kernel32.SetThreadPriority.argtypes = [wintypes.HANDLE, ctypes.c_int]
 kernel32.SetThreadPriority.restype = wintypes.BOOL
 kernel32.SetThreadExecutionState.argtypes = [wintypes.DWORD]
 kernel32.SetThreadExecutionState.restype = wintypes.DWORD
+kernel32.CreateMutexW.argtypes = [ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR]
+kernel32.CreateMutexW.restype = wintypes.HANDLE
+kernel32.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+kernel32.GetProcessTimes.restype = wintypes.BOOL
 
 HIGH_PRIORITY_CLASS = 0x00000080
 THREAD_PRIORITY_ABOVE_NORMAL = 1
@@ -958,6 +1110,7 @@ ProcessPowerThrottling = 4
 ES_CONTINUOUS = 0x80000000
 ES_SYSTEM_REQUIRED = 0x00000001
 ES_DISPLAY_REQUIRED = 0x00000002
+ERROR_ALREADY_EXISTS = 183
 
 
 class PROCESS_POWER_THROTTLING_STATE(ctypes.Structure):
@@ -965,23 +1118,95 @@ class PROCESS_POWER_THROTTLING_STATE(ctypes.Structure):
                 ("StateMask", wintypes.ULONG)]
 
 
-def boost_process():
-    process = kernel32.GetCurrentProcess()
+class PROCESS_MEMORY_COUNTERS(ctypes.Structure):
+    _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
 
-    if kernel32.SetPriorityClass(process, HIGH_PRIORITY_CLASS):
-        print("Process priority: high")
 
+psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(PROCESS_MEMORY_COUNTERS),
+                                       wintypes.DWORD]
+psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+
+
+def process_memory_mb():
+    """Working set of this process (what Task Manager shows as Memory)."""
     try:
-        # ControlMask=1 (execution speed) with StateMask=0: "never throttle me".
+        counters = PROCESS_MEMORY_COUNTERS()
+        counters.cb = ctypes.sizeof(counters)
+        if psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(),
+                                      ctypes.byref(counters), counters.cb):
+            return counters.WorkingSetSize / 1048576.0
+    except Exception:
+        pass
+    return 0.0
+
+
+def process_cpu_seconds():
+    """Total CPU time used by this process so far (all threads)."""
+    try:
+        times = [wintypes.FILETIME() for _ in range(4)]
+        if kernel32.GetProcessTimes(kernel32.GetCurrentProcess(),
+                                    *[ctypes.byref(t) for t in times]):
+            def seconds(t):
+                return ((t.dwHighDateTime << 32) | t.dwLowDateTime) / 1e7
+            return seconds(times[2]) + seconds(times[3])    # kernel + user
+    except Exception:
+        pass
+    return 0.0
+
+
+_mutex_handle = None
+
+
+def another_sender_running():
+    """Two senders would fight over the same USB port and double the CPU and RAM use."""
+    global _mutex_handle
+    try:
+        _mutex_handle = kernel32.CreateMutexW(None, False, "Local\\P280DisplaySender")
+        return ctypes.get_last_error() == ERROR_ALREADY_EXISTS
+    except Exception:
+        return False
+
+
+def disable_power_throttling():
+    """Opt out of EcoQoS. Returns a short description of what Windows accepted, or None.
+    Windows 11 additionally ignores timeBeginPeriod() for background processes
+    (0x4), which ruins frame pacing, so that is requested too when supported."""
+    process = kernel32.GetCurrentProcess()
+    try:
         kernel32.SetProcessInformation.argtypes = [
             wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
         kernel32.SetProcessInformation.restype = wintypes.BOOL
-        state = PROCESS_POWER_THROTTLING_STATE(1, 1, 0)
+    except AttributeError:
+        return None                         # Windows older than 10 1709
+
+    # ControlMask picks the behaviours we override; StateMask=0 means "do not throttle".
+    for mask, label in ((0x1 | 0x4, "efficiency mode + timer resolution"),
+                        (0x1, "efficiency mode")):
+        state = PROCESS_POWER_THROTTLING_STATE(1, mask, 0)
         if kernel32.SetProcessInformation(process, ProcessPowerThrottling,
                                           ctypes.byref(state), ctypes.sizeof(state)):
-            print("Power throttling (EcoQoS): disabled")
-    except AttributeError:
-        pass                                # Windows older than 10 1709
+            return label
+    return None
+
+
+def apply_power_settings():
+    process = kernel32.GetCurrentProcess()
+
+    if DISABLE_POWER_THROTTLING:
+        applied = disable_power_throttling()
+        if applied:
+            print(f"Power throttling: disabled ({applied})")
+        else:
+            print("Power throttling: could not be changed on this Windows version")
+
+    if BOOST and kernel32.SetPriorityClass(process, HIGH_PRIORITY_CLASS):
+        print("Process priority: high")
 
     if KEEP_AWAKE:
         kernel32.SetThreadExecutionState(
@@ -994,6 +1219,8 @@ def release_boost():
 
 
 def raise_thread_priority():
+    if not BOOST:
+        return
     try:
         kernel32.SetThreadPriority(kernel32.GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL)
     except Exception:
@@ -1097,66 +1324,123 @@ def connect_receiver():
 # --------------------------------------------------
 # CAPTURE
 # --------------------------------------------------
-# Fit/rotate happens right here, so the (large) captured frame is never copied
-# and the stream thread only ever touches the small WIDTH x HEIGHT frame.
+# Two modes:
+#   video (default): DXcam runs its own capture thread, we read the newest frame.
+#   grab:            we call camera.grab() on our own clock. No DXcam thread, no
+#                    frame ring buffer, and when nothing on screen changed we do
+#                    no work at all (just a keep-alive a few times a second).
+# Either way, the picture is fitted/rotated into reused buffers right here.
+
+capture_info = {"size": None, "logged": False}
+frame_preparer = FramePreparer()
+
+
+def publish_frame(raw, captured_at, wait_ms=0.0):
+    global latest_frame, latest_frame_time, frame_generation
+
+    prep_start = time.perf_counter()
+    small, applied = frame_preparer.prepare(raw, cursor_overlay, mouse_controller)
+    prep_ms = (time.perf_counter() - prep_start) * 1000
+
+    src_h, src_w = raw.shape[:2]
+    if (src_w, src_h) != capture_info["size"]:
+        if capture_info["size"] is not None and mouse_controller is not None:
+            print(f"Capture size changed to {src_w}x{src_h}")
+            try:
+                mouse_controller.refresh_monitor()
+            except Exception as error:
+                print("Monitor refresh failed:", error)
+        capture_info["size"] = (src_w, src_h)
+    if mouse_controller is not None:
+        mouse_controller.set_source_size(src_w, src_h)
+
+    if not capture_info["logged"]:
+        capture_info["logged"] = True
+        out_h, out_w = small.shape[:2]
+        print(f"Source frame: {src_w}x{src_h} | rotation applied: {applied} | "
+              f"sent frame: {out_w}x{out_h}")
+
+    with condition:
+        latest_frame = small
+        latest_frame_time = captured_at
+        frame_generation += 1
+        condition.notify_all()
+
+    with stats_lock:
+        stats["captured"] += 1
+        stats["wait_ms"] += wait_ms
+        stats["prep_ms"] += prep_ms
+
 
 def capture_worker(camera):
-    global latest_frame, frame_generation, cursor_overlay
-    logged = False
-    last_size = None
+    """CAPTURE_MODE = video"""
     raise_thread_priority()
 
     try:
         while not stop_event.is_set():
             start = time.perf_counter()
             frame = camera.get_latest_frame()
-            wait_ms = (time.perf_counter() - start) * 1000
+            captured_at = time.perf_counter()
 
             if frame is None:
                 stop_event.wait(0.001)
                 continue
 
-            prep_start = time.perf_counter()
+            publish_frame(frame, captured_at, (captured_at - start) * 1000)
 
-            if cursor_overlay is not None:
-                try:
-                    frame = cursor_overlay.draw(frame, mouse_controller)
-                except Exception as error:      # never let the cursor break streaming
-                    print("Cursor overlay disabled:", error)
-                    cursor_overlay = None
+    except Exception as error:
+        print("DXcam capture error:", error)
+        stop_event.set()
 
-            small, applied = prepare_frame(frame)
-            if small is frame:              # no resize happened: DXcam owns this buffer
-                small = small.copy()
-            prep_ms = (time.perf_counter() - prep_start) * 1000
+    finally:
+        with condition:
+            condition.notify_all()
 
-            src_h, src_w = frame.shape[:2]
-            if (src_w, src_h) != last_size:
-                if last_size is not None and mouse_controller is not None:
-                    print(f"Capture size changed to {src_w}x{src_h}")
-                    try:
-                        mouse_controller.refresh_monitor()
-                    except Exception as error:
-                        print("Monitor refresh failed:", error)
-                last_size = (src_w, src_h)
-            if mouse_controller is not None:
-                mouse_controller.set_source_size(src_w, src_h)
 
-            if not logged:
-                logged = True
-                out_h, out_w = small.shape[:2]
-                print(f"Source frame: {src_w}x{src_h} | rotation applied: {applied} | "
-                      f"sent frame: {out_w}x{out_h}")
+def grab_capture_worker(camera):
+    """CAPTURE_MODE = grab"""
+    raise_thread_priority()
 
-            with condition:
-                latest_frame = small
-                frame_generation += 1
-                condition.notify_all()
+    interval = 1.0 / FPS
+    next_tick = time.perf_counter()
+    last_raw = None
+    last_pointer = None
+    last_publish = 0.0
+    failures = 0
 
-            with stats_lock:
-                stats["captured"] += 1
-                stats["wait_ms"] += wait_ms
-                stats["prep_ms"] += prep_ms
+    try:
+        while not stop_event.is_set():
+            try:
+                raw = camera.grab()             # None when the screen did not change
+                failures = 0
+            except Exception as error:          # DXcam normally recovers by itself
+                failures += 1
+                if failures in (1, 10, 100):
+                    print("DXcam grab error:", error)
+                stop_event.wait(0.5)
+                continue
+
+            now = time.perf_counter()
+            changed = raw is not None
+            if changed:
+                last_raw = raw
+
+            # The pointer moving is not a screen change as far as DXGI is concerned.
+            pointer = cursor_overlay.poll() if cursor_overlay is not None else None
+            if pointer != last_pointer:
+                last_pointer = pointer
+                changed = True
+
+            if last_raw is not None and (changed or now - last_publish >= IDLE_KEEPALIVE_SECONDS):
+                publish_frame(last_raw, now)
+                last_publish = now
+
+            next_tick += interval
+            delay = next_tick - time.perf_counter()
+            if delay > 0:
+                stop_event.wait(delay)
+            else:
+                next_tick = time.perf_counter()  # fell behind: do not try to catch up
 
     except Exception as error:
         print("DXcam capture error:", error)
@@ -1234,10 +1518,54 @@ def build_config_payload(access_unit, width, height):
     return struct.pack(">HHHH", width, height, len(sps), len(pps)) + sps + pps
 
 
-class H264Encoder:
-    """Low-latency baseline-profile H.264: no B-frames, one packet per frame."""
+def avcc_to_annexb(extradata):
+    """avcC (length-prefixed) decoder config -> Annex-B SPS+PPS with start codes."""
+    try:
+        out = b""
+        count_sps = extradata[5] & 0x1F
+        pos = 6
+        for _ in range(count_sps):
+            size = (extradata[pos] << 8) | extradata[pos + 1]
+            out += START_CODE + extradata[pos + 2:pos + 2 + size]
+            pos += 2 + size
+        count_pps = extradata[pos]
+        pos += 1
+        for _ in range(count_pps):
+            size = (extradata[pos] << 8) | extradata[pos + 1]
+            out += START_CODE + extradata[pos + 2:pos + 2 + size]
+            pos += 2 + size
+        return out
+    except IndexError:
+        return b""
 
-    def __init__(self, name, width, height, fps, crf):
+
+def extract_config(extradata, access_unit, width, height):
+    """SPS/PPS for the tablet: from the first keyframe if the encoder repeats them
+    in-band (x264, NVENC), otherwise from the encoder's extradata (QSV, AMF)."""
+    payload = build_config_payload(access_unit, width, height)
+    if payload is None and extradata:
+        data = avcc_to_annexb(extradata) if extradata[:1] == b"\x01" else extradata
+        payload = build_config_payload(data, width, height)
+    return payload
+
+
+HW_ENCODERS = ("h264_nvenc", "h264_qsv", "h264_amf")
+HW_PIXEL_FORMAT = {"h264_nvenc": "yuv420p", "h264_qsv": "nv12", "h264_amf": "nv12"}
+HW_PROFILE = {"h264_nvenc": "baseline", "h264_qsv": "baseline", "h264_amf": "constrained_baseline"}
+HW_OPTIONS = {          # lowest-latency settings; unknown names are ignored by FFmpeg
+    "h264_nvenc": {"preset": "p1", "tune": "ull", "zerolatency": "1", "delay": "0",
+                   "rc": "vbr", "forced-idr": "1"},
+    "h264_qsv": {"preset": "veryfast", "look_ahead": "0", "async_depth": "1", "forced_idr": "1"},
+    "h264_amf": {"usage": "ultralowlatency", "quality": "speed", "rc": "vbr_latency",
+                 "forced_idr": "1", "header_insertion_mode": "idr"},
+}
+
+
+class H264Encoder:
+    """Low-latency H.264: no B-frames, one packet per frame, IDR on demand.
+    Software (libx264) or GPU (NVENC / Quick Sync / AMF)."""
+
+    def __init__(self, name, width, height, fps, crf, baseline=True, minimal=False):
         import av
         from av.video.frame import PictureType
 
@@ -1249,7 +1577,7 @@ class H264Encoder:
         ctx = av.CodecContext.create(name, "w")
         ctx.width = width
         ctx.height = height
-        ctx.pix_fmt = "yuv420p"
+        ctx.pix_fmt = HW_PIXEL_FORMAT.get(name, "yuv420p")
         ctx.time_base = Fraction(1, fps)
         ctx.framerate = Fraction(fps, 1)
         ctx.gop_size = max(1, fps * H264_KEYFRAME_SECONDS)
@@ -1270,22 +1598,19 @@ class H264Encoder:
                 ),
             }
         else:
-            # Hardware encoders: constant-ish bitrate, lowest latency preset.
             ctx.bit_rate = min(H264_MAX_KBPS, 8000) * 1000
-            options = {"profile": "baseline", "forced-idr": "1"}
-            if name == "h264_nvenc":
-                options.update({"preset": "p1", "tune": "ll", "zerolatency": "1"})
-            elif name == "h264_qsv":
-                options.update({"preset": "veryfast", "look_ahead": "0"})
-            elif name == "h264_amf":
-                options.update({"usage": "ultralowlatency", "quality": "speed"})
+            options = {} if minimal else dict(HW_OPTIONS.get(name, {}))
+            if baseline:
+                options["profile"] = HW_PROFILE.get(name, "baseline")
             ctx.options = options
 
         ctx.open()
         self.ctx = ctx
+        self.extradata = bytes(ctx.extradata) if ctx.extradata else b""
 
     def encode(self, bgr, key=False):
-        """Returns a list of (bytes, is_keyframe)."""
+        """Returns a list of (bytes, is_keyframe). PyAV converts bgr24 to the
+        pixel format the encoder wants (nv12 for QSV/AMF)."""
         frame = self.av.VideoFrame.from_ndarray(bgr, format="bgr24")
         frame.pts = self.pts
         self.pts += 1
@@ -1297,16 +1622,62 @@ class H264Encoder:
 # H264-END
 
 
-def create_encoder():
-    names = [ENCODER] if ENCODER == "libx264" else [ENCODER, "libx264"]
+_encoder_choice = None      # (name, baseline, minimal), decided once per run
+
+
+def probe_encoder(name, baseline, minimal):
+    """(ok, reason). Opens the encoder, feeds it frames until it produces a keyframe,
+    and checks that we can get SPS/PPS out of it. A GPU that is missing, busy or
+    refuses the settings fails here instead of in the middle of a stream."""
+    try:
+        encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, baseline, minimal)
+        frame = np.zeros((HEIGHT, WIDTH, 3), np.uint8)
+        for i in range(24):
+            frame[:, :, 1] = (i * 9) % 255
+            for data, is_key in encoder.encode(frame, key=(i == 0)):
+                if is_key:
+                    if extract_config(encoder.extradata, data, WIDTH, HEIGHT) is None:
+                        return False, "no SPS/PPS in the stream"
+                    return True, ""
+        return False, "no keyframe produced"
+    except Exception as error:
+        return False, str(error).split("\n")[0][:70]
+
+
+def select_encoder():
+    if ENCODER == "auto":
+        names = list(HW_ENCODERS) + ["libx264"]
+    elif ENCODER == "libx264":
+        names = ["libx264"]
+    else:
+        names = [ENCODER, "libx264"]
+
     for name in names:
-        try:
-            encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF)
-            print(f"H.264 encoder: {name}")
-            return encoder
-        except Exception as error:
-            print(f"Encoder {name} unavailable: {error}")
+        # strictest settings first, then relax: profile, then all tuning options
+        attempts = [(True, False)] if name == "libx264" else [(True, False), (False, False), (False, True)]
+        reason = ""
+        for baseline, minimal in attempts:
+            ok, reason = probe_encoder(name, baseline, minimal)
+            if ok:
+                return (name, baseline, minimal)
+        print(f"Encoder {name}: not usable ({reason})")
+
     raise RuntimeError("No H.264 encoder could be opened. Install PyAV: pip install av")
+
+
+def create_encoder():
+    global _encoder_choice
+    if _encoder_choice is None:
+        _encoder_choice = select_encoder()
+    name, baseline, minimal = _encoder_choice
+    encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, baseline, minimal)
+    print(f"H.264 encoder: {name}" + ("" if name == "libx264" else " (GPU)"))
+    return encoder
+
+
+def fall_back_to_cpu_encoder():
+    global _encoder_choice
+    _encoder_choice = ("libx264", True, False)
 
 
 # --------------------------------------------------
@@ -1336,7 +1707,7 @@ def recv_exact(sock, size):
 
 
 def touch_reader_worker(sock):
-    global last_rx_time
+    global last_rx_time, last_rtt_ms
     last_rx_time = time.monotonic()
     print("Touch reader started.")
 
@@ -1360,6 +1731,17 @@ def touch_reader_worker(sock):
                 continue
 
             if action == TOUCH_PING:
+                continue
+
+            if action == TOUCH_STATS:
+                tablet_stats.update(fps=y, latency_ms=x, dropped=pointer_id,
+                                    time=time.monotonic())
+                continue
+
+            if action == TOUCH_PONG:
+                sent = ping_times.pop(int(round(x)), None)
+                if sent is not None:
+                    last_rtt_ms = (time.perf_counter() - sent) * 1000
                 continue
 
             if action == TOUCH_KEYFRAME:
@@ -1410,6 +1792,8 @@ def stream_worker():
     config_sent = False
     last_generation = 0
     last_encode_time = 0.0
+    last_ping = 0.0
+    ping_seq = 0
     min_interval = 0.5 / FPS    # only guards against a capture burst; DXcam already paces to FPS
 
     while not stop_event.is_set():
@@ -1426,6 +1810,7 @@ def stream_worker():
             force_keyframe.clear()
             with condition:
                 last_generation = frame_generation
+            ping_times.clear()
 
         with condition:
             while frame_generation == last_generation and not stop_event.is_set():
@@ -1433,6 +1818,7 @@ def stream_worker():
             if stop_event.is_set():
                 break
             frame = latest_frame
+            frame_time = latest_frame_time
             generation = frame_generation
 
         skipped = generation - last_generation - 1
@@ -1456,7 +1842,16 @@ def stream_worker():
                 key = force_keyframe.is_set()
                 if key:
                     force_keyframe.clear()
-                units = encoder.encode(frame, key)
+                try:
+                    units = encoder.encode(frame, key)
+                except Exception as error:
+                    if encoder.name == "libx264":
+                        raise RuntimeError(f"Encoder failed: {error}")
+                    print(f"GPU encoder {encoder.name} failed ({error}); switching to the CPU encoder")
+                    fall_back_to_cpu_encoder()
+                    encoder = create_encoder()
+                    config_sent = False      # new SPS/PPS: the tablet restarts its decoder
+                    units = []
 
             encode_ms = (time.perf_counter() - encode_start) * 1000
 
@@ -1470,7 +1865,7 @@ def stream_worker():
                     if not config_sent:
                         if not is_key:
                             continue            # cannot start mid-GOP
-                        config = build_config_payload(data, WIDTH, HEIGHT)
+                        config = extract_config(encoder.extradata, data, WIDTH, HEIGHT)
                         if config is None:
                             raise RuntimeError("Encoder produced no SPS/PPS")
                         send_packet(sock, PKT_CONFIG, config)
@@ -1479,9 +1874,20 @@ def stream_worker():
                                 FLAG_KEYFRAME if is_key else 0)
                 sent_bytes += len(data)
 
-            send_ms = (time.perf_counter() - send_start) * 1000
+            sent_at = time.perf_counter()
+            send_ms = (sent_at - send_start) * 1000
+
+            # Once a second: measure the round trip PC -> adb -> tablet -> PC.
+            if time.monotonic() - last_ping >= 1.0:
+                last_ping = time.monotonic()
+                ping_seq += 1
+                if len(ping_times) > 16:
+                    ping_times.clear()
+                ping_times[ping_seq] = time.perf_counter()
+                send_packet(sock, PKT_PING, struct.pack(">I", ping_seq))
 
             with stats_lock:
+                stats["pipe_ms"] += (sent_at - frame_time) * 1000
                 stats["encoded"] += 1
                 stats["sent"] += len(units)
                 stats["bytes"] += sent_bytes
@@ -1511,14 +1917,21 @@ def stream_worker():
 # --------------------------------------------------
 # STATS
 # --------------------------------------------------
+# Pipe = capture -> fully sent (PC side). RTT = PC -> tablet -> PC over USB.
+# CPU is relative to ONE core (100% = one core fully busy).
 
 def report_stats():
     previous = time.perf_counter()
+    previous_cpu = process_cpu_seconds()
 
     while not stop_event.wait(2):
         now = time.perf_counter()
         elapsed = now - previous
         previous = now
+
+        cpu_now = process_cpu_seconds()
+        cpu = (cpu_now - previous_cpu) / elapsed * 100.0
+        previous_cpu = cpu_now
 
         with stats_lock:
             v = stats.copy()
@@ -1528,13 +1941,24 @@ def report_stats():
         def avg(total, count):
             return total / count if count else 0
 
+        pipe = avg(v['pipe_ms'], v['encoded'])
+        if time.monotonic() - tablet_stats["time"] < 6.0:
+            decoder = tablet_stats["latency_ms"]
+            tablet = (f"Tablet {tablet_stats['fps']:.0f} FPS, decoder {decoder:.0f} ms | "
+                      f"Est. latency {pipe + last_rtt_ms / 2 + decoder:.0f} ms | ")
+        else:
+            tablet = "Tablet: no stats (old app?) | "
+
         print(f"Capture {v['captured'] / elapsed:.1f} | "
               f"Encode {v['encoded'] / elapsed:.1f} | "
               f"Sent {v['sent'] / elapsed:.1f} FPS | "
               f"Prep {avg(v['prep_ms'], v['captured']):.1f} ms | "
               f"Encode {avg(v['encode_ms'], v['encoded']):.1f} ms | "
               f"Send {avg(v['send_ms'], v['encoded']):.1f} ms | "
+              f"Pipe {avg(v['pipe_ms'], v['encoded']):.0f} ms | "
+              f"RTT {last_rtt_ms:.0f} ms | " + tablet +
               f"{v['bytes'] * 8 / elapsed / 1e6:.2f} Mbit/s | "
+              f"CPU {cpu:.0f}% | RAM {process_memory_mb():.0f} MB | "
               f"Skipped {v['skipped']}")
 
 
@@ -1604,9 +2028,16 @@ def parse_args():
                         help="override ROTATION")
     parser.add_argument("--quality", type=int, help="JPEG quality (--codec jpeg only)")
     parser.add_argument("--codec", choices=["h264", "jpeg"], help="video codec (default h264)")
-    parser.add_argument("--encoder", help="libx264 | h264_nvenc | h264_qsv | h264_amf")
+    parser.add_argument("--encoder",
+                        help="auto (default: GPU if available) | libx264 | h264_nvenc | h264_qsv | h264_amf")
     parser.add_argument("--fps", type=int, help="capture/send frame rate (default 30)")
     parser.add_argument("--crf", type=int, help="H.264 quality, lower = sharper (default 23)")
+    parser.add_argument("--power-throttling", choices=["on", "off"],
+                        help="'off' (default) opts out of Windows efficiency-mode throttling")
+    parser.add_argument("--boost", choices=["on", "off"],
+                        help="high process priority (default off)")
+    parser.add_argument("--capture-mode", choices=["video", "grab"],
+                        help="video = DXcam thread (default), grab = paced loop, lowest CPU")
     parser.add_argument("--cursor", choices=["on", "off"], help="draw the mouse pointer (default on)")
     parser.add_argument("--cursor-scale", type=float, help="pointer size multiplier (default 1.5)")
     parser.add_argument("--adb", help="path to adb.exe")
@@ -1646,6 +2077,7 @@ def stdin_control_worker():
 def main():
     global ROTATION, JPEG_QUALITY, DEVICE_IDX, OUTPUT_IDX, ADB, DEBUG_TOUCH
     global CODEC, ENCODER, FPS, H264_CRF, CURSOR_OVERLAY, CURSOR_SCALE, cursor_overlay
+    global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING
     global mouse_controller, gesture_handler
 
     args = parse_args()
@@ -1681,6 +2113,12 @@ def main():
         FPS = args.fps
     if args.crf is not None:
         H264_CRF = args.crf
+    if args.power_throttling:
+        DISABLE_POWER_THROTTLING = args.power_throttling == "off"
+    if args.boost:
+        BOOST = args.boost == "on"
+    if args.capture_mode:
+        CAPTURE_MODE = args.capture_mode
     if args.cursor:
         CURSOR_OVERLAY = args.cursor == "on"
     if args.cursor_scale:
@@ -1697,6 +2135,10 @@ def main():
         print("Config written:", target)
         return
 
+    if another_sender_running():
+        print("Another sender is already running (check the tray icon / Task Manager).")
+        return 1
+
     timer_enabled = False
     camera = None
     threads = []
@@ -1706,6 +2148,8 @@ def main():
             raise RuntimeError(f"Invalid ROTATION '{ROTATION}'.")
         if FIT_MODE not in ("letterbox", "stretch"):
             raise RuntimeError(f"Invalid FIT_MODE '{FIT_MODE}'.")
+        if CAPTURE_MODE not in ("video", "grab"):
+            raise RuntimeError(f"Invalid CAPTURE_MODE '{CAPTURE_MODE}'.")
         if CODEC not in ("h264", "jpeg"):
             raise RuntimeError(f"Invalid CODEC '{CODEC}'.")
         if not 1 <= FPS <= 120:
@@ -1714,7 +2158,7 @@ def main():
             raise RuntimeError("JPEG_QUALITY must be between 1 and 100.")
 
         timer_enabled = enable_high_resolution_timer()
-        boost_process()
+        apply_power_settings()
         cv2.setNumThreads(1)
         if not wait_for_tablet():
             return
@@ -1723,7 +2167,11 @@ def main():
         print(f"Selected DXGI output: Device {device}, Output {output}, "
               f"{resolution[0]}x{resolution[1]}")
 
-        camera = dxcam.create(device_idx=device, output_idx=output, output_color="BGR")
+        try:
+            camera = dxcam.create(device_idx=device, output_idx=output, output_color="BGR",
+                                  max_buffer_len=DXCAM_BUFFER_FRAMES)
+        except TypeError:                       # a DXcam without that option
+            camera = dxcam.create(device_idx=device, output_idx=output, output_color="BGR")
         if camera is None:
             raise RuntimeError("DXcam could not initialize the selected virtual display.")
 
@@ -1731,24 +2179,27 @@ def main():
         mouse_controller = WindowsMouse(camera, device, output)
         gesture_handler = TouchGestureHandler(mouse_controller)
         if CURSOR_OVERLAY:
-            cursor_overlay = CursorOverlay(CURSOR_SCALE)
+            cursor_overlay = SafeOverlay(CursorOverlay(CURSOR_SCALE))
 
-        camera.start(target_fps=FPS, video_mode=True)
+        if CAPTURE_MODE == "video":
+            camera.start(target_fps=FPS, video_mode=True)
 
         print(f"Output: {WIDTH}x{HEIGHT} | Rotation: {ROTATION} | Fit: {FIT_MODE}")
         codec_info = (f"H.264 {ENCODER} CRF {H264_CRF}" if CODEC == "h264"
                       else f"JPEG quality {JPEG_QUALITY}")
-        print(f"{FPS} FPS | {codec_info}")
+        print(f"{FPS} FPS | {codec_info} | capture: {CAPTURE_MODE} | priority boost: {'on' if BOOST else 'off'}")
         print("Touch gestures: enabled | Cursor overlay:",
               f"on (x{CURSOR_SCALE})" if CURSOR_OVERLAY else "off")
 
+        capture_target = capture_worker if CAPTURE_MODE == "video" else grab_capture_worker
         threads = [
-            threading.Thread(target=capture_worker, args=(camera,), daemon=True, name="CaptureWorker"),
+            threading.Thread(target=capture_target, args=(camera,), daemon=True, name="CaptureWorker"),
             threading.Thread(target=stream_worker, daemon=True, name="StreamWorker"),
             threading.Thread(target=report_stats, daemon=True, name="StatsWorker"),
-            threading.Thread(target=capture_watchdog, args=(camera,), daemon=True,
-                             name="CaptureWatchdog"),
         ]
+        if CAPTURE_MODE == "video":     # grab mode has no DXcam thread that could stall
+            threads.append(threading.Thread(target=capture_watchdog, args=(camera,),
+                                            daemon=True, name="CaptureWatchdog"))
         for thread in threads:
             thread.start()
 
@@ -1791,4 +2242,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

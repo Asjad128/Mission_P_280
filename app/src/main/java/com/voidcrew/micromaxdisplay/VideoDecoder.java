@@ -22,6 +22,7 @@ public final class VideoDecoder {
     public interface Listener {
         void onFirstFrame();               // first picture is on screen
         void onNeedKeyframe();             // ask the PC for an IDR
+        void onStats(float fps, float avgLatencyMs, int dropped);   // every ~2 s
         void onDecoderError(String message);
     }
 
@@ -299,11 +300,14 @@ public final class VideoDecoder {
 
                 long now = System.nanoTime();
                 if (now - statsStart >= 2000000000L) {
-                    Log.i(TAG, "Decode: " + (framesShown * 1000000000L / (now - statsStart))
+                    float fps = framesShown * 1000000000f / (now - statsStart);
+                    float avgMs = latencyCount > 0 ? latencySumUs / (float) latencyCount / 1000f : 0f;
+
+                    Log.i(TAG, "Decode: " + Math.round(fps)
                             + " FPS | dropped/resync: " + framesDropped
-                            + " | in-decoder latency avg "
-                            + (latencyCount > 0 ? latencySumUs / latencyCount / 1000 : 0)
+                            + " | in-decoder latency avg " + Math.round(avgMs)
                             + " ms, max " + (latencyMaxUs / 1000) + " ms");
+                    listener.onStats(fps, avgMs, framesDropped);
                     framesShown = 0;
                     framesDropped = 0;
                     latencySumUs = 0;

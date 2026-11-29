@@ -95,8 +95,11 @@ CURSOR_OVERLAY = True
 CURSOR_SCALE = 1.5          # sprite size multiplier; the tablet frame is smaller than the monitor
 
 # Efficiency
-BOOST = False                   # high process priority + EcoQoS opt-out. OFF by default:
-                                # only enable it if encode times are erratic on your PC
+DISABLE_POWER_THROTTLING = True # opt out of Windows "efficiency mode" (EcoQoS). A windowless
+                                # background process gets pushed onto slow cores, which made
+                                # encoding ~5x slower. ON by default.
+BOOST = False                   # high process priority. OFF by default: it can delay adb and
+                                # the display driver, and the line above does the real work
 CAPTURE_MODE = "video"          # "video": DXcam capture thread (default)
                                 # "grab":  our own paced loop, lowest CPU, skips unchanged frames
 IDLE_KEEPALIVE_SECONDS = 0.25   # grab mode: resend an unchanged screen at least this often
@@ -323,6 +326,7 @@ CONFIG_FIELDS = {
     "scroll_pixels_per_notch": ("SCROLL_PIXELS_PER_NOTCH", float),
     "keep_awake": ("KEEP_AWAKE", bool),
     "boost": ("BOOST", bool),
+    "disable_power_throttling": ("DISABLE_POWER_THROTTLING", bool),
     "capture_mode": ("CAPTURE_MODE", str),
     "idle_keepalive_seconds": ("IDLE_KEEPALIVE_SECONDS", float),
     "dxcam_buffer_frames": ("DXCAM_BUFFER_FRAMES", int),
@@ -1074,10 +1078,12 @@ cursor_overlay = None
 # --------------------------------------------------
 # PROCESS PERFORMANCE
 # --------------------------------------------------
-# BOOST (off by default): raises the process priority and opts out of EcoQoS
-# power throttling. It helped on a PC that throttled the console process, but a
-# high-priority process can also delay everything else (adb, the display
-# driver), so it is opt-in:  --boost on  /  "boost": true
+# Two separate switches, because they do different things:
+#  DISABLE_POWER_THROTTLING (on):  Windows treats a process without a visible
+#      window as background work and runs it on slow cores / low clocks. Measured
+#      here: Prep 10-22 ms and Encode 20-38 ms throttled vs 4-6 / 6-8 ms normally.
+#  BOOST (off): high process priority. Can also delay other programs (adb, the
+#      display driver), so it is opt-in:  --boost on  /  "boost": true
 
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 psapi = ctypes.WinDLL("psapi", use_last_error=True)
@@ -1164,23 +1170,40 @@ def another_sender_running():
         return False
 
 
+def disable_power_throttling():
+    """Opt out of EcoQoS. Returns a short description of what Windows accepted, or None.
+    Windows 11 additionally ignores timeBeginPeriod() for background processes
+    (0x4), which ruins frame pacing, so that is requested too when supported."""
+    process = kernel32.GetCurrentProcess()
+    try:
+        kernel32.SetProcessInformation.argtypes = [
+            wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
+        kernel32.SetProcessInformation.restype = wintypes.BOOL
+    except AttributeError:
+        return None                         # Windows older than 10 1709
+
+    # ControlMask picks the behaviours we override; StateMask=0 means "do not throttle".
+    for mask, label in ((0x1 | 0x4, "efficiency mode + timer resolution"),
+                        (0x1, "efficiency mode")):
+        state = PROCESS_POWER_THROTTLING_STATE(1, mask, 0)
+        if kernel32.SetProcessInformation(process, ProcessPowerThrottling,
+                                          ctypes.byref(state), ctypes.sizeof(state)):
+            return label
+    return None
+
+
 def apply_power_settings():
     process = kernel32.GetCurrentProcess()
 
-    if BOOST:
-        if kernel32.SetPriorityClass(process, HIGH_PRIORITY_CLASS):
-            print("Boost: process priority high")
-        try:
-            # ControlMask=1 (execution speed) with StateMask=0: "never throttle me".
-            kernel32.SetProcessInformation.argtypes = [
-                wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD]
-            kernel32.SetProcessInformation.restype = wintypes.BOOL
-            state = PROCESS_POWER_THROTTLING_STATE(1, 1, 0)
-            if kernel32.SetProcessInformation(process, ProcessPowerThrottling,
-                                              ctypes.byref(state), ctypes.sizeof(state)):
-                print("Boost: power throttling (EcoQoS) disabled")
-        except AttributeError:
-            pass                            # Windows older than 10 1709
+    if DISABLE_POWER_THROTTLING:
+        applied = disable_power_throttling()
+        if applied:
+            print(f"Power throttling: disabled ({applied})")
+        else:
+            print("Power throttling: could not be changed on this Windows version")
+
+    if BOOST and kernel32.SetPriorityClass(process, HIGH_PRIORITY_CLASS):
+        print("Process priority: high")
 
     if KEEP_AWAKE:
         kernel32.SetThreadExecutionState(
@@ -1623,7 +1646,7 @@ def touch_reader_worker(sock):
             if action == TOUCH_PONG:
                 sent = ping_times.pop(int(round(x)), None)
                 if sent is not None:
-                    last_rtt_ms = (time.monotonic() - sent) * 1000
+                    last_rtt_ms = (time.perf_counter() - sent) * 1000
                 continue
 
             if action == TOUCH_KEYFRAME:
@@ -1756,7 +1779,7 @@ def stream_worker():
                 ping_seq += 1
                 if len(ping_times) > 16:
                     ping_times.clear()
-                ping_times[ping_seq] = last_ping
+                ping_times[ping_seq] = time.perf_counter()
                 send_packet(sock, PKT_PING, struct.pack(">I", ping_seq))
 
             with stats_lock:
@@ -1896,8 +1919,10 @@ def parse_args():
     parser.add_argument("--encoder", help="libx264 | h264_nvenc | h264_qsv | h264_amf")
     parser.add_argument("--fps", type=int, help="capture/send frame rate (default 30)")
     parser.add_argument("--crf", type=int, help="H.264 quality, lower = sharper (default 23)")
+    parser.add_argument("--power-throttling", choices=["on", "off"],
+                        help="'off' (default) opts out of Windows efficiency-mode throttling")
     parser.add_argument("--boost", choices=["on", "off"],
-                        help="high process priority + no power throttling (default off)")
+                        help="high process priority (default off)")
     parser.add_argument("--capture-mode", choices=["video", "grab"],
                         help="video = DXcam thread (default), grab = paced loop, lowest CPU")
     parser.add_argument("--cursor", choices=["on", "off"], help="draw the mouse pointer (default on)")
@@ -1939,7 +1964,7 @@ def stdin_control_worker():
 def main():
     global ROTATION, JPEG_QUALITY, DEVICE_IDX, OUTPUT_IDX, ADB, DEBUG_TOUCH
     global CODEC, ENCODER, FPS, H264_CRF, CURSOR_OVERLAY, CURSOR_SCALE, cursor_overlay
-    global BOOST, CAPTURE_MODE
+    global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING
     global mouse_controller, gesture_handler
 
     args = parse_args()
@@ -1975,6 +2000,8 @@ def main():
         FPS = args.fps
     if args.crf is not None:
         H264_CRF = args.crf
+    if args.power_throttling:
+        DISABLE_POWER_THROTTLING = args.power_throttling == "off"
     if args.boost:
         BOOST = args.boost == "on"
     if args.capture_mode:
@@ -2047,7 +2074,7 @@ def main():
         print(f"Output: {WIDTH}x{HEIGHT} | Rotation: {ROTATION} | Fit: {FIT_MODE}")
         codec_info = (f"H.264 {ENCODER} CRF {H264_CRF}" if CODEC == "h264"
                       else f"JPEG quality {JPEG_QUALITY}")
-        print(f"{FPS} FPS | {codec_info} | capture: {CAPTURE_MODE} | boost: {'on' if BOOST else 'off'}")
+        print(f"{FPS} FPS | {codec_info} | capture: {CAPTURE_MODE} | priority boost: {'on' if BOOST else 'off'}")
         print("Touch gestures: enabled | Cursor overlay:",
               f"on (x{CURSOR_SCALE})" if CURSOR_OVERLAY else "off")
 

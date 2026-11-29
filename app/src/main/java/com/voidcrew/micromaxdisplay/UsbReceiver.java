@@ -45,6 +45,7 @@ public final class UsbReceiver {
     public static final int TOUCH_KEYFRAME = 5; // ask the PC for a fresh keyframe
     public static final int TOUCH_PING = 6;     // keep-alive: lets the PC detect a dead tablet
     public static final int TOUCH_PONG = 7;     // reply to PKT_PING, x = sequence number
+    public static final int TOUCH_STATS = 8;    // decoder stats for the PC's log: x = latency ms, y = FPS
 
     // The PC streams continuously (it repeats frames even on a static screen),
     // so 6 s of silence means the cable or the PC program is gone.
@@ -396,6 +397,15 @@ public final class UsbReceiver {
             touchQueue.offer(retained[i]);
         }
         return touchQueue.offer(packet);
+    }
+
+    /** Report decoder health to the PC, so it shows up in the PC's stats line (no logcat needed). */
+    public void sendStats(float fps, float avgLatencyMs, int dropped) {
+        if (!running || touchSocket == null || touchSocket.isClosed()) {
+            return;
+        }
+        touchQueue.offer(createTouchPacket(
+                TOUCH_STATS, Math.min(dropped, 255), avgLatencyMs, fps));
     }
 
     /** Ask Windows to send an IDR keyframe now (decoder start, resync, resume). */

@@ -255,7 +255,8 @@ class SenderProcess:
 # --------------------------------------------------------------------------
 
 DEFAULTS = {"fps": 30, "crf": 23, "cursor": True, "cursor_scale": 1.5,
-            "natural_scroll": True, "boost": False, "capture_mode": "video"}
+            "natural_scroll": True, "boost": False, "capture_mode": "video",
+            "disable_power_throttling": True, "encoder": "auto"}
 
 QUALITY_PRESETS = [
     ("Light  (24 FPS)", {"fps": 24, "crf": 26}),
@@ -471,6 +472,14 @@ class TrayApp:
                      lambda icon, item: self._apply({"capture_mode": "video"
                                                      if setting("capture_mode") == "grab" else "grab"}),
                      checked=lambda item: setting("capture_mode") == "grab"),
+                Item("Use GPU video encoder when available",
+                     lambda icon, item: self._apply({"encoder": "libx264"
+                                                     if setting("encoder") != "libx264" else "auto"}),
+                     checked=lambda item: setting("encoder") != "libx264"),
+                Item("Disable Windows power throttling (recommended)",
+                     lambda icon, item: self._apply({"disable_power_throttling":
+                                                     not setting("disable_power_throttling")}),
+                     checked=lambda item: bool(setting("disable_power_throttling"))),
                 Item("High process priority (boost)",
                      lambda icon, item: self._apply({"boost": not setting("boost")}),
                      checked=lambda item: bool(setting("boost"))),

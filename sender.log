@@ -1099,3 +1099,654 @@ Gesture: Cancelled
 Gesture: Cancelled
 Touch reader stopped.
 Sender stopped.
+
+=== 2026-11-29 00:19:14 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+
+=== 2026-11-29 00:19:14 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Output: 800x480 | Rotation: auto | Fit: letterbox
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Gesture: Cancelled
+Android receiver connected.
+Android receiver connected.
+Touch reader started.
+Touch reader started.
+Gesture: Cancelled
+Touch reader stopped.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Touch channel ready: Android handshake received.
+Capture 15.5 | Encode 0.0 | Sent 0.0 FPS | Prep 25.5 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+H.264 encoder: libx264
+H.264 encoder: libx264
+Sender stopped.
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 12.5 ms | Encode 25.7 ms | Send 0.3 ms | 3.12 Mbit/s | Skipped 0
+
+=== 2026-11-29 00:19:24 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+
+=== 2026-11-29 00:19:24 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Process priority: high
+Power throttling (EcoQoS): disabled
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Android receiver connected.
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Tablet stopped responding.
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 14.2 ms | Encode 26.3 ms | Send 0.4 ms | 1.85 Mbit/s | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Gesture: Cancelled
+Sender stopped.
+Capture 28.9 | Encode 0.0 | Sent 0.0 FPS | Prep 13.0 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+H.264 encoder: libx264
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 12.7 ms | Encode 25.0 ms | Send 0.4 ms | 1.04 Mbit/s | Skipped 0
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Transmission interrupted: timed out
+Touch reader error: [WinError 10038] An operation was attempted on something that is not a socket
+Gesture: Cancelled
+Touch reader stopped.
+Capture 30.0 | Encode 0.0 | Sent 0.0 FPS | Prep 13.7 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Android receiver connected.
+Touch channel ready: Android handshake received.
+Touch reader started.
+H.264 encoder: libx264
+Tablet stopped responding.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Gesture: Cancelled
+Touch reader stopped.
+Capture 30.0 | Encode 0.0 | Sent 0.0 FPS | Prep 12.7 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+Waiting for the tablet... plug in USB and enable USB debugging.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Capture 29.5 | Encode 0.0 | Sent 0.0 FPS | Prep 13.5 ms | Encode 0.0 ms | Send 0.0 ms | 0.00 Mbit/s | Skipped 0
+
+=== 2026-11-29 00:21:40 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23 | capture: video | boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Capture 28.5 | Encode 20.5 | Sent 20.5 FPS | Prep 10.4 ms | Encode 30.2 ms | Send 0.5 ms | Pipe 50 ms | RTT 16 ms | 2.59 Mbit/s | CPU 30% | RAM 106 MB | Skipped 2
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 30.4 | Encode 29.9 | Sent 29.9 FPS | Prep 9.9 ms | Encode 21.9 ms | Send 0.6 ms | Pipe 34 ms | RTT 0 ms | 1.03 Mbit/s | CPU 43% | RAM 108 MB | Skipped 1
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Click
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 8.6 ms | Encode 19.8 ms | Send 0.5 ms | Pipe 32 ms | RTT 0 ms | 0.54 Mbit/s | CPU 27% | RAM 108 MB | Skipped 2
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Capture 19.5 | Encode 18.5 | Sent 18.5 FPS | Prep 11.4 ms | Encode 38.5 ms | Send 0.6 ms | Pipe 56 ms | RTT 16 ms | 1.46 Mbit/s | CPU 25% | RAM 107 MB | Skipped 2
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Capture 14.8 | Encode 14.8 | Sent 14.8 FPS | Prep 9.8 ms | Encode 23.1 ms | Send 0.4 ms | Pipe 34 ms | RTT 15 ms | 0.03 Mbit/s | CPU 28% | RAM 106 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Capture 20.8 | Encode 19.8 | Sent 19.8 FPS | Prep 22.5 ms | Encode 35.3 ms | Send 0.6 ms | Pipe 68 ms | RTT 31 ms | 0.78 Mbit/s | CPU 19% | RAM 108 MB | Skipped 2
+Capture 25.4 | Encode 25.4 | Sent 25.4 FPS | Prep 8.0 ms | Encode 17.8 ms | Send 0.3 ms | Pipe 27 ms | RTT 47 ms | 0.54 Mbit/s | CPU 24% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.6 ms | Encode 12.4 ms | Send 0.3 ms | Pipe 19 ms | RTT 0 ms | 0.29 Mbit/s | CPU 6% | RAM 108 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Capture 27.4 | Encode 27.4 | Sent 27.4 FPS | Prep 8.0 ms | Encode 19.0 ms | Send 0.4 ms | Pipe 28 ms | RTT 0 ms | 0.04 Mbit/s | CPU 36% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.9 ms | Encode 12.9 ms | Send 0.3 ms | Pipe 19 ms | RTT 0 ms | 0.22 Mbit/s | CPU 16% | RAM 108 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 00:26:36 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23 | capture: grab | boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Capture 4.0 | Encode 2.5 | Sent 2.5 FPS | Prep 6.6 ms | Encode 15.8 ms | Send 0.4 ms | Pipe 22 ms | RTT 16 ms | 0.30 Mbit/s | CPU 9% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.6 ms | Encode 13.6 ms | Send 0.3 ms | Pipe 20 ms | RTT 0 ms | 0.00 Mbit/s | CPU 9% | RAM 83 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Capture 11.5 | Encode 11.5 | Sent 11.5 FPS | Prep 11.9 ms | Encode 24.8 ms | Send 0.5 ms | Pipe 43 ms | RTT 0 ms | 0.18 Mbit/s | CPU 27% | RAM 83 MB | Skipped 0
+Capture 7.5 | Encode 8.0 | Sent 8.0 FPS | Prep 14.6 ms | Encode 23.3 ms | Send 0.4 ms | Pipe 41 ms | RTT 15 ms | 0.10 Mbit/s | CPU 6% | RAM 83 MB | Skipped 0
+Capture 6.0 | Encode 5.5 | Sent 5.5 FPS | Prep 14.1 ms | Encode 28.7 ms | Send 0.7 ms | Pipe 46 ms | RTT 719 ms | 0.67 Mbit/s | CPU 12% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.8 ms | Encode 12.6 ms | Send 0.3 ms | Pipe 19 ms | RTT 0 ms | 0.00 Mbit/s | CPU 4% | RAM 84 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 9.5 | Encode 9.0 | Sent 9.0 FPS | Prep 8.8 ms | Encode 21.3 ms | Send 0.4 ms | Pipe 32 ms | RTT 0 ms | 0.13 Mbit/s | CPU 43% | RAM 85 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Capture 7.9 | Encode 7.9 | Sent 7.9 FPS | Prep 10.3 ms | Encode 43.2 ms | Send 0.4 ms | Pipe 55 ms | RTT 16 ms | 0.39 Mbit/s | CPU 15% | RAM 84 MB | Skipped 0
+Capture 15.5 | Encode 16.0 | Sent 16.0 FPS | Prep 11.6 ms | Encode 26.4 ms | Send 0.3 ms | Pipe 40 ms | RTT 15 ms | 0.35 Mbit/s | CPU 36% | RAM 84 MB | Skipped 0
+Capture 13.0 | Encode 13.0 | Sent 13.0 FPS | Prep 10.9 ms | Encode 24.5 ms | Send 0.4 ms | Pipe 38 ms | RTT 16 ms | 0.34 Mbit/s | CPU 21% | RAM 84 MB | Skipped 0
+Capture 15.5 | Encode 15.5 | Sent 15.5 FPS | Prep 10.4 ms | Encode 24.0 ms | Send 0.6 ms | Pipe 36 ms | RTT 0 ms | 0.35 Mbit/s | CPU 34% | RAM 84 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 00:32:14 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23 | capture: grab | boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 16.4 | Encode 0.0 | Sent 0.0 FPS | Prep 11.2 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | 0.00 Mbit/s | CPU 39% | RAM 74 MB | Skipped 0
+H.264 encoder: libx264
+Capture 15.5 | Encode 16.0 | Sent 16.0 FPS | Prep 10.7 ms | Encode 24.8 ms | Send 0.4 ms | Pipe 38 ms | RTT 0 ms | 0.36 Mbit/s | CPU 47% | RAM 83 MB | Skipped 0
+Capture 15.0 | Encode 15.0 | Sent 15.0 FPS | Prep 11.0 ms | Encode 29.3 ms | Send 0.5 ms | Pipe 43 ms | RTT 62 ms | 0.20 Mbit/s | CPU 30% | RAM 85 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Capture 5.0 | Encode 5.0 | Sent 5.0 FPS | Prep 11.5 ms | Encode 19.9 ms | Send 0.3 ms | Pipe 33 ms | RTT 15 ms | 0.00 Mbit/s | CPU 13% | RAM 84 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Capture 7.0 | Encode 7.0 | Sent 7.0 FPS | Prep 9.1 ms | Encode 19.6 ms | Send 0.4 ms | Pipe 30 ms | RTT 0 ms | 0.04 Mbit/s | CPU 11% | RAM 84 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 00:35:43 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+
+Capture 5.5 | Encode 5.5 | Sent 5.5 FPS | Prep 7.7 ms | Encode 17.2 ms | Send 0.3 ms | Pipe 26 ms | RTT 6 ms | 0.21 Mbit/s | CPU 11% | RAM 83 MB | Skipped 0
+Capture 5.8 | Encode 5.8 | Sent 5.8 FPS | Prep 23.7 ms | Encode 22.5 ms | Send 0.3 ms | Pipe 48 ms | RTT 13 ms | 0.00 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 00:38:52 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+H.264 encoder: libx264
+Capture 25.1 | Encode 11.8 | Sent 11.8 FPS | Prep 9.7 ms | Encode 25.6 ms | Send 0.6 ms | Pipe 40 ms | RTT 127 ms | 0.35 Mbit/s | CPU 31% | RAM 108 MB | Skipped 1
+Gesture: Click
+Gesture: Click
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 25.0 | Encode 25.5 | Sent 25.5 FPS | Prep 9.1 ms | Encode 24.5 ms | Send 0.4 ms | Pipe 37 ms | RTT 5 ms | 0.98 Mbit/s | CPU 27% | RAM 107 MB | Skipped 0
+Capture 19.5 | Encode 17.5 | Sent 17.5 FPS | Prep 14.3 ms | Encode 47.0 ms | Send 0.9 ms | Pipe 73 ms | RTT 9 ms | 0.65 Mbit/s | CPU 17% | RAM 108 MB | Skipped 5
+Capture 27.9 | Encode 26.4 | Sent 26.4 FPS | Prep 9.4 ms | Encode 21.9 ms | Send 0.7 ms | Pipe 35 ms | RTT 5 ms | 0.66 Mbit/s | CPU 13% | RAM 108 MB | Skipped 2
+Gesture: Scroll
+Gesture: Scroll
+Capture 25.0 | Encode 24.0 | Sent 24.0 FPS | Prep 11.7 ms | Encode 27.9 ms | Send 0.5 ms | Pipe 44 ms | RTT 7 ms | 0.72 Mbit/s | CPU 23% | RAM 108 MB | Skipped 2
+Capture 29.0 | Encode 28.0 | Sent 28.0 FPS | Prep 9.8 ms | Encode 18.2 ms | Send 0.4 ms | Pipe 29 ms | RTT 7 ms | 0.34 Mbit/s | CPU 16% | RAM 108 MB | Skipped 1
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 9.4 ms | Encode 17.6 ms | Send 0.3 ms | Pipe 29 ms | RTT 8 ms | 0.34 Mbit/s | CPU 20% | RAM 108 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 15.0 | Encode 14.5 | Sent 14.5 FPS | Prep 20.5 ms | Encode 45.1 ms | Send 0.8 ms | Pipe 73 ms | RTT 373 ms | 0.50 Mbit/s | CPU 13% | RAM 107 MB | Skipped 2
+Gesture: Scroll
+Gesture: Click
+Gesture: Scroll
+Capture 15.5 | Encode 16.0 | Sent 16.0 FPS | Prep 12.0 ms | Encode 31.7 ms | Send 0.5 ms | Pipe 47 ms | RTT 43 ms | 0.13 Mbit/s | CPU 27% | RAM 107 MB | Skipped 0
+Capture 24.5 | Encode 24.0 | Sent 24.0 FPS | Prep 12.5 ms | Encode 32.9 ms | Send 0.6 ms | Pipe 50 ms | RTT 11 ms | 0.53 Mbit/s | CPU 31% | RAM 108 MB | Skipped 0
+
+=== 2026-11-29 00:48:07 sender started ===
+
+=== 2026-11-29 00:49:00 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+
+=== 2026-11-29 00:49:00 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 libx264 CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 24.5 | Encode 0.0 | Sent 0.0 FPS | Prep 14.7 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | 0.00 Mbit/s | CPU 7% | RAM 89 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Capture 31.0 | Encode 0.0 | Sent 0.0 FPS | Prep 10.1 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | 0.00 Mbit/s | CPU 20% | RAM 89 MB | Skipped 0
+H.264 encoder: libx264
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264
+Touch channel ready: Android handshake received.
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 6.2 ms | Encode 14.7 ms | Send 0.4 ms | Pipe 22 ms | RTT 7 ms | 0.34 Mbit/s | CPU 15% | RAM 107 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Capture 27.3 | Encode 26.8 | Sent 26.8 FPS | Prep 11.1 ms | Encode 30.3 ms | Send 0.7 ms | Pipe 46 ms | RTT 10 ms | 1.16 Mbit/s | CPU 32% | RAM 108 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 21.9 | Encode 19.9 | Sent 19.9 FPS | Prep 13.3 ms | Encode 34.8 ms | Send 0.7 ms | Pipe 58 ms | RTT 43 ms | 0.88 Mbit/s | CPU 24% | RAM 108 MB | Skipped 4
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Capture 11.0 | Encode 10.0 | Sent 10.0 FPS | Prep 34.3 ms | Encode 68.8 ms | Send 0.4 ms | Pipe 122 ms | RTT 9 ms | 0.27 Mbit/s | CPU 15% | RAM 109 MB | Skipped 1
+Capture 30.5 | Encode 25.5 | Sent 25.5 FPS | Prep 11.6 ms | Encode 33.4 ms | Send 0.9 ms | Pipe 51 ms | RTT 91 ms | 2.07 Mbit/s | CPU 20% | RAM 108 MB | Skipped 9
+Capture 25.4 | Encode 25.4 | Sent 25.4 FPS | Prep 13.5 ms | Encode 31.2 ms | Send 0.7 ms | Pipe 52 ms | RTT 7 ms | 0.36 Mbit/s | CPU 36% | RAM 107 MB | Skipped 1
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 9.4 ms | Encode 24.4 ms | Send 0.5 ms | Pipe 37 ms | RTT 7 ms | 0.58 Mbit/s | CPU 26% | RAM 107 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001AC8FA0F420>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000000000000015C
+Capture size changed to 768x1280
+Capture 29.3 | Encode 27.8 | Sent 27.8 FPS | Prep 13.3 ms | Encode 30.2 ms | Send 0.6 ms | Pipe 48 ms | RTT 9 ms | 0.62 Mbit/s | CPU 27% | RAM 111 MB | Skipped 3
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Capture 29.7 | Encode 29.2 | Sent 29.2 FPS | Prep 9.6 ms | Encode 15.7 ms | Send 0.4 ms | Pipe 26 ms | RTT 8 ms | 0.31 Mbit/s | CPU 18% | RAM 110 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Capture 27.0 | Encode 25.5 | Sent 25.5 FPS | Prep 16.9 ms | Encode 31.8 ms | Send 0.6 ms | Pipe 59 ms | RTT 14 ms | 0.95 Mbit/s | CPU 27% | RAM 109 MB | Skipped 3
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 16.6 | Encode 14.7 | Sent 14.7 FPS | Prep 24.7 ms | Encode 43.2 ms | Send 1.0 ms | Pipe 74 ms | RTT 75 ms | 0.40 Mbit/s | CPU 13% | RAM 109 MB | Skipped 2
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 29.4 | Encode 29.4 | Sent 29.4 FPS | Prep 13.7 ms | Encode 23.5 ms | Send 0.5 ms | Pipe 39 ms | RTT 8 ms | 0.62 Mbit/s | CPU 22% | RAM 109 MB | Skipped 0
+Capture 9.2 | Encode 10.1 | Sent 10.1 FPS | Prep 21.7 ms | Encode 31.1 ms | Send 0.5 ms | Pipe 60 ms | RTT 668 ms | 0.26 Mbit/s | CPU 9% | RAM 108 MB | Skipped 0
+Capture 10.5 | Encode 9.6 | Sent 9.6 FPS | Prep 22.0 ms | Encode 41.9 ms | Send 3.2 ms | Pipe 73 ms | RTT 96 ms | 0.92 Mbit/s | CPU 12% | RAM 109 MB | Skipped 1
+Capture 17.0 | Encode 17.0 | Sent 17.0 FPS | Prep 25.1 ms | Encode 47.5 ms | Send 1.4 ms | Pipe 83 ms | RTT 238 ms | 0.50 Mbit/s | CPU 22% | RAM 109 MB | Skipped 0
+Capture 21.5 | Encode 20.5 | Sent 20.5 FPS | Prep 27.5 ms | Encode 37.6 ms | Send 1.3 ms | Pipe 77 ms | RTT 8 ms | 0.22 Mbit/s | CPU 16% | RAM 108 MB | Skipped 3
+Capture 5.4 | Encode 5.4 | Sent 5.4 FPS | Prep 90.7 ms | Encode 107.3 ms | Send 0.7 ms | Pipe 215 ms | RTT 55 ms | 0.43 Mbit/s | CPU 5% | RAM 109 MB | Skipped 0
+Capture 9.6 | Encode 8.2 | Sent 8.2 FPS | Prep 52.3 ms | Encode 97.8 ms | Send 1.3 ms | Pipe 191 ms | RTT 203 ms | 0.14 Mbit/s | CPU 5% | RAM 110 MB | Skipped 2
+Capture 8.0 | Encode 7.5 | Sent 7.5 FPS | Prep 64.0 ms | Encode 71.6 ms | Send 0.6 ms | Pipe 141 ms | RTT 27 ms | 0.13 Mbit/s | CPU 10% | RAM 109 MB | Skipped 0
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Capture 27.0 | Encode 27.0 | Sent 27.0 FPS | Prep 17.1 ms | Encode 28.5 ms | Send 0.5 ms | Pipe 51 ms | RTT 18 ms | 0.82 Mbit/s | CPU 27% | RAM 110 MB | Skipped 0
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Capture 22.5 | Encode 21.5 | Sent 21.5 FPS | Prep 20.7 ms | Encode 38.3 ms | Send 0.7 ms | Pipe 67 ms | RTT 188 ms | 0.91 Mbit/s | CPU 19% | RAM 110 MB | Skipped 3
+Gesture: Click
+Gesture: Click
+Capture 12.5 | Encode 12.0 | Sent 12.0 FPS | Prep 30.0 ms | Encode 44.4 ms | Send 0.3 ms | Pipe 82 ms | RTT 573 ms | 0.41 Mbit/s | CPU 11% | RAM 109 MB | Skipped 1
+Capture 24.0 | Encode 23.0 | Sent 23.0 FPS | Prep 19.1 ms | Encode 36.6 ms | Send 0.6 ms | Pipe 63 ms | RTT 37 ms | 0.89 Mbit/s | CPU 20% | RAM 110 MB | Skipped 2
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 13.7 ms | Encode 26.8 ms | Send 0.5 ms | Pipe 44 ms | RTT 56 ms | 1.20 Mbit/s | CPU 33% | RAM 110 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 11.5 ms | Encode 23.0 ms | Send 0.4 ms | Pipe 37 ms | RTT 33 ms | 0.55 Mbit/s | CPU 12% | RAM 110 MB | Skipped 0
+Capture 26.4 | Encode 24.9 | Sent 24.9 FPS | Prep 18.6 ms | Encode 31.7 ms | Send 0.5 ms | Pipe 56 ms | RTT 12 ms | 0.55 Mbit/s | CPU 27% | RAM 110 MB | Skipped 3
+
+=== 2026-11-29 01:08:59 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+
+=== 2026-11-29 01:08:59 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+Capture 27.0 | Encode 24.0 | Sent 24.0 FPS | Prep 20.3 ms | Encode 37.9 ms | Send 0.7 ms | Pipe 65 ms | RTT 17 ms | 1.10 Mbit/s | CPU 15% | RAM 110 MB | Skipped 6
+
+=== 2026-11-29 01:09:12 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.0 ms | Encode 16.0 ms | Send 0.4 ms | Pipe 26 ms | RTT 3 ms | 0.55 Mbit/s | CPU 17% | RAM 109 MB | Skipped 0
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 14.2 ms | Encode 27.7 ms | Send 0.5 ms | Pipe 47 ms | RTT 17 ms | 0.55 Mbit/s | CPU 27% | RAM 109 MB | Skipped 2
+Capture 28.0 | Encode 26.5 | Sent 26.5 FPS | Prep 16.9 ms | Encode 33.5 ms | Send 0.6 ms | Pipe 56 ms | RTT 10 ms | 1.22 Mbit/s | CPU 23% | RAM 109 MB | Skipped 9
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=768x1280).
+Capture size changed to 1280x768
+Capture 19.9 | Encode 20.4 | Sent 20.4 FPS | Prep 10.4 ms | Encode 25.3 ms | Send 0.7 ms | Pipe 38 ms | RTT 65 ms | 0.30 Mbit/s | CPU 25% | RAM 108 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Capture size changed to 768x1280
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=768x1280).
+Capture size changed to 1280x768
+Capture 27.5 | Encode 26.0 | Sent 26.0 FPS | Prep 11.4 ms | Encode 32.0 ms | Send 0.5 ms | Pipe 48 ms | RTT 13 ms | 1.26 Mbit/s | CPU 47% | RAM 109 MB | Skipped 3
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 10.0 ms | Encode 25.0 ms | Send 0.5 ms | Pipe 39 ms | RTT 8 ms | 1.00 Mbit/s | CPU 44% | RAM 109 MB | Skipped 0
+Capture 28.5 | Encode 28.0 | Sent 28.0 FPS | Prep 10.7 ms | Encode 25.3 ms | Send 0.6 ms | Pipe 40 ms | RTT 10 ms | 0.78 Mbit/s | CPU 34% | RAM 109 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Capture 23.4 | Encode 22.9 | Sent 22.9 FPS | Prep 12.5 ms | Encode 32.1 ms | Send 0.6 ms | Pipe 51 ms | RTT 58 ms | 0.74 Mbit/s | CPU 24% | RAM 99 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.1 ms | Encode 24.5 ms | Send 0.5 ms | Pipe 38 ms | RTT 10 ms | 0.91 Mbit/s | CPU 44% | RAM 99 MB | Skipped 0
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 9.9 ms | Encode 24.2 ms | Send 0.4 ms | Pipe 36 ms | RTT 6 ms | 0.97 Mbit/s | CPU 55% | RAM 98 MB | Skipped 1
+Capture 29.5 | Encode 30.5 | Sent 30.5 FPS | Prep 9.7 ms | Encode 24.1 ms | Send 0.5 ms | Pipe 37 ms | RTT 6 ms | 0.98 Mbit/s | CPU 41% | RAM 101 MB | Skipped 0
+Capture 17.0 | Encode 17.5 | Sent 17.5 FPS | Prep 11.0 ms | Encode 29.0 ms | Send 0.6 ms | Pipe 45 ms | RTT 13 ms | 0.74 Mbit/s | CPU 22% | RAM 98 MB | Skipped 0
+Capture 29.4 | Encode 29.4 | Sent 29.4 FPS | Prep 10.3 ms | Encode 24.5 ms | Send 0.4 ms | Pipe 38 ms | RTT 12 ms | 1.12 Mbit/s | CPU 54% | RAM 99 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 10.1 ms | Encode 22.4 ms | Send 0.4 ms | Pipe 35 ms | RTT 6 ms | 0.50 Mbit/s | CPU 45% | RAM 99 MB | Skipped 0
+Capture 29.4 | Encode 29.9 | Sent 29.9 FPS | Prep 9.9 ms | Encode 24.3 ms | Send 0.5 ms | Pipe 37 ms | RTT 5 ms | 0.93 Mbit/s | CPU 39% | RAM 98 MB | Skipped 0
+Capture 29.0 | Encode 28.0 | Sent 28.0 FPS | Prep 11.0 ms | Encode 28.5 ms | Send 0.6 ms | Pipe 46 ms | RTT 42 ms | 0.90 Mbit/s | CPU 32% | RAM 99 MB | Skipped 2
+Capture 29.0 | Encode 29.5 | Sent 29.5 FPS | Prep 10.2 ms | Encode 24.5 ms | Send 0.5 ms | Pipe 37 ms | RTT 10 ms | 0.94 Mbit/s | CPU 43% | RAM 98 MB | Skipped 0
+Capture 29.4 | Encode 29.4 | Sent 29.4 FPS | Prep 10.2 ms | Encode 25.3 ms | Send 0.5 ms | Pipe 39 ms | RTT 19 ms | 0.92 Mbit/s | CPU 40% | RAM 91 MB | Skipped 1
+Capture 30.5 | Encode 30.5 | Sent 30.5 FPS | Prep 9.8 ms | Encode 24.3 ms | Send 0.6 ms | Pipe 37 ms | RTT 8 ms | 0.91 Mbit/s | CPU 42% | RAM 91 MB | Skipped 0
+Capture 16.7 | Encode 17.2 | Sent 17.2 FPS | Prep 13.0 ms | Encode 35.7 ms | Send 1.0 ms | Pipe 54 ms | RTT 11 ms | 0.68 Mbit/s | CPU 23% | RAM 91 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.4 ms | Encode 23.5 ms | Send 0.4 ms | Pipe 36 ms | RTT 8 ms | 1.02 Mbit/s | CPU 34% | RAM 91 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.6 ms | Encode 22.5 ms | Send 0.4 ms | Pipe 33 ms | RTT 5 ms | 1.04 Mbit/s | CPU 38% | RAM 91 MB | Skipped 0
+Capture 29.9 | Encode 30.4 | Sent 30.4 FPS | Prep 9.5 ms | Encode 23.3 ms | Send 0.4 ms | Pipe 35 ms | RTT 8 ms | 0.88 Mbit/s | CPU 49% | RAM 91 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 9.3 ms | Encode 23.1 ms | Send 0.4 ms | Pipe 35 ms | RTT 8 ms | 1.01 Mbit/s | CPU 59% | RAM 92 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 11.0 ms | Encode 23.5 ms | Send 0.5 ms | Pipe 37 ms | RTT 6 ms | 0.91 Mbit/s | CPU 58% | RAM 91 MB | Skipped 0
+Capture 13.0 | Encode 14.0 | Sent 14.0 FPS | Prep 11.0 ms | Encode 26.0 ms | Send 0.7 ms | Pipe 42 ms | RTT 13 ms | 0.62 Mbit/s | CPU 20% | RAM 91 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.3 ms | Encode 23.9 ms | Send 0.4 ms | Pipe 36 ms | RTT 6 ms | 0.99 Mbit/s | CPU 45% | RAM 92 MB | Skipped 0
+Capture 29.9 | Encode 30.4 | Sent 30.4 FPS | Prep 9.3 ms | Encode 24.4 ms | Send 0.4 ms | Pipe 36 ms | RTT 18 ms | 0.84 Mbit/s | CPU 48% | RAM 88 MB | Skipped 0
+Capture 29.8 | Encode 29.8 | Sent 29.8 FPS | Prep 10.2 ms | Encode 25.0 ms | Send 0.4 ms | Pipe 39 ms | RTT 7 ms | 0.86 Mbit/s | CPU 49% | RAM 88 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.7 ms | Encode 22.5 ms | Send 0.5 ms | Pipe 34 ms | RTT 15 ms | 0.45 Mbit/s | CPU 39% | RAM 88 MB | Skipped 0
+Capture 29.8 | Encode 30.3 | Sent 30.3 FPS | Prep 10.1 ms | Encode 22.9 ms | Send 0.4 ms | Pipe 35 ms | RTT 5 ms | 0.95 Mbit/s | CPU 42% | RAM 89 MB | Skipped 0
+Capture 29.8 | Encode 29.8 | Sent 29.8 FPS | Prep 9.5 ms | Encode 25.7 ms | Send 0.5 ms | Pipe 39 ms | RTT 7 ms | 1.08 Mbit/s | CPU 46% | RAM 90 MB | Skipped 0
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 10.0 ms | Encode 22.0 ms | Send 0.4 ms | Pipe 34 ms | RTT 9 ms | 0.83 Mbit/s | CPU 30% | RAM 90 MB | Skipped 0
+Capture 29.8 | Encode 29.8 | Sent 29.8 FPS | Prep 11.1 ms | Encode 28.5 ms | Send 0.5 ms | Pipe 46 ms | RTT 11 ms | 0.96 Mbit/s | CPU 41% | RAM 90 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.9 ms | Encode 24.1 ms | Send 0.4 ms | Pipe 36 ms | RTT 5 ms | 1.12 Mbit/s | CPU 43% | RAM 90 MB | Skipped 0
+Capture 29.0 | Encode 29.5 | Sent 29.5 FPS | Prep 10.4 ms | Encode 24.6 ms | Send 0.8 ms | Pipe 40 ms | RTT 30 ms | 0.87 Mbit/s | CPU 45% | RAM 89 MB | Skipped 0
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 9.8 ms | Encode 24.4 ms | Send 0.4 ms | Pipe 37 ms | RTT 5 ms | 0.96 Mbit/s | CPU 37% | RAM 102 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 8.9 ms | Encode 23.6 ms | Send 0.4 ms | Pipe 34 ms | RTT 6 ms | 0.80 Mbit/s | CPU 53% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.3 ms | Encode 24.4 ms | Send 0.4 ms | Pipe 37 ms | RTT 6 ms | 0.91 Mbit/s | CPU 45% | RAM 103 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.0 ms | Encode 23.6 ms | Send 0.4 ms | Pipe 35 ms | RTT 7 ms | 1.01 Mbit/s | CPU 50% | RAM 102 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 8.5 ms | Encode 23.8 ms | Send 0.5 ms | Pipe 33 ms | RTT 5 ms | 1.05 Mbit/s | CPU 47% | RAM 102 MB | Skipped 0
+Capture 29.0 | Encode 28.5 | Sent 28.5 FPS | Prep 9.6 ms | Encode 26.5 ms | Send 0.4 ms | Pipe 38 ms | RTT 3 ms | 1.03 Mbit/s | CPU 36% | RAM 102 MB | Skipped 1
+
+=== 2026-11-29 01:30:26 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+
+=== 2026-11-29 01:30:26 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 7.3 ms | Encode 19.3 ms | Send 0.3 ms | Pipe 27 ms | RTT 7 ms | 1.03 Mbit/s | CPU 37% | RAM 101 MB | Skipped 0
+
+=== 2026-11-29 01:30:38 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.6 ms | Encode 22.2 ms | Send 0.4 ms | Pipe 32 ms | RTT 15 ms | 1.42 Mbit/s | CPU 38% | RAM 102 MB | Skipped 0
+
+=== 2026-11-29 01:30:59 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+
+=== 2026-11-29 01:30:59 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
