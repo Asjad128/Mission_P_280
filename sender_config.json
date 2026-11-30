@@ -4,5 +4,6 @@
   "cursor": true,
   "cursor_scale": 1.5,
   "natural_scroll": true,
-  "capture_mode": "grab"
+  "capture_mode": "video",
+  "input_mode": "touch"
 }

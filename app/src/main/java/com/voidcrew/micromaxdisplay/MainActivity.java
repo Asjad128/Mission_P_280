@@ -50,7 +50,14 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     private boolean idleShowing = false;
     private volatile int connState = UsbReceiver.STATE_STARTING;
 
-    private boolean fullscreenMode = true;
+    // Three screen modes (Android 4.x has no true immersive mode, see forceHideSystemUi):
+    //   NORMAL     both system bars visible, the app fits between them
+    //   FULL       status bar and navigation bar hidden
+    //   NO_STATUS  only the status bar hidden; the navigation bar stays and never moves
+    private static final int SCREEN_NORMAL = 0;
+    private static final int SCREEN_FULL = 1;
+    private static final int SCREEN_NO_STATUS = 2;
+    private int screenMode = SCREEN_FULL;
     // Tracks the window flag so it is only changed when the mode changes.
     private boolean windowFullscreenSet = false;
 
@@ -87,6 +94,13 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
 
     private static final float IDLE_MARGIN_FULLSCREEN = 0.05f;
     private static final float IDLE_MARGIN_WITH_BARS = 0.01f;
+
+    private final Runnable rehideSystemUiRunnable = new Runnable() {
+        @Override
+        public void run() {
+            forceHideSystemUi();
+        }
+    };
 
     private final Runnable hideOverlayRunnable = new Runnable() {
         @Override
@@ -162,7 +176,9 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         settings = AppSettings.get(this);
 
         uiPrefs = getSharedPreferences(AppSettings.PREFS, MODE_PRIVATE);
-        fullscreenMode = uiPrefs.getBoolean("fullscreen", true);
+        // "screen_mode" replaces the old on/off "fullscreen" preference.
+        screenMode = uiPrefs.getInt("screen_mode",
+                uiPrefs.getBoolean("fullscreen", true) ? SCREEN_FULL : SCREEN_NORMAL);
 
         topEdgePx = dp(TOP_EDGE_DP);
         swipeThresholdPx = dp(SWIPE_THRESHOLD_DP);
@@ -174,17 +190,17 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         applyFullscreen();
         applyKeepAwake();
 
-        // Single guarded re-hide: only when the system actually showed the
-        // bars while we are in full-screen mode.
+        // The system showed the navigation bar again (on Android 4.x every touch does):
+        // hide it once more. Only in FULL mode, and only when it is really visible.
         getWindow().getDecorView().setOnSystemUiVisibilityChangeListener(
                 new View.OnSystemUiVisibilityChangeListener() {
                     @Override
                     public void onSystemUiVisibilityChange(int visibility) {
-                        if (!fullscreenMode || destroyed) {
+                        if (screenMode != SCREEN_FULL || destroyed) {
                             return;
                         }
                         if ((visibility & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0) {
-                            applyFullscreen();
+                            scheduleHideSystemUi(80);
                         }
                     }
                 });
@@ -267,7 +283,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
 
         idleView = new IdleView(this, settings);
         idleView.setSafeBottomFraction(
-                fullscreenMode ? IDLE_MARGIN_FULLSCREEN : IDLE_MARGIN_WITH_BARS);
+                screenMode == SCREEN_FULL ? IDLE_MARGIN_FULLSCREEN : IDLE_MARGIN_WITH_BARS);
         idleView.setDimListener(new IdleView.DimListener() {
             @Override
             public void onDimChanged(boolean dimmed) {
@@ -401,57 +417,123 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     // ------------------------------------------------------------- full screen
 
     /**
-     * Two strict modes:
-     *  - Full screen: bars hidden, layout locked to the full screen size.
-     *  - Exit full screen: bars always visible, app fits above them.
-     * Window flags are only touched when the mode actually changes, because
-     * changing them forces a re-layout (that was the idle-screen flicker).
+     * Applies the current screen mode.
+     * Window flags are only touched when they really change, because changing them
+     * forces a re-layout (that was the idle-screen flicker).
      */
     private void applyFullscreen() {
         View decor = getWindow().getDecorView();
+        boolean hideStatusBar = screenMode != SCREEN_NORMAL;
 
-        if (fullscreenMode) {
-            if (!windowFullscreenSet) {
-                getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
-                windowFullscreenSet = true;
-            }
+        if (hideStatusBar && !windowFullscreenSet) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            windowFullscreenSet = true;
+        } else if (!hideStatusBar && windowFullscreenSet) {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
+            windowFullscreenSet = false;
+        }
 
-            int flags = View.SYSTEM_UI_FLAG_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
-
-            if (Build.VERSION.SDK_INT >= 19) {
-                flags |= View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
-            }
-
-            decor.setSystemUiVisibility(flags);
+        if (screenMode == SCREEN_FULL) {
+            forceHideSystemUi();
         } else {
-            if (windowFullscreenSet) {
-                getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
-                windowFullscreenSet = false;
-            }
+            mainHandler.removeCallbacks(rehideSystemUiRunnable);
             decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
         }
     }
 
-    private void setFullscreenMode(boolean value) {
-        fullscreenMode = value;
-        uiPrefs.edit().putBoolean("fullscreen", value).apply();
+    private int fullscreenFlags() {
+        int flags = View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+
+        if (Build.VERSION.SDK_INT >= 19) {
+            flags |= View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+        }
+        return flags;
+    }
+
+    /**
+     * Hide the navigation bar again.
+     *
+     * Before Android 4.4 the system clears "hide navigation" on every touch, and it does
+     * NOT change the flags the app has set. Setting the same flags again is therefore a
+     * no-op and the bar stays on screen, covering part of the picture and eating touches
+     * (this was the bug). Reporting a different value first, and the real one a moment
+     * later, makes the system act on it.
+     */
+    private void forceHideSystemUi() {
+        if (screenMode != SCREEN_FULL || destroyed) {
+            return;
+        }
+
+        final View decor = getWindow().getDecorView();
+        boolean navigationVisible = (decor.getWindowSystemUiVisibility()
+                & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0;
+
+        if (Build.VERSION.SDK_INT >= 19 || !navigationVisible) {
+            decor.setSystemUiVisibility(fullscreenFlags());
+            return;
+        }
+
+        decor.setSystemUiVisibility(
+                fullscreenFlags() & ~View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+        mainHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!destroyed && screenMode == SCREEN_FULL) {
+                    getWindow().getDecorView().setSystemUiVisibility(fullscreenFlags());
+                }
+            }
+        }, 40);
+    }
+
+    private void scheduleHideSystemUi(long delayMs) {
+        mainHandler.removeCallbacks(rehideSystemUiRunnable);
+        mainHandler.postDelayed(rehideSystemUiRunnable, delayMs);
+    }
+
+    private void setScreenMode(int mode) {
+        screenMode = mode;
+        uiPrefs.edit().putInt("screen_mode", mode).apply();
         applyFullscreen();
         updateFullscreenLabel();
 
         if (idleView != null) {
             idleView.setSafeBottomFraction(
-                    value ? IDLE_MARGIN_FULLSCREEN : IDLE_MARGIN_WITH_BARS);
+                    mode == SCREEN_FULL ? IDLE_MARGIN_FULLSCREEN : IDLE_MARGIN_WITH_BARS);
+        }
+    }
+
+    private int nextScreenMode() {
+        switch (screenMode) {
+            case SCREEN_FULL:
+                return SCREEN_NO_STATUS;
+            case SCREEN_NO_STATUS:
+                return SCREEN_NORMAL;
+            default:
+                return SCREEN_FULL;
         }
     }
 
     private void updateFullscreenLabel() {
-        if (fullscreenLabel != null) {
-            fullscreenLabel.setText(fullscreenMode ? "Exit full screen" : "Full screen");
+        if (fullscreenLabel == null) {
+            return;
         }
+        String text;
+        switch (screenMode) {
+            case SCREEN_FULL:
+                text = "Screen: Full";
+                break;
+            case SCREEN_NO_STATUS:
+                text = "Screen: No status bar";
+                break;
+            default:
+                text = "Screen: Normal";
+                break;
+        }
+        fullscreenLabel.setText(text);
     }
 
     // ---------------------------------------------------------------- settings
@@ -675,7 +757,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
             @Override
             public void onClick(View view) {
                 hideExitOverlay();
-                setFullscreenMode(!fullscreenMode);
+                setScreenMode(nextScreenMode());
             }
         });
         updateFullscreenLabel();
@@ -860,6 +942,15 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         }
 
         boolean handled = super.dispatchTouchEvent(event);
+
+        // Android 4.x: a touch brings the navigation bar back. Look again once the finger
+        // is up (the system listener below is not always called) and hide it if needed.
+        if (action == MotionEvent.ACTION_UP && screenMode == SCREEN_FULL
+                && Build.VERSION.SDK_INT < 19
+                && (getWindow().getDecorView().getWindowSystemUiVisibility()
+                & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0) {
+            scheduleHideSystemUi(120);
+        }
 
         if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
             edgeState = EDGE_NONE;

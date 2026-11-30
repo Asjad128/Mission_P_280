@@ -78,6 +78,8 @@ CODEC = "h264"              # "h264" (hardware decoded on the tablet) or "jpeg" 
 ENCODER = "auto"            # auto = GPU if one works (NVIDIA / Intel / AMD), else CPU
                             # or force one: libx264 | h264_nvenc | h264_qsv | h264_amf
 H264_CRF = 23               # lower = sharper, bigger. 20-26 is a good range
+ENCODER_THREADS = 0         # CPU encoder threads. 0 = automatic: half the logical cores, 1-4.
+                            # (python sender.py --list-encoders measures what is fastest here)
 H264_KEYFRAME_SECONDS = 2   # periodic keyframe (safety net, the tablet can also request one)
 H264_MAX_KBPS = 12000       # peak bitrate cap (keeps keyframes from spiking)
 JPEG_QUALITY = 50           # only used with --codec jpeg
@@ -90,6 +92,13 @@ DOUBLE_TAP_SECONDS = 0.45       # two taps this close in time ...
 DOUBLE_TAP_SLOP_PX = 24         # ... and this close in space are snapped to one point
 SCROLL_PIXELS_PER_NOTCH = 50.0  # two-finger travel per wheel notch
 NATURAL_SCROLL = True           # True: content follows the fingers (phone style)
+
+# Input
+INPUT_MODE = "touch"            # "touch": real Windows touch injection (default; pinch, native
+                                #          scroll). Falls back to the mouse if Windows refuses it.
+                                # "mouse": gestures -> mouse clicks / drags / wheel
+FOCUS_ON_TAP = True             # bring the tapped window to the front first, like a real click
+CLICK_HOLD_SECONDS = 0.03       # how long a click stays pressed (0-length clicks are dropped by some apps)
 
 # Cursor overlay (DXcam does not capture the mouse pointer)
 CURSOR_OVERLAY = True
@@ -104,6 +113,9 @@ BOOST = False                   # high process priority. OFF by default: it can 
 CAPTURE_MODE = "video"          # "video": DXcam capture thread (default)
                                 # "grab":  our own paced loop, lowest CPU, skips unchanged frames
 IDLE_KEEPALIVE_SECONDS = 0.25   # grab mode: resend an unchanged screen at least this often
+GRAB_TAIL_FRAMES = 4            # grab mode: after a change keep sending this many frames at full
+                                # rate. The tablet's decoder holds the newest frame until the next
+                                # one arrives, so without a "tail" every change shows up late.
 DXCAM_BUFFER_FRAMES = 8         # DXcam's default is 64 frames (~190 MB at 1280x768!)
 
 # Reliability
@@ -317,6 +329,7 @@ CONFIG_FIELDS = {
     "codec": ("CODEC", str),
     "encoder": ("ENCODER", str),
     "crf": ("H264_CRF", int),
+    "encoder_threads": ("ENCODER_THREADS", int),
     "max_kbps": ("H264_MAX_KBPS", int),
     "keyframe_seconds": ("H264_KEYFRAME_SECONDS", int),
     "jpeg_quality": ("JPEG_QUALITY", int),
@@ -326,11 +339,15 @@ CONFIG_FIELDS = {
     "drag_threshold_px": ("DRAG_THRESHOLD_PX", int),
     "long_press_seconds": ("LONG_PRESS_SECONDS", float),
     "scroll_pixels_per_notch": ("SCROLL_PIXELS_PER_NOTCH", float),
+    "input_mode": ("INPUT_MODE", str),
+    "focus_on_tap": ("FOCUS_ON_TAP", bool),
+    "click_hold_seconds": ("CLICK_HOLD_SECONDS", float),
     "keep_awake": ("KEEP_AWAKE", bool),
     "boost": ("BOOST", bool),
     "disable_power_throttling": ("DISABLE_POWER_THROTTLING", bool),
     "capture_mode": ("CAPTURE_MODE", str),
     "idle_keepalive_seconds": ("IDLE_KEEPALIVE_SECONDS", float),
+    "grab_tail_frames": ("GRAB_TAIL_FRAMES", int),
     "dxcam_buffer_frames": ("DXCAM_BUFFER_FRAMES", int),
     "capture_stall_seconds": ("CAPTURE_STALL_SECONDS", float),
     "rx_timeout_seconds": ("RX_TIMEOUT_SECONDS", float),
@@ -384,6 +401,7 @@ def dump_config():
 # --------------------------------------------------
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)   # defined once, up here: several sections set argtypes on it
 
 INPUT_MOUSE = 0
 MOUSEEVENTF_MOVE = 0x0001
@@ -482,6 +500,12 @@ class WindowsMouse:
             )
 
         self.device_name = device_name
+        self._camera = camera
+        self._layout = None
+        self.layout_checked_at = 0.0
+        self._last_layout_warning = 0.0
+        self._last_pointer_warning = 0.0
+        self._last_target = None
         self.refresh_monitor()
 
         # Size of the captured frame (decides rotation / letterbox). Starts as the
@@ -493,15 +517,74 @@ class WindowsMouse:
               f"{self.monitor_width}x{self.monitor_height} at "
               f"({self.monitor_left}, {self.monitor_top})")
 
-    def refresh_monitor(self):
-        """Re-read the monitor rectangle (resolution or layout changed)."""
-        (self.monitor_left, self.monitor_top,
-         self.monitor_width, self.monitor_height) = find_monitor_by_device_name(self.device_name)
+    def _current_device_name(self):
+        """DXcam can re-attach to the output after a display change; ask it again."""
+        output = getattr(self._camera, "_output", None)
+        name = getattr(output, "devicename", None) if output is not None else None
+        return name or self.device_name
 
-        self.virtual_left = user32.GetSystemMetrics(SM_XVIRTUALSCREEN)
-        self.virtual_top = user32.GetSystemMetrics(SM_YVIRTUALSCREEN)
-        self.virtual_width = user32.GetSystemMetrics(SM_CXVIRTUALSCREEN)
-        self.virtual_height = user32.GetSystemMetrics(SM_CYVIRTUALSCREEN)
+    def refresh_monitor(self):
+        """Re-read where the tablet's screen is. Returns True if anything changed.
+        Raises RuntimeError if Windows no longer has that monitor."""
+        name = self._current_device_name()
+        rect = find_monitor_by_device_name(name)
+        metrics = (user32.GetSystemMetrics(SM_XVIRTUALSCREEN),
+                   user32.GetSystemMetrics(SM_YVIRTUALSCREEN),
+                   user32.GetSystemMetrics(SM_CXVIRTUALSCREEN),
+                   user32.GetSystemMetrics(SM_CYVIRTUALSCREEN))
+
+        changed = self._layout is not None and self._layout != (name, rect, metrics)
+        self._layout = (name, rect, metrics)
+        self.device_name = name
+        (self.monitor_left, self.monitor_top, self.monitor_width, self.monitor_height) = rect
+        (self.virtual_left, self.virtual_top, self.virtual_width, self.virtual_height) = metrics
+        return changed
+
+    def refresh_if_stale(self, max_age=0.5):
+        """Called at the start of every touch. Windows can rearrange monitors at any time
+        (display re-enumerated, docking, wake from sleep); a stale layout sends clicks to
+        the wrong screen while everything else looks fine."""
+        now = time.monotonic()
+        if now - self.layout_checked_at < max_age:
+            return
+        self.layout_checked_at = now
+
+        try:
+            if self.refresh_monitor():
+                print(f"Display layout changed: {self.device_name} is now "
+                      f"{self.monitor_width}x{self.monitor_height} at "
+                      f"({self.monitor_left}, {self.monitor_top}). Touch mapping updated.")
+        except RuntimeError as error:
+            if now - self._last_layout_warning > 10.0:
+                self._last_layout_warning = now
+                print("Touch: the tablet's display is not part of the Windows desktop right now "
+                      f"({error}). Check Windows display settings / the virtual display driver.")
+
+    def check_pointer(self, x, y):
+        """After we moved the pointer to (x, y): is it really there? If not, the layout
+        probably changed (or something confines the pointer). Re-read it on the next touch."""
+        point = POINT()
+        if not user32.GetCursorPos(ctypes.byref(point)):
+            return True
+        if abs(point.x - x) <= 3 and abs(point.y - y) <= 3:
+            return True
+
+        self.layout_checked_at = 0.0
+        now = time.monotonic()
+        if now - self._last_pointer_warning > 5.0:
+            self._last_pointer_warning = now
+            print(f"Touch: pointer is at ({point.x}, {point.y}) but should be at "
+                  f"({x:.0f}, {y:.0f}). Display layout changed or the pointer is confined; "
+                  f"re-reading the layout.")
+        return False
+
+    def release_buttons(self):
+        """A previous run that was killed mid-drag can leave a mouse button 'down'."""
+        for flags in (MOUSEEVENTF_LEFTUP, MOUSEEVENTF_RIGHTUP):
+            try:
+                self._send(0, 0, 0, flags)
+            except OSError:
+                pass
 
     def set_source_size(self, width, height):
         self.src_w, self.src_h = width, height
@@ -538,11 +621,44 @@ class WindowsMouse:
 
     def left_click(self):
         self.left_down()
+        time.sleep(CLICK_HOLD_SECONDS)
         self.left_up()
 
     def right_click(self):
         self._send(0, 0, 0, MOUSEEVENTF_RIGHTDOWN)
+        time.sleep(CLICK_HOLD_SECONDS)
         self._send(0, 0, 0, MOUSEEVENTF_RIGHTUP)
+
+    def prepare_target(self, x, y):
+        """At touch-down: bring the window under the finger to the front (what a real click
+        does) and write down in the log what the tap is aimed at, so "touch does nothing" can
+        be explained: unfocused window, administrator window, wrong screen..."""
+        try:
+            info = describe_window_at(int(x), int(y))
+        except Exception:
+            return
+        if info is None:
+            return
+
+        focused = info["root"] == info["foreground"]
+        if info["elevated"] and not we_are_administrator():
+            if self._last_target != ("elevated", info["root"]):
+                self._last_target = ("elevated", info["root"])
+                print(f"Touch: {info['name']} \"{info['title']}\" runs as administrator, so Windows "
+                      f"ignores clicks from this program. Start the sender as administrator.")
+            return
+
+        if FOCUS_ON_TAP and not focused and info["bringable"]:
+            try:
+                bring_to_front(info["root"], info["foreground"])
+            except Exception:
+                pass
+
+        key = ("window", info["root"], focused)
+        if key != self._last_target:
+            self._last_target = key
+            state = "focused" if focused else "not focused" + (", brought to front" if FOCUS_ON_TAP and info["bringable"] else "")
+            print(f"Tap on {info['name']} \"{info['title']}\" ({state})")
 
     def scroll(self, delta):
         if delta:
@@ -665,6 +781,8 @@ class BITMAPINFOHEADER(ctypes.Structure):
                 ("biClrImportant", wintypes.DWORD)]
 
 
+user32.GetCursorPos.argtypes = [ctypes.POINTER(POINT)]
+user32.GetCursorPos.restype = wintypes.BOOL
 user32.GetCursorInfo.argtypes = [ctypes.POINTER(CURSORINFO)]
 user32.GetCursorInfo.restype = wintypes.BOOL
 user32.GetIconInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(ICONINFO)]
@@ -843,6 +961,319 @@ class SafeOverlay:
 
 
 # --------------------------------------------------
+# WINDOW TARGETING
+# --------------------------------------------------
+
+advapi32 = ctypes.WinDLL("advapi32", use_last_error=True)
+shell32 = ctypes.WinDLL("shell32", use_last_error=True)
+
+user32.WindowFromPoint.argtypes = [POINT]
+user32.WindowFromPoint.restype = wintypes.HANDLE
+user32.GetAncestor.argtypes = [wintypes.HANDLE, wintypes.UINT]
+user32.GetAncestor.restype = wintypes.HANDLE
+user32.GetForegroundWindow.argtypes = []
+user32.GetForegroundWindow.restype = wintypes.HANDLE
+user32.GetWindowThreadProcessId.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+user32.GetWindowThreadProcessId.restype = wintypes.DWORD
+user32.GetWindowTextW.argtypes = [wintypes.HANDLE, wintypes.LPWSTR, ctypes.c_int]
+user32.GetWindowTextW.restype = ctypes.c_int
+user32.GetClassNameW.argtypes = [wintypes.HANDLE, wintypes.LPWSTR, ctypes.c_int]
+user32.GetClassNameW.restype = ctypes.c_int
+user32.IsWindowVisible.argtypes = [wintypes.HANDLE]
+user32.IsWindowVisible.restype = wintypes.BOOL
+user32.IsIconic.argtypes = [wintypes.HANDLE]
+user32.IsIconic.restype = wintypes.BOOL
+user32.ShowWindow.argtypes = [wintypes.HANDLE, ctypes.c_int]
+user32.ShowWindow.restype = wintypes.BOOL
+user32.SetForegroundWindow.argtypes = [wintypes.HANDLE]
+user32.SetForegroundWindow.restype = wintypes.BOOL
+user32.AttachThreadInput.argtypes = [wintypes.DWORD, wintypes.DWORD, wintypes.BOOL]
+user32.AttachThreadInput.restype = wintypes.BOOL
+kernel32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+kernel32.OpenProcess.restype = wintypes.HANDLE
+kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+kernel32.CloseHandle.restype = wintypes.BOOL
+kernel32.GetCurrentThreadId.restype = wintypes.DWORD
+kernel32.QueryFullProcessImageNameW.argtypes = [wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR,
+                                                ctypes.POINTER(wintypes.DWORD)]
+kernel32.QueryFullProcessImageNameW.restype = wintypes.BOOL
+advapi32.OpenProcessToken.argtypes = [wintypes.HANDLE, wintypes.DWORD, ctypes.POINTER(wintypes.HANDLE)]
+advapi32.OpenProcessToken.restype = wintypes.BOOL
+advapi32.GetTokenInformation.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p,
+                                         wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)]
+advapi32.GetTokenInformation.restype = wintypes.BOOL
+
+GA_ROOT = 2
+SW_RESTORE = 9
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+TOKEN_QUERY = 0x0008
+TokenElevation = 20
+ERROR_ACCESS_DENIED = 5
+# Windows that must not be "brought to front" by a tap: the desktop and the taskbars.
+SHELL_CLASSES = {"Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd"}
+
+
+def we_are_administrator():
+    try:
+        return bool(shell32.IsUserAnAdmin())
+    except Exception:
+        return False
+
+
+def process_details(pid):
+    """(executable name, runs_as_administrator). If Windows refuses to even open the
+    process token we assume it is elevated: that is what 'access denied' means here."""
+    handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not handle:
+        return f"pid {pid}", True
+    try:
+        buffer = ctypes.create_unicode_buffer(260)
+        size = wintypes.DWORD(260)
+        name = f"pid {pid}"
+        if kernel32.QueryFullProcessImageNameW(handle, 0, buffer, ctypes.byref(size)):
+            name = os.path.basename(buffer.value)
+
+        token = wintypes.HANDLE()
+        if not advapi32.OpenProcessToken(handle, TOKEN_QUERY, ctypes.byref(token)):
+            return name, ctypes.get_last_error() == ERROR_ACCESS_DENIED
+        try:
+            elevation = wintypes.DWORD(0)
+            returned = wintypes.DWORD(0)
+            if advapi32.GetTokenInformation(token, TokenElevation, ctypes.byref(elevation),
+                                            ctypes.sizeof(elevation), ctypes.byref(returned)):
+                return name, bool(elevation.value)
+            return name, False
+        finally:
+            kernel32.CloseHandle(token)
+    finally:
+        kernel32.CloseHandle(handle)
+
+
+def describe_window_at(x, y):
+    """What is under this screen position? None if nothing usable."""
+    hwnd = user32.WindowFromPoint(POINT(x, y))
+    if not hwnd:
+        return None
+    root = user32.GetAncestor(hwnd, GA_ROOT) or hwnd
+
+    pid = wintypes.DWORD(0)
+    user32.GetWindowThreadProcessId(root, ctypes.byref(pid))
+    name, elevated = process_details(pid.value)
+
+    title = ctypes.create_unicode_buffer(80)
+    user32.GetWindowTextW(root, title, 80)
+    window_class = ctypes.create_unicode_buffer(64)
+    user32.GetClassNameW(root, window_class, 64)
+
+    return {
+        "root": int(root),
+        "foreground": int(user32.GetForegroundWindow() or 0),
+        "name": name,
+        "title": title.value[:60],
+        "elevated": elevated,
+        "bringable": bool(user32.IsWindowVisible(root)) and window_class.value not in SHELL_CLASSES,
+    }
+
+
+def bring_to_front(root, foreground):
+    """SetForegroundWindow is refused for background programs ("foreground lock"). Sharing
+    the foreground thread's input state for a moment is the standard way around that."""
+    if user32.IsIconic(root):
+        user32.ShowWindow(root, SW_RESTORE)
+    if user32.SetForegroundWindow(root):
+        return True
+
+    me = kernel32.GetCurrentThreadId()
+    theirs = user32.GetWindowThreadProcessId(foreground, None) if foreground else 0
+    if theirs and theirs != me:
+        user32.AttachThreadInput(me, theirs, True)
+        try:
+            return bool(user32.SetForegroundWindow(root))
+        finally:
+            user32.AttachThreadInput(me, theirs, False)
+    return False
+
+
+# --------------------------------------------------
+# WINDOWS TOUCH INJECTION (INPUT_MODE = touch)
+# --------------------------------------------------
+# Instead of emulating a mouse, hand Windows real touch contacts. Apps then see a
+# touchscreen: native scrolling, pinch zoom, press-and-hold = right click, no hover,
+# no dependence on where "the mouse" is or which window has focus.
+# Sizes use fixed-width types so the layout matches the Windows headers exactly.
+
+PT_TOUCH = 2
+POINTER_FLAG_INRANGE = 0x00000002
+POINTER_FLAG_INCONTACT = 0x00000004
+POINTER_FLAG_CANCELED = 0x00008000
+POINTER_FLAG_DOWN = 0x00010000
+POINTER_FLAG_UPDATE = 0x00020000
+POINTER_FLAG_UP = 0x00040000
+TOUCH_MASK_CONTACTAREA = 0x1
+TOUCH_MASK_ORIENTATION = 0x2
+TOUCH_MASK_PRESSURE = 0x4
+TOUCH_FEEDBACK_NONE = 3
+MAX_CONTACTS = 10
+TOUCH_KEEPALIVE_SECONDS = 0.1
+
+
+class TouchPoint(ctypes.Structure):
+    _fields_ = [("x", ctypes.c_int32), ("y", ctypes.c_int32)]
+
+
+class TouchRect(ctypes.Structure):
+    _fields_ = [("left", ctypes.c_int32), ("top", ctypes.c_int32),
+                ("right", ctypes.c_int32), ("bottom", ctypes.c_int32)]
+
+
+class POINTER_INFO(ctypes.Structure):
+    _fields_ = [("pointerType", ctypes.c_uint32), ("pointerId", ctypes.c_uint32),
+                ("frameId", ctypes.c_uint32), ("pointerFlags", ctypes.c_uint32),
+                ("sourceDevice", ctypes.c_void_p), ("hwndTarget", ctypes.c_void_p),
+                ("ptPixelLocation", TouchPoint), ("ptHimetricLocation", TouchPoint),
+                ("ptPixelLocationRaw", TouchPoint), ("ptHimetricLocationRaw", TouchPoint),
+                ("dwTime", ctypes.c_uint32), ("historyCount", ctypes.c_uint32),
+                ("InputData", ctypes.c_int32), ("dwKeyStates", ctypes.c_uint32),
+                ("PerformanceCount", ctypes.c_uint64), ("ButtonChangeType", ctypes.c_int32)]
+
+
+class POINTER_TOUCH_INFO(ctypes.Structure):
+    _fields_ = [("pointerInfo", POINTER_INFO), ("touchFlags", ctypes.c_uint32),
+                ("touchMask", ctypes.c_uint32), ("rcContact", TouchRect),
+                ("rcContactRaw", TouchRect), ("orientation", ctypes.c_uint32),
+                ("pressure", ctypes.c_uint32)]
+
+
+try:
+    user32.InitializeTouchInjection.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+    user32.InitializeTouchInjection.restype = wintypes.BOOL
+    user32.InjectTouchInput.argtypes = [ctypes.c_uint32, ctypes.POINTER(POINTER_TOUCH_INFO)]
+    user32.InjectTouchInput.restype = wintypes.BOOL
+except AttributeError:
+    pass                                    # Windows without touch injection (before 8)
+
+
+class TouchInjector:
+    """Same interface as TouchGestureHandler, but forwards raw contacts."""
+
+    def __init__(self, mouse, on_failure=None):
+        if not user32.InitializeTouchInjection(MAX_CONTACTS, TOUCH_FEEDBACK_NONE):
+            raise ctypes.WinError(ctypes.get_last_error())
+        self.mouse = mouse
+        self.on_failure = on_failure
+        self.lock = threading.RLock()
+        self.contacts = {}              # slot -> [x, y, phase]  phase: down | update | up | cancel
+        self.failures = 0
+        self.keepalive = None
+
+    # ---- frames ----
+
+    def _frame(self):
+        items = list(self.contacts.items())
+        frame = (POINTER_TOUCH_INFO * len(items))()
+        for index, (slot, (x, y, phase)) in enumerate(items):
+            touch = frame[index]
+            info = touch.pointerInfo
+            info.pointerType = PT_TOUCH
+            info.pointerId = slot
+            if phase == "down":
+                info.pointerFlags = POINTER_FLAG_DOWN | POINTER_FLAG_INRANGE | POINTER_FLAG_INCONTACT
+            elif phase == "update":
+                info.pointerFlags = POINTER_FLAG_UPDATE | POINTER_FLAG_INRANGE | POINTER_FLAG_INCONTACT
+            elif phase == "up":
+                info.pointerFlags = POINTER_FLAG_UP
+            else:                       # cancel
+                info.pointerFlags = POINTER_FLAG_UP | POINTER_FLAG_CANCELED
+            px, py = int(round(x)), int(round(y))
+            info.ptPixelLocation.x = px
+            info.ptPixelLocation.y = py
+            touch.touchMask = TOUCH_MASK_CONTACTAREA | TOUCH_MASK_ORIENTATION | TOUCH_MASK_PRESSURE
+            touch.rcContact.left, touch.rcContact.top = px - 2, py - 2
+            touch.rcContact.right, touch.rcContact.bottom = px + 2, py + 2
+            touch.orientation = 90
+            touch.pressure = 32000
+        return frame, len(items)
+
+    def _inject(self):
+        if not self.contacts:
+            return
+        frame, count = self._frame()
+        ok = user32.InjectTouchInput(count, frame)
+
+        for slot in list(self.contacts):
+            phase = self.contacts[slot][2]
+            if phase == "down":
+                self.contacts[slot][2] = "update"
+            elif phase in ("up", "cancel"):
+                del self.contacts[slot]
+
+        if ok:
+            self.failures = 0
+            return
+        self.failures += 1
+        error = ctypes.get_last_error()
+        report_input_error(OSError(f"InjectTouchInput failed, error {error}"))
+        if self.failures >= 3 and self.on_failure is not None:
+            callback, self.on_failure = self.on_failure, None
+            callback(error)
+
+    def _keepalive_loop(self):
+        # A finger that stays still still has to "report", otherwise press-and-hold
+        # (right click) and long gestures can be dropped by Windows.
+        while not stop_event.wait(TOUCH_KEEPALIVE_SECONDS):
+            with self.lock:
+                if not self.contacts:
+                    self.keepalive = None
+                    return
+                self._inject()
+
+    # ---- events (same names as TouchGestureHandler) ----
+
+    def handle(self, action, pointer_id, nx, ny):
+        slot = pointer_id % MAX_CONTACTS
+        with self.lock:
+            if action == TOUCH_CANCEL:
+                self.handle_cancel()
+                return
+            if action == TOUCH_DOWN:
+                self.mouse.refresh_if_stale()
+            mapped = self.mouse.map_frame_coordinates(nx, ny)
+            if mapped is None:
+                return
+
+            if action == TOUCH_DOWN:
+                self.contacts[slot] = [mapped[0], mapped[1], "down"]
+            elif slot in self.contacts and action == TOUCH_MOVE:
+                self.contacts[slot][0:2] = mapped
+            elif slot in self.contacts and action == TOUCH_UP:
+                self.contacts[slot][0:2] = mapped
+                self.contacts[slot][2] = "up"
+            else:
+                return
+
+            self._inject()
+            if self.contacts and (self.keepalive is None or not self.keepalive.is_alive()):
+                self.keepalive = threading.Thread(target=self._keepalive_loop, daemon=True,
+                                                  name="TouchKeepalive")
+                self.keepalive.start()
+
+    def handle_cancel(self):
+        with self.lock:
+            for contact in self.contacts.values():
+                contact[2] = "cancel"
+            self._inject()
+            self.contacts.clear()
+        print("Gesture: Cancelled")
+
+    def abort(self):
+        with self.lock:
+            self.contacts.clear()
+
+    def reset(self):
+        self.abort()
+
+
+# --------------------------------------------------
 # TOUCH GESTURES
 # --------------------------------------------------
 #   1 finger, tap            -> left click (double tap = double click)
@@ -944,6 +1375,7 @@ class TouchGestureHandler:
             self.primary_id = pointer_id
             self.dragging = False
             self.long_press_fired = False
+            self.mouse.refresh_if_stale()
             mapped = self.mouse.map_frame_coordinates(nx, ny)
             if mapped is None:                   # landed on a letterbox bar
                 self.mode = "ignored"
@@ -951,6 +1383,7 @@ class TouchGestureHandler:
             self.mode = "single"
             self.start = self.last = self.snap_to_previous_tap(mapped)
             self.mouse.move_to(*self.start)
+            self.mouse.prepare_target(*self.start)
             self.start_long_press()
             return
 
@@ -1016,6 +1449,7 @@ class TouchGestureHandler:
                 self.mouse.left_up()
                 print("Gesture: Drag end")
             elif not self.long_press_fired:
+                self.mouse.check_pointer(*self.start)    # should already be there since touch-down
                 self.mouse.move_to(*self.start)
                 self.mouse.left_click()
                 self.last_tap_time = time.monotonic()
@@ -1088,7 +1522,6 @@ cursor_overlay = None
 #  BOOST (off): high process priority. Can also delay other programs (adb, the
 #      display driver), so it is opt-in:  --boost on  /  "boost": true
 
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 psapi = ctypes.WinDLL("psapi", use_last_error=True)
 
 kernel32.GetCurrentProcess.restype = wintypes.HANDLE
@@ -1406,6 +1839,7 @@ def grab_capture_worker(camera):
     last_raw = None
     last_pointer = None
     last_publish = 0.0
+    tail = 0
     failures = 0
 
     try:
@@ -1431,7 +1865,15 @@ def grab_capture_worker(camera):
                 last_pointer = pointer
                 changed = True
 
-            if last_raw is not None and (changed or now - last_publish >= IDLE_KEEPALIVE_SECONDS):
+            # Send on change, for a few frames afterwards (to flush the tablet's decoder,
+            # see GRAB_TAIL_FRAMES), and as a slow keep-alive when nothing happens.
+            send = changed or tail > 0 or now - last_publish >= IDLE_KEEPALIVE_SECONDS
+            if changed:
+                tail = GRAB_TAIL_FRAMES
+            elif tail > 0:
+                tail -= 1
+
+            if last_raw is not None and send:
                 publish_frame(last_raw, now)
                 last_publish = now
 
@@ -1565,7 +2007,7 @@ class H264Encoder:
     """Low-latency H.264: no B-frames, one packet per frame, IDR on demand.
     Software (libx264) or GPU (NVENC / Quick Sync / AMF)."""
 
-    def __init__(self, name, width, height, fps, crf, baseline=True, minimal=False):
+    def __init__(self, name, width, height, fps, crf, baseline=True, minimal=False, threads=1):
         import av
         from av.video.frame import PictureType
 
@@ -1584,7 +2026,10 @@ class H264Encoder:
         ctx.max_b_frames = 0
 
         if name == "libx264":
-            ctx.thread_count = 1        # one slice, no frame threading delay
+            # >1 thread = sliced threading (zerolatency): one frame is split into
+            # slices that are encoded in parallel, so latency drops too.
+            ctx.thread_count = max(1, threads)
+            self.yuv = np.empty((height * 3 // 2, width), np.uint8)
             ctx.options = {
                 "preset": "ultrafast",
                 "tune": "zerolatency",
@@ -1611,7 +2056,12 @@ class H264Encoder:
     def encode(self, bgr, key=False):
         """Returns a list of (bytes, is_keyframe). PyAV converts bgr24 to the
         pixel format the encoder wants (nv12 for QSV/AMF)."""
-        frame = self.av.VideoFrame.from_ndarray(bgr, format="bgr24")
+        if self.name == "libx264":
+            # OpenCV's SIMD converter is faster than FFmpeg's generic scaler on slow CPUs.
+            cv2.cvtColor(bgr, cv2.COLOR_BGR2YUV_I420, dst=self.yuv)
+            frame = self.av.VideoFrame.from_ndarray(self.yuv, format="yuv420p")
+        else:
+            frame = self.av.VideoFrame.from_ndarray(bgr, format="bgr24")
         frame.pts = self.pts
         self.pts += 1
         if key:
@@ -1622,15 +2072,62 @@ class H264Encoder:
 # H264-END
 
 
-_encoder_choice = None      # (name, baseline, minimal), decided once per run
+_encoder_choice = None      # (name, baseline, minimal, threads), decided once per run
 
 
-def probe_encoder(name, baseline, minimal):
+def benchmark_frames(count=30):
+    """Desktop-like test pictures: text plus a moving block."""
+    frames = []
+    for i in range(count):
+        img = np.full((HEIGHT, WIDTH, 3), 235, np.uint8)
+        for row in range(0, HEIGHT, 24):
+            cv2.putText(img, f"desktop text line {row}", (10, row + 16),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (20, 20, 20), 1)
+        cv2.rectangle(img, (i * 20 % 700, 200), (i * 20 % 700 + 80, 260), (200, 60, 60), -1)
+        frames.append(img)
+    return frames
+
+
+def time_encoder(encoder, frames, warmup=6, count=30):
+    """Average and worst-5% milliseconds per frame."""
+    for i in range(warmup):
+        encoder.encode(frames[i % len(frames)], key=(i == 0))
+    times = []
+    for i in range(count):
+        start = time.perf_counter()
+        encoder.encode(frames[i % len(frames)])
+        times.append((time.perf_counter() - start) * 1000)
+    times.sort()
+    return sum(times) / len(times), times[int(len(times) * 0.95)]
+
+
+def pick_thread_count(report=None):
+    """Fastest x264 thread count on THIS machine. A candidate has to be at least 15%
+    faster than a smaller one to win, because extra threads also cost CPU time."""
+    cores = os.cpu_count() or 1
+    candidates = [1] + [n for n in (2, 4) if n <= cores]
+    frames = benchmark_frames()
+    best_n, best_ms = 1, None
+
+    for n in candidates:
+        try:
+            average, worst = time_encoder(
+                H264Encoder("libx264", WIDTH, HEIGHT, FPS, H264_CRF, True, False, n), frames)
+        except Exception:
+            continue
+        if report:
+            report(n, average, worst)
+        if best_ms is None or average < best_ms * 0.85:
+            best_n, best_ms = n, average
+    return best_n
+
+
+def probe_encoder(name, baseline, minimal, threads=1):
     """(ok, reason). Opens the encoder, feeds it frames until it produces a keyframe,
     and checks that we can get SPS/PPS out of it. A GPU that is missing, busy or
     refuses the settings fails here instead of in the middle of a stream."""
     try:
-        encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, baseline, minimal)
+        encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, baseline, minimal, threads)
         frame = np.zeros((HEIGHT, WIDTH, 3), np.uint8)
         for i in range(24):
             frame[:, :, 1] = (i * 9) % 255
@@ -1642,6 +2139,16 @@ def probe_encoder(name, baseline, minimal):
         return False, "no keyframe produced"
     except Exception as error:
         return False, str(error).split("\n")[0][:70]
+
+
+def default_thread_count():
+    """Half the logical cores (they are usually hyper-threads), between 1 and 4. Measuring at
+    start-up gave different answers on every run because the PC is busy at that moment."""
+    return min(4, max(1, (os.cpu_count() or 2) // 2))
+
+
+def cpu_threads():
+    return ENCODER_THREADS if ENCODER_THREADS > 0 else default_thread_count()
 
 
 def select_encoder():
@@ -1659,7 +2166,8 @@ def select_encoder():
         for baseline, minimal in attempts:
             ok, reason = probe_encoder(name, baseline, minimal)
             if ok:
-                return (name, baseline, minimal)
+                threads = cpu_threads() if name == "libx264" else 1
+                return (name, baseline, minimal, threads)
         print(f"Encoder {name}: not usable ({reason})")
 
     raise RuntimeError("No H.264 encoder could be opened. Install PyAV: pip install av")
@@ -1669,15 +2177,106 @@ def create_encoder():
     global _encoder_choice
     if _encoder_choice is None:
         _encoder_choice = select_encoder()
-    name, baseline, minimal = _encoder_choice
-    encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, baseline, minimal)
-    print(f"H.264 encoder: {name}" + ("" if name == "libx264" else " (GPU)"))
+    name, baseline, minimal, threads = _encoder_choice
+    encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, baseline, minimal, threads)
+    if name == "libx264":
+        print(f"H.264 encoder: libx264 (CPU, {threads} thread{'s' if threads != 1 else ''})")
+    else:
+        print(f"H.264 encoder: {name} (GPU)")
     return encoder
 
 
 def fall_back_to_cpu_encoder():
     global _encoder_choice
-    _encoder_choice = ("libx264", True, False)
+    _encoder_choice = ("libx264", True, False, cpu_threads())
+
+
+def benchmark_encoders():
+    """python sender.py --list-encoders [--boost on]
+
+    Measures what this PC can do, with the same power settings the real run uses,
+    so two runs (with and without --boost on) show whether priority matters here."""
+    print(f"Testing at {WIDTH}x{HEIGHT}, {FPS} FPS target | CPU cores: {os.cpu_count()}")
+    apply_power_settings()
+    try:
+        import av
+    except ImportError:
+        print("PyAV is not installed:  pip install av")
+        return
+
+    # --- the per-frame work that is NOT the encoder ---
+    big = np.random.randint(0, 255, (768, 1280, 3), dtype=np.uint8)
+    small = np.empty((HEIGHT, WIDTH, 3), np.uint8)
+    yuv = np.empty((HEIGHT * 3 // 2, WIDTH), np.uint8)
+
+    def measure(function, runs=40):
+        function()
+        start = time.perf_counter()
+        for _ in range(runs):
+            function()
+        return (time.perf_counter() - start) * 1000 / runs
+
+    resize_ms = measure(lambda: cv2.resize(big, (WIDTH, HEIGHT), dst=small))
+    convert_ms = measure(lambda: cv2.cvtColor(small, cv2.COLOR_BGR2YUV_I420, dst=yuv))
+    print(f"  resize 1280x768 -> {WIDTH}x{HEIGHT}: {resize_ms:5.1f} ms")
+    print(f"  colour conversion:        {convert_ms:5.1f} ms")
+
+    # --- encoders ---
+    frames = benchmark_frames()
+    best_encode = None
+    for name in list(HW_ENCODERS) + ["libx264"]:
+        label = {"h264_nvenc": "NVIDIA", "h264_qsv": "Intel Quick Sync",
+                 "h264_amf": "AMD", "libx264": "CPU"}[name]
+        try:
+            av.codec.Codec(name, "w")
+        except Exception:
+            print(f"  {name:11s} ({label}): not included in this PyAV build")
+            continue
+
+        settings = None
+        reason = ""
+        attempts = [(True, False)] if name == "libx264" else [(True, False), (False, False), (False, True)]
+        for baseline, minimal in attempts:
+            ok, reason = probe_encoder(name, baseline, minimal)
+            if ok:
+                settings = (baseline, minimal)
+                break
+        if settings is None:
+            print(f"  {name:11s} ({label}): not usable - {reason}")
+            continue
+
+        if name == "libx264":
+            def report(threads, average, worst):
+                print(f"  libx264 (CPU) with {threads} thread{'s' if threads != 1 else ' '}: "
+                      f"avg {average:5.1f} ms | worst 5% {worst:5.1f} ms")
+                nonlocal best_encode
+                if best_encode is None or average < best_encode:
+                    best_encode = average
+            fastest = pick_thread_count(report)
+            default = default_thread_count()
+            print(f"  -> fastest here: {fastest} thread{'s' if fastest != 1 else ''} | "
+                  f"automatic setting uses: {default}"
+                  + ("" if fastest == default else f"  (to use {fastest}: --encoder-threads {fastest})"))
+        else:
+            encoder = H264Encoder(name, WIDTH, HEIGHT, FPS, H264_CRF, *settings)
+            average, worst = time_encoder(encoder, frames)
+            print(f"  {name:11s} ({label}): works | avg {average:5.1f} ms | worst 5% {worst:5.1f} ms")
+            if best_encode is None or average < best_encode:
+                best_encode = average
+
+    # --- what that means ---
+    if best_encode is not None:
+        # capture+resize runs in one thread, convert+encode in another
+        stage = max(resize_ms + 3.0, convert_ms + best_encode)       # +3: screen capture itself
+        limit = 1000.0 / stage
+        usable = [f for f in (60, 30, 24, 20, 15) if f <= limit * 0.85] or [15]
+        print(f"This PC can probably sustain about {limit:.0f} FPS. "
+              f"Suggested setting: {usable[0]} FPS (--fps {usable[0]})")
+    try:
+        print("Automatic mode would use:", select_encoder()[0])
+    except RuntimeError as error:
+        print(error)
+    release_boost()
 
 
 # --------------------------------------------------
@@ -2028,12 +2627,18 @@ def parse_args():
                         help="override ROTATION")
     parser.add_argument("--quality", type=int, help="JPEG quality (--codec jpeg only)")
     parser.add_argument("--codec", choices=["h264", "jpeg"], help="video codec (default h264)")
+    parser.add_argument("--list-encoders", action="store_true",
+                        help="test which H.264 encoders (CPU / Intel / NVIDIA / AMD) work and how fast")
     parser.add_argument("--encoder",
                         help="auto (default: GPU if available) | libx264 | h264_nvenc | h264_qsv | h264_amf")
     parser.add_argument("--fps", type=int, help="capture/send frame rate (default 30)")
     parser.add_argument("--crf", type=int, help="H.264 quality, lower = sharper (default 23)")
+    parser.add_argument("--encoder-threads", type=int,
+                        help="CPU encoder threads (default 0 = automatic, half the logical cores)")
     parser.add_argument("--power-throttling", choices=["on", "off"],
                         help="'off' (default) opts out of Windows efficiency-mode throttling")
+    parser.add_argument("--input-mode", choices=["mouse", "touch"],
+                        help="touch = Windows touch injection (default), mouse = mouse emulation")
     parser.add_argument("--boost", choices=["on", "off"],
                         help="high process priority (default off)")
     parser.add_argument("--capture-mode", choices=["video", "grab"],
@@ -2058,6 +2663,27 @@ def parse_args():
 # "quit" (or by closing the pipe, so we never outlive the launcher).
 # STDIN-CONTROL-BEGIN
 
+def fall_back_to_mouse(error_code):
+    """Touch injection was refused (older Windows, policy, elevated foreground...)."""
+    global gesture_handler
+    print(f"Windows touch injection failed (error {error_code}); using mouse emulation instead.")
+    gesture_handler = TouchGestureHandler(mouse_controller)
+
+
+def create_input_handler(mouse):
+    if INPUT_MODE == "touch":
+        try:
+            handler = TouchInjector(mouse, on_failure=fall_back_to_mouse)
+            print("Input: Windows touch injection")
+            return handler
+        except (OSError, AttributeError) as error:
+            print(f"Windows touch injection is not available ({error}); using mouse emulation.")
+    handler = TouchGestureHandler(mouse)
+    mouse.release_buttons()
+    print("Input: mouse emulation")
+    return handler
+
+
 def stdin_control_worker():
     try:
         for line in sys.stdin:
@@ -2077,7 +2703,7 @@ def stdin_control_worker():
 def main():
     global ROTATION, JPEG_QUALITY, DEVICE_IDX, OUTPUT_IDX, ADB, DEBUG_TOUCH
     global CODEC, ENCODER, FPS, H264_CRF, CURSOR_OVERLAY, CURSOR_SCALE, cursor_overlay
-    global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING
+    global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING, ENCODER_THREADS, INPUT_MODE
     global mouse_controller, gesture_handler
 
     args = parse_args()
@@ -2115,6 +2741,10 @@ def main():
         H264_CRF = args.crf
     if args.power_throttling:
         DISABLE_POWER_THROTTLING = args.power_throttling == "off"
+    if args.input_mode:
+        INPUT_MODE = args.input_mode
+    if args.encoder_threads is not None:
+        ENCODER_THREADS = args.encoder_threads
     if args.boost:
         BOOST = args.boost == "on"
     if args.capture_mode:
@@ -2127,6 +2757,10 @@ def main():
         ADB = args.adb
     if args.debug_touch:
         DEBUG_TOUCH = True
+
+    if args.list_encoders:
+        benchmark_encoders()
+        return
 
     if args.write_config:
         target = args.config or default_config_path()
@@ -2148,6 +2782,8 @@ def main():
             raise RuntimeError(f"Invalid ROTATION '{ROTATION}'.")
         if FIT_MODE not in ("letterbox", "stretch"):
             raise RuntimeError(f"Invalid FIT_MODE '{FIT_MODE}'.")
+        if INPUT_MODE not in ("mouse", "touch"):
+            raise RuntimeError(f"Invalid INPUT_MODE '{INPUT_MODE}'.")
         if CAPTURE_MODE not in ("video", "grab"):
             raise RuntimeError(f"Invalid CAPTURE_MODE '{CAPTURE_MODE}'.")
         if CODEC not in ("h264", "jpeg"):
@@ -2177,8 +2813,10 @@ def main():
 
         # Mouse is bound to the same output that is being captured.
         mouse_controller = WindowsMouse(camera, device, output)
-        gesture_handler = TouchGestureHandler(mouse_controller)
-        if CURSOR_OVERLAY:
+        gesture_handler = create_input_handler(mouse_controller)
+        if CURSOR_OVERLAY and isinstance(gesture_handler, TouchInjector):
+            print("Cursor overlay: off (touch injection does not move the mouse pointer)")
+        elif CURSOR_OVERLAY:
             cursor_overlay = SafeOverlay(CursorOverlay(CURSOR_SCALE))
 
         if CAPTURE_MODE == "video":
@@ -2188,8 +2826,8 @@ def main():
         codec_info = (f"H.264 {ENCODER} CRF {H264_CRF}" if CODEC == "h264"
                       else f"JPEG quality {JPEG_QUALITY}")
         print(f"{FPS} FPS | {codec_info} | capture: {CAPTURE_MODE} | priority boost: {'on' if BOOST else 'off'}")
-        print("Touch gestures: enabled | Cursor overlay:",
-              f"on (x{CURSOR_SCALE})" if CURSOR_OVERLAY else "off")
+        print("Touch input: enabled | Cursor overlay:",
+              f"on (x{CURSOR_SCALE})" if cursor_overlay is not None else "off")
 
         capture_target = capture_worker if CAPTURE_MODE == "video" else grab_capture_worker
         threads = [

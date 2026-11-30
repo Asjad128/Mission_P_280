@@ -256,13 +256,14 @@ class SenderProcess:
 
 DEFAULTS = {"fps": 30, "crf": 23, "cursor": True, "cursor_scale": 1.5,
             "natural_scroll": True, "boost": False, "capture_mode": "video",
-            "disable_power_throttling": True, "encoder": "auto"}
+            "disable_power_throttling": True, "encoder": "auto",
+            "input_mode": "touch", "focus_on_tap": True}
 
 QUALITY_PRESETS = [
     ("Light  (24 FPS)", {"fps": 24, "crf": 26}),
     ("Balanced  (30 FPS)", {"fps": 30, "crf": 23}),
     ("Sharp  (30 FPS)", {"fps": 30, "crf": 19}),
-    ("Fast  (60 FPS)", {"fps": 60, "crf": 23}),
+    ("Fast  (60 FPS, slow tablets stutter)", {"fps": 60, "crf": 23}),
 ]
 POINTER_SIZES = [("Small", 1.0), ("Normal", 1.5), ("Large", 2.0)]
 
@@ -463,6 +464,18 @@ class TrayApp:
                  lambda icon, item: self._apply({"cursor": not setting("cursor")}),
                  checked=lambda item: bool(setting("cursor"))),
             Item("Pointer size", Menu(*pointer_items)),
+            Item("Input", Menu(
+                Item("Windows touch (default)",
+                     lambda icon, item: self._apply({"input_mode": "touch"}),
+                     checked=lambda item: setting("input_mode") != "mouse", radio=True),
+                Item("Mouse emulation",
+                     lambda icon, item: self._apply({"input_mode": "mouse"}),
+                     checked=lambda item: setting("input_mode") == "mouse", radio=True),
+                Menu.SEPARATOR,
+                Item("Bring tapped window to front",
+                     lambda icon, item: self._apply({"focus_on_tap": not setting("focus_on_tap")}),
+                     checked=lambda item: bool(setting("focus_on_tap"))),
+            )),
             Item("Natural scrolling",
                  lambda icon, item: self._apply({"natural_scroll": not setting("natural_scroll")}),
                  checked=lambda item: bool(setting("natural_scroll"))),

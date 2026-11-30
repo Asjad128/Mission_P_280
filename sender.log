@@ -1750,3 +1750,1726 @@ Another sender is already running (check the tray icon / Task Manager).
 === 2026-11-29 01:30:59 sender started ===
 Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
 Another sender is already running (check the tray icon / Task Manager).
+
+=== 2026-11-29 12:34:41 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 6.5 | Encode 0.0 | Sent 0.0 FPS | Prep 5.2 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 9% | RAM 66 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264
+Touch channel ready: Android handshake received.
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.6 ms | Encode 12.9 ms | Send 0.2 ms | Pipe 19 ms | RTT 3 ms | Tablet 4 FPS, decoder 557 ms | Est. latency 578 ms | 0.00 Mbit/s | CPU 2% | RAM 85 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.0 ms | Encode 10.5 ms | Send 0.2 ms | Pipe 16 ms | RTT 4 ms | Tablet 4 FPS, decoder 554 ms | Est. latency 572 ms | 0.00 Mbit/s | CPU 2% | RAM 85 MB | Skipped 0
+Capture 9.2 | Encode 9.2 | Sent 9.2 FPS | Prep 5.7 ms | Encode 12.4 ms | Send 0.3 ms | Pipe 19 ms | RTT 50 ms | Tablet 14 FPS, decoder 149 ms | Est. latency 193 ms | 0.48 Mbit/s | CPU 17% | RAM 84 MB | Skipped 0
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 3.1 ms | Encode 8.3 ms | Send 0.2 ms | Pipe 12 ms | RTT 4 ms | Tablet 3 FPS, decoder 551 ms | Est. latency 565 ms | 0.00 Mbit/s | CPU 5% | RAM 84 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 7.9 ms | Encode 13.4 ms | Send 0.3 ms | Pipe 22 ms | RTT 105 ms | Tablet 4 FPS, decoder 549 ms | Est. latency 624 ms | 0.00 Mbit/s | CPU 4% | RAM 85 MB | Skipped 0
+Capture 6.0 | Encode 6.0 | Sent 6.0 FPS | Prep 3.3 ms | Encode 8.5 ms | Send 0.3 ms | Pipe 13 ms | RTT 5 ms | Tablet 4 FPS, decoder 505 ms | Est. latency 520 ms | 0.00 Mbit/s | CPU 12% | RAM 84 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.4 ms | Encode 10.0 ms | Send 0.2 ms | Pipe 15 ms | RTT 3 ms | Tablet 4 FPS, decoder 548 ms | Est. latency 565 ms | 0.00 Mbit/s | CPU 2% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.2 ms | Encode 8.4 ms | Send 0.2 ms | Pipe 13 ms | RTT 3 ms | Tablet 3 FPS, decoder 547 ms | Est. latency 562 ms | 0.00 Mbit/s | CPU 5% | RAM 85 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Capture 4.5 | Encode 4.5 | Sent 4.5 FPS | Prep 5.0 ms | Encode 12.6 ms | Send 0.2 ms | Pipe 18 ms | RTT 4 ms | Tablet 4 FPS, decoder 478 ms | Est. latency 498 ms | 0.00 Mbit/s | CPU 12% | RAM 84 MB | Skipped 0
+Gesture: Click
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 2.9 ms | Encode 8.2 ms | Send 0.2 ms | Pipe 12 ms | RTT 3 ms | Tablet 3 FPS, decoder 544 ms | Est. latency 557 ms | 0.28 Mbit/s | CPU 2% | RAM 85 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 12:41:53 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+
+=== 2026-11-29 12:41:53 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264
+Capture 5.0 | Encode 3.0 | Sent 3.0 FPS | Prep 5.7 ms | Encode 12.0 ms | Send 0.3 ms | Pipe 18 ms | RTT 8 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 21 ms | 0.36 Mbit/s | CPU 12% | RAM 84 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.1 ms | Encode 9.0 ms | Send 0.2 ms | Pipe 14 ms | RTT 3 ms | Tablet 4 FPS, decoder 521 ms | Est. latency 536 ms | 0.00 Mbit/s | CPU 8% | RAM 85 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 7.5 ms | Encode 14.5 ms | Send 0.6 ms | Pipe 23 ms | RTT 8 ms | Tablet 3 FPS, decoder 557 ms | Est. latency 584 ms | 0.00 Mbit/s | CPU 2% | RAM 85 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 3.0 ms | Encode 8.2 ms | Send 0.2 ms | Pipe 12 ms | RTT 4 ms | Tablet 3 FPS, decoder 557 ms | Est. latency 570 ms | 0.00 Mbit/s | CPU 2% | RAM 85 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 3.4 ms | Encode 7.8 ms | Send 0.2 ms | Pipe 12 ms | RTT 3 ms | Tablet 3 FPS, decoder 548 ms | Est. latency 561 ms | 0.00 Mbit/s | CPU 1% | RAM 85 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 12.3 ms | Send 0.2 ms | Pipe 18 ms | RTT 4 ms | Tablet 4 FPS, decoder 560 ms | Est. latency 579 ms | 0.00 Mbit/s | CPU 5% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.5 ms | Encode 10.4 ms | Send 0.2 ms | Pipe 15 ms | RTT 5 ms | Tablet 4 FPS, decoder 551 ms | Est. latency 569 ms | 0.00 Mbit/s | CPU 2% | RAM 84 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001B99F867600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000000000000015C
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.8 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 16 ms | RTT 4 ms | Tablet 4 FPS, decoder 555 ms | Est. latency 574 ms | 0.01 Mbit/s | CPU 2% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.7 ms | Encode 11.2 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 550 ms | Est. latency 569 ms | 0.00 Mbit/s | CPU 5% | RAM 85 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 3.8 ms | Encode 8.7 ms | Send 0.2 ms | Pipe 13 ms | RTT 4 ms | Tablet 4 FPS, decoder 551 ms | Est. latency 566 ms | 0.00 Mbit/s | CPU 2% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.5 ms | Encode 11.2 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 547 ms | Est. latency 565 ms | 0.00 Mbit/s | CPU 5% | RAM 85 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.4 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 5 ms | Tablet 3 FPS, decoder 556 ms | Est. latency 575 ms | 0.00 Mbit/s | CPU 3% | RAM 85 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.7 ms | Encode 11.8 ms | Send 0.2 ms | Pipe 18 ms | RTT 3 ms | Tablet 4 FPS, decoder 555 ms | Est. latency 575 ms | 0.00 Mbit/s | CPU 7% | RAM 85 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 11.0 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 553 ms | Est. latency 572 ms | 0.00 Mbit/s | CPU 0% | RAM 85 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.2 ms | Encode 11.2 ms | Send 0.2 ms | Pipe 17 ms | RTT 5 ms | Tablet 4 FPS, decoder 552 ms | Est. latency 571 ms | 0.00 Mbit/s | CPU 5% | RAM 85 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 12.0 ms | Send 0.2 ms | Pipe 18 ms | RTT 5 ms | Tablet 4 FPS, decoder 552 ms | Est. latency 572 ms | 0.01 Mbit/s | CPU 1% | RAM 85 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.2 ms | Encode 11.3 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 555 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 5% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 11.1 ms | Send 0.3 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 549 ms | Est. latency 567 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.8 ms | Encode 11.3 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 553 ms | Est. latency 571 ms | 0.00 Mbit/s | CPU 7% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 10.9 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 559 ms | Est. latency 578 ms | 0.00 Mbit/s | CPU 0% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.9 ms | Encode 10.9 ms | Send 0.3 ms | Pipe 16 ms | RTT 3 ms | Tablet 4 FPS, decoder 551 ms | Est. latency 569 ms | 0.00 Mbit/s | CPU 1% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 11.0 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 554 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 4% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 11.1 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 4 FPS, decoder 545 ms | Est. latency 564 ms | 0.00 Mbit/s | CPU 0% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.9 ms | Encode 10.4 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 4 FPS, decoder 548 ms | Est. latency 565 ms | 0.01 Mbit/s | CPU 5% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.0 ms | Encode 11.3 ms | Send 0.3 ms | Pipe 17 ms | RTT 6 ms | Tablet 3 FPS, decoder 545 ms | Est. latency 564 ms | 0.00 Mbit/s | CPU 1% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 10.7 ms | Send 0.2 ms | Pipe 16 ms | RTT 5 ms | Tablet 4 FPS, decoder 554 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 6% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.0 ms | Encode 11.2 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 3 FPS, decoder 559 ms | Est. latency 578 ms | 0.00 Mbit/s | CPU 1% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 11.5 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 557 ms | Est. latency 576 ms | 0.00 Mbit/s | CPU 5% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 10.9 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 4 FPS, decoder 558 ms | Est. latency 576 ms | 0.00 Mbit/s | CPU 0% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 11.4 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 555 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 6% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 10.8 ms | Send 0.2 ms | Pipe 16 ms | RTT 5 ms | Tablet 4 FPS, decoder 557 ms | Est. latency 576 ms | 0.00 Mbit/s | CPU 0% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 557 ms | Est. latency 575 ms | 0.01 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 11.1 ms | Send 0.3 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 544 ms | Est. latency 563 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.0 ms | Encode 10.7 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 4 FPS, decoder 547 ms | Est. latency 565 ms | 0.00 Mbit/s | CPU 5% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 11.0 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 4 FPS, decoder 553 ms | Est. latency 571 ms | 0.00 Mbit/s | CPU 0% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.0 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 551 ms | Est. latency 569 ms | 0.00 Mbit/s | CPU 4% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.0 ms | Encode 11.0 ms | Send 0.3 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 550 ms | Est. latency 568 ms | 0.00 Mbit/s | CPU 0% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.7 ms | Encode 9.9 ms | Send 0.2 ms | Pipe 15 ms | RTT 5 ms | Tablet 3 FPS, decoder 551 ms | Est. latency 569 ms | 0.00 Mbit/s | CPU 4% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.2 ms | Encode 10.8 ms | Send 0.2 ms | Pipe 16 ms | RTT 5 ms | Tablet 4 FPS, decoder 548 ms | Est. latency 566 ms | 0.00 Mbit/s | CPU 1% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.8 ms | Encode 10.4 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 4 FPS, decoder 546 ms | Est. latency 563 ms | 0.01 Mbit/s | CPU 4% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.0 ms | Encode 10.9 ms | Send 0.3 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 554 ms | Est. latency 572 ms | 0.00 Mbit/s | CPU 1% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 550 ms | Est. latency 568 ms | 0.00 Mbit/s | CPU 7% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.0 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 555 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.8 ms | Encode 10.4 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 3 FPS, decoder 556 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 10.9 ms | Send 0.3 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 548 ms | Est. latency 566 ms | 0.00 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 557 ms | Est. latency 576 ms | 0.00 Mbit/s | CPU 4% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 2.8 ms | Encode 8.7 ms | Send 0.2 ms | Pipe 12 ms | RTT 3 ms | Tablet 4 FPS, decoder 553 ms | Est. latency 567 ms | 0.00 Mbit/s | CPU 1% | RAM 80 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 10.9 ms | Send 0.3 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 552 ms | Est. latency 571 ms | 0.01 Mbit/s | CPU 5% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.5 ms | Encode 10.9 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 552 ms | Est. latency 570 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.2 ms | Encode 10.8 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 557 ms | Est. latency 575 ms | 0.00 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 3.5 | Sent 3.5 FPS | Prep 5.0 ms | Encode 11.2 ms | Send 0.2 ms | Pipe 17 ms | RTT 5 ms | Tablet 3 FPS, decoder 557 ms | Est. latency 576 ms | 0.00 Mbit/s | CPU 3% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 11.1 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 558 ms | Est. latency 576 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.7 ms | Encode 10.1 ms | Send 0.2 ms | Pipe 15 ms | RTT 3 ms | Tablet 4 FPS, decoder 544 ms | Est. latency 561 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.1 ms | Encode 11.0 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 3 FPS, decoder 543 ms | Est. latency 561 ms | 0.00 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 5.1 ms | Encode 10.7 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 4 FPS, decoder 553 ms | Est. latency 571 ms | 0.00 Mbit/s | CPU 5% | RAM 83 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.7 ms | Encode 10.3 ms | Send 0.2 ms | Pipe 15 ms | RTT 3 ms | Tablet 4 FPS, decoder 553 ms | Est. latency 570 ms | 0.01 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.7 ms | Encode 10.5 ms | Send 0.2 ms | Pipe 16 ms | RTT 3 ms | Tablet 3 FPS, decoder 547 ms | Est. latency 564 ms | 0.00 Mbit/s | CPU 2% | RAM 83 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Capture 3.5 | Encode 4.0 | Sent 4.0 FPS | Prep 3.4 ms | Encode 8.6 ms | Send 0.2 ms | Pipe 12 ms | RTT 3 ms | Tablet 3 FPS, decoder 537 ms | Est. latency 551 ms | 0.00 Mbit/s | CPU 3% | RAM 83 MB | Skipped 0
+Gesture: Click
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Click
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.6 ms | Encode 10.3 ms | Send 0.2 ms | Pipe 15 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 6% | RAM 83 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Capture 4.0 | Encode 0.0 | Sent 0.0 FPS | Prep 5.3 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 0.0 | Sent 0.0 FPS | Prep 3.7 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 2% | RAM 84 MB | Skipped 0
+Capture 4.0 | Encode 0.0 | Sent 0.0 FPS | Prep 5.1 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 2% | RAM 84 MB | Skipped 0
+Capture 4.0 | Encode 0.0 | Sent 0.0 FPS | Prep 5.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 5% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 0.0 | Sent 0.0 FPS | Prep 4.8 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 84 MB | Skipped 0
+Capture 3.5 | Encode 0.0 | Sent 0.0 FPS | Prep 4.9 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 6.5 | Encode 0.0 | Sent 0.0 FPS | Prep 3.4 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+ReleaseFrame access loss/system transition detected (HRESULT=0x887A0026).
+DXcam grab error: (-2005270527, 'The application made a call that is invalid. Either the parameters of the call or the state of some object was incorrect.\r\nEnable the D3D debug layer in order to see details via debug messages.', (None, None, None, 0, None))
+DXcam grab error: (-2005270527, 'The application made a call that is invalid. Either the parameters of the call or the state of some object was incorrect.\r\nEnable the D3D debug layer in order to see details via debug messages.', (None, None, None, 0, None))
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+DXcam grab error: (-2005270527, 'The application made a call that is invalid. Either the parameters of the call or the state of some object was incorrect.\r\nEnable the D3D debug layer in order to see details via debug messages.', (None, None, None, 0, None))
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 84 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 70 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 70 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 70 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 71 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 68 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 64 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 47 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 1% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 38 MB | Skipped 0
+Gesture: Cancelled
+Sender stopped.
+
+=== 2026-11-29 13:59:50 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+
+=== 2026-11-29 13:59:50 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Another sender is already running (check the tray icon / Task Manager).
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 5.0 | Encode 0.5 | Sent 0.5 FPS | Prep 4.5 ms | Encode 10.4 ms | Send 0.7 ms | Pipe 15 ms | RTT 120 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 75 ms | 0.35 Mbit/s | CPU 20% | RAM 94 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 5.0 | Encode 4.5 | Sent 4.5 FPS | Prep 6.4 ms | Encode 10.3 ms | Send 0.2 ms | Pipe 17 ms | RTT 3 ms | Tablet 4 FPS, decoder 462 ms | Est. latency 481 ms | 0.00 Mbit/s | CPU 7% | RAM 95 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 1.0 | Encode 1.0 | Sent 1.0 FPS | Prep 3.5 ms | Encode 11.0 ms | Send 0.2 ms | Pipe 17 ms | RTT 8 ms | Tablet 1 FPS, decoder 239 ms | Est. latency 260 ms | 0.15 Mbit/s | CPU 2% | RAM 87 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Capture 13.5 | Encode 13.5 | Sent 13.5 FPS | Prep 7.8 ms | Encode 10.9 ms | Send 0.3 ms | Pipe 20 ms | RTT 38 ms | Tablet 11 FPS, decoder 213 ms | Est. latency 252 ms | 0.00 Mbit/s | CPU 37% | RAM 97 MB | Skipped 0
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Gesture: Click
+Gesture: Click
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 4.9 | Encode 4.9 | Sent 4.9 FPS | Prep 54.6 ms | Encode 23.6 ms | Send 0.5 ms | Pipe 82 ms | RTT 98 ms | Tablet 4 FPS, decoder 875 ms | Est. latency 1006 ms | 0.46 Mbit/s | CPU 10% | RAM 94 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 8.4 ms | Encode 11.1 ms | Send 0.3 ms | Pipe 20 ms | RTT 5 ms | Tablet 4 FPS, decoder 551 ms | Est. latency 574 ms | 0.00 Mbit/s | CPU 5% | RAM 94 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 7.7 ms | Encode 10.8 ms | Send 0.3 ms | Pipe 19 ms | RTT 4 ms | Tablet 4 FPS, decoder 558 ms | Est. latency 579 ms | 0.00 Mbit/s | CPU 4% | RAM 94 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 7.2 ms | Encode 11.0 ms | Send 0.3 ms | Pipe 19 ms | RTT 5 ms | Tablet 3 FPS, decoder 544 ms | Est. latency 565 ms | 0.12 Mbit/s | CPU 2% | RAM 95 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 7.4 ms | Encode 13.9 ms | Send 0.6 ms | Pipe 22 ms | RTT 8 ms | Tablet 4 FPS, decoder 550 ms | Est. latency 576 ms | 0.63 Mbit/s | CPU 2% | RAM 94 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 5.7 ms | Encode 9.0 ms | Send 0.3 ms | Pipe 15 ms | RTT 3 ms | Tablet 4 FPS, decoder 558 ms | Est. latency 575 ms | 0.39 Mbit/s | CPU 1% | RAM 95 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 8.6 ms | Encode 10.8 ms | Send 0.4 ms | Pipe 20 ms | RTT 4 ms | Tablet 4 FPS, decoder 553 ms | Est. latency 575 ms | 0.00 Mbit/s | CPU 2% | RAM 95 MB | Skipped 0
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 7.5 ms | Encode 10.7 ms | Send 0.3 ms | Pipe 19 ms | RTT 5 ms | Tablet 4 FPS, decoder 549 ms | Est. latency 571 ms | 0.00 Mbit/s | CPU 4% | RAM 95 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 11.9 | Encode 11.9 | Sent 11.9 FPS | Prep 9.0 ms | Encode 15.2 ms | Send 0.5 ms | Pipe 26 ms | RTT 15 ms | Tablet 9 FPS, decoder 242 ms | Est. latency 275 ms | 1.06 Mbit/s | CPU 19% | RAM 95 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 2.0 | Encode 2.0 | Sent 2.0 FPS | Prep 25.1 ms | Encode 50.0 ms | Send 0.5 ms | Pipe 479 ms | RTT 103 ms | Tablet 1 FPS, decoder 2243 ms | Est. latency 2774 ms | 0.06 Mbit/s | CPU 2% | RAM 87 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.8 ms | Encode 7.8 ms | Send 0.2 ms | Pipe 13 ms | RTT 5 ms | Tablet 4 FPS, decoder 554 ms | Est. latency 569 ms | 0.00 Mbit/s | CPU 1% | RAM 95 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 3.0 ms | Encode 6.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 3 ms | Tablet 4 FPS, decoder 508 ms | Est. latency 520 ms | 0.00 Mbit/s | CPU 2% | RAM 95 MB | Skipped 0
+Capture 4.0 | Encode 3.5 | Sent 3.5 FPS | Prep 6.3 ms | Encode 12.5 ms | Send 0.3 ms | Pipe 19 ms | RTT 5 ms | Tablet 3 FPS, decoder 553 ms | Est. latency 575 ms | 0.00 Mbit/s | CPU 3% | RAM 95 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C70C9EB600>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000001C7063E7D60
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 18:10:29 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Capture 3.5 | Encode 0.0 | Sent 0.0 FPS | Prep 11.7 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 16% | RAM 121 MB | Skipped 0
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 3.5 | Encode 3.5 | Sent 3.5 FPS | Prep 4.2 ms | Encode 7.8 ms | Send 0.2 ms | Pipe 12 ms | RTT 4 ms | Tablet 4 FPS, decoder 499 ms | Est. latency 513 ms | 0.00 Mbit/s | CPU 1% | RAM 94 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 4.4 ms | Encode 5.8 ms | Send 0.2 ms | Pipe 11 ms | RTT 4 ms | Tablet 4 FPS, decoder 561 ms | Est. latency 573 ms | 0.00 Mbit/s | CPU 1% | RAM 94 MB | Skipped 0
+Capture 6.0 | Encode 5.5 | Sent 5.5 FPS | Prep 3.4 ms | Encode 6.0 ms | Send 0.2 ms | Pipe 10 ms | RTT 3 ms | Tablet 5 FPS, decoder 372 ms | Est. latency 384 ms | 0.00 Mbit/s | CPU 23% | RAM 95 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 18:12:23 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 1 thread)
+Capture 4.5 | Encode 2.0 | Sent 2.0 FPS | Prep 4.6 ms | Encode 10.6 ms | Send 0.4 ms | Pipe 16 ms | RTT 133 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 83 ms | 0.64 Mbit/s | CPU 23% | RAM 94 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 18:13:11 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 4 threads)
+Capture 4.0 | Encode 2.0 | Sent 2.0 FPS | Prep 3.7 ms | Encode 5.7 ms | Send 0.4 ms | Pipe 9 ms | RTT 84 ms | Tablet: no stats (old app?) | 0.61 Mbit/s | CPU 9% | RAM 95 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Capture 5.5 | Encode 5.5 | Sent 5.5 FPS | Prep 3.1 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 8 FPS, decoder 267 ms | Est. latency 277 ms | 0.00 Mbit/s | CPU 18% | RAM 95 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 18:44:21 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Sender stopped.
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 2405, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 2326, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 2146, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1366, 768) Rot:0 Primary:True
+
+=== 2026-11-29 18:44:48 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 1 thread)
+Capture 5.0 | Encode 2.0 | Sent 2.0 FPS | Prep 3.6 ms | Encode 9.7 ms | Send 0.4 ms | Pipe 14 ms | RTT 134 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 81 ms | 0.64 Mbit/s | CPU 34% | RAM 94 MB | Skipped 0
+Capture 6.5 | Encode 6.5 | Sent 6.5 FPS | Prep 4.6 ms | Encode 12.5 ms | Send 0.3 ms | Pipe 18 ms | RTT 16 ms | Tablet 2 FPS, decoder 771 ms | Est. latency 797 ms | 0.80 Mbit/s | CPU 5% | RAM 94 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Capture 5.5 | Encode 5.5 | Sent 5.5 FPS | Prep 12.0 ms | Encode 14.6 ms | Send 0.8 ms | Pipe 31 ms | RTT 5 ms | Tablet 10 FPS, decoder 207 ms | Est. latency 240 ms | 0.02 Mbit/s | CPU 6% | RAM 94 MB | Skipped 0
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 8.0 | Encode 8.0 | Sent 8.0 FPS | Prep 6.0 ms | Encode 7.4 ms | Send 0.3 ms | Pipe 14 ms | RTT 4 ms | Tablet 9 FPS, decoder 261 ms | Est. latency 278 ms | 0.34 Mbit/s | CPU 12% | RAM 94 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 18:46:51 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 8.0 | Encode 0.5 | Sent 0.5 FPS | Prep 6.3 ms | Encode 7.0 ms | Send 0.5 ms | Pipe 11 ms | RTT 75 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 48 ms | 0.22 Mbit/s | CPU 23% | RAM 91 MB | Skipped 0
+Capture 1.4 | Encode 1.9 | Sent 1.9 FPS | Prep 7.6 ms | Encode 20.7 ms | Send 0.4 ms | Pipe 156 ms | RTT 3 ms | Tablet 1 FPS, decoder 1406 ms | Est. latency 1563 ms | 0.04 Mbit/s | CPU 2% | RAM 94 MB | Skipped 0
+Capture 6.0 | Encode 6.0 | Sent 6.0 FPS | Prep 3.7 ms | Encode 8.1 ms | Send 0.3 ms | Pipe 13 ms | RTT 6 ms | Tablet 6 FPS, decoder 338 ms | Est. latency 354 ms | 0.11 Mbit/s | CPU 8% | RAM 94 MB | Skipped 0
+Capture 4.5 | Encode 4.5 | Sent 4.5 FPS | Prep 13.0 ms | Encode 13.3 ms | Send 0.8 ms | Pipe 29 ms | RTT 206 ms | Tablet 6 FPS, decoder 356 ms | Est. latency 488 ms | 0.03 Mbit/s | CPU 6% | RAM 94 MB | Skipped 0
+Capture 5.0 | Encode 4.5 | Sent 4.5 FPS | Prep 13.5 ms | Encode 17.8 ms | Send 0.4 ms | Pipe 33 ms | RTT 5 ms | Tablet 3 FPS, decoder 571 ms | Est. latency 607 ms | 0.33 Mbit/s | CPU 7% | RAM 94 MB | Skipped 0
+Capture 5.0 | Encode 5.0 | Sent 5.0 FPS | Prep 12.3 ms | Encode 11.5 ms | Send 0.4 ms | Pipe 25 ms | RTT 9 ms | Tablet 5 FPS, decoder 416 ms | Est. latency 446 ms | 0.03 Mbit/s | CPU 12% | RAM 94 MB | Skipped 0
+Capture 4.5 | Encode 4.5 | Sent 4.5 FPS | Prep 9.6 ms | Encode 10.6 ms | Send 0.3 ms | Pipe 21 ms | RTT 7 ms | Tablet 5 FPS, decoder 402 ms | Est. latency 427 ms | 0.03 Mbit/s | CPU 4% | RAM 94 MB | Skipped 0
+Capture 4.0 | Encode 4.0 | Sent 4.0 FPS | Prep 10.8 ms | Encode 11.2 ms | Send 0.4 ms | Pipe 23 ms | RTT 5 ms | Tablet 5 FPS, decoder 444 ms | Est. latency 469 ms | 0.02 Mbit/s | CPU 8% | RAM 94 MB | Skipped 0
+Capture 5.0 | Encode 5.0 | Sent 5.0 FPS | Prep 3.1 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 5 FPS, decoder 422 ms | Est. latency 431 ms | 0.02 Mbit/s | CPU 10% | RAM 94 MB | Skipped 0
+Capture 5.0 | Encode 5.0 | Sent 5.0 FPS | Prep 3.0 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 5 FPS, decoder 419 ms | Est. latency 429 ms | 0.02 Mbit/s | CPU 12% | RAM 94 MB | Skipped 0
+Capture 5.9 | Encode 5.9 | Sent 5.9 FPS | Prep 13.6 ms | Encode 12.0 ms | Send 0.4 ms | Pipe 28 ms | RTT 11 ms | Tablet 4 FPS, decoder 491 ms | Est. latency 524 ms | 0.03 Mbit/s | CPU 10% | RAM 94 MB | Skipped 0
+Capture 4.5 | Encode 4.5 | Sent 4.5 FPS | Prep 8.4 ms | Encode 9.9 ms | Send 0.3 ms | Pipe 20 ms | RTT 5 ms | Tablet 4 FPS, decoder 472 ms | Est. latency 494 ms | 0.03 Mbit/s | CPU 11% | RAM 94 MB | Skipped 0
+Capture 5.0 | Encode 5.0 | Sent 5.0 FPS | Prep 3.1 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 5 FPS, decoder 416 ms | Est. latency 426 ms | 0.02 Mbit/s | CPU 14% | RAM 92 MB | Skipped 0
+Capture 6.0 | Encode 6.0 | Sent 6.0 FPS | Prep 3.6 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 6 FPS, decoder 353 ms | Est. latency 364 ms | 0.02 Mbit/s | CPU 12% | RAM 92 MB | Skipped 0
+Capture 3.4 | Encode 3.4 | Sent 3.4 FPS | Prep 17.4 ms | Encode 9.4 ms | Send 0.3 ms | Pipe 34 ms | RTT 4 ms | Tablet 4 FPS, decoder 451 ms | Est. latency 487 ms | 0.32 Mbit/s | CPU 9% | RAM 92 MB | Skipped 0
+
+=== 2026-11-29 18:55:10 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Capture 13.4 | Encode 0.0 | Sent 0.0 FPS | Prep 10.8 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 10% | RAM 88 MB | Skipped 0
+H.264 encoder: libx264 (CPU, 4 threads)
+Capture 16.0 | Encode 15.0 | Sent 15.0 FPS | Prep 3.7 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 17 FPS, decoder 136 ms | Est. latency 147 ms | 0.02 Mbit/s | CPU 13% | RAM 95 MB | Skipped 1
+Capture 17.0 | Encode 14.5 | Sent 14.5 FPS | Prep 8.5 ms | Encode 11.2 ms | Send 0.4 ms | Pipe 21 ms | RTT 6 ms | Tablet 10 FPS, decoder 219 ms | Est. latency 243 ms | 0.36 Mbit/s | CPU 18% | RAM 95 MB | Skipped 5
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 18:56:43 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Capture 15.2 | Encode 0.0 | Sent 0.0 FPS | Prep 24.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 19% | RAM 150 MB | Skipped 0
+H.264 encoder: libx264 (CPU, 2 threads)
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Capture 29.5 | Encode 28.5 | Sent 28.5 FPS | Prep 8.3 ms | Encode 10.1 ms | Send 0.3 ms | Pipe 19 ms | RTT 4 ms | Tablet 28 FPS, decoder 99 ms | Est. latency 120 ms | 0.35 Mbit/s | CPU 44% | RAM 117 MB | Skipped 2
+Capture 29.9 | Encode 26.4 | Sent 26.4 FPS | Prep 10.5 ms | Encode 16.0 ms | Send 0.4 ms | Pipe 28 ms | RTT 6 ms | Tablet 21 FPS, decoder 121 ms | Est. latency 152 ms | 0.35 Mbit/s | CPU 27% | RAM 118 MB | Skipped 7
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 4.1 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 10 ms | RTT 5 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 111 ms | 0.35 Mbit/s | CPU 23% | RAM 118 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.6 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 107 ms | 0.34 Mbit/s | CPU 23% | RAM 118 MB | Skipped 0
+Capture 29.0 | Encode 25.5 | Sent 25.5 FPS | Prep 3.6 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 28 FPS, decoder 100 ms | Est. latency 111 ms | 0.96 Mbit/s | CPU 14% | RAM 117 MB | Skipped 7
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 3.7 ms | Send 0.2 ms | Pipe 7 ms | RTT 7 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 108 ms | 0.37 Mbit/s | CPU 19% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 0.34 Mbit/s | CPU 22% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.2 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 0.35 Mbit/s | CPU 25% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.7 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.34 Mbit/s | CPU 20% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.1 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 0.34 Mbit/s | CPU 22% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 108 ms | 0.34 Mbit/s | CPU 20% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.3 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 0.34 Mbit/s | CPU 23% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 3.9 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 111 ms | 0.34 Mbit/s | CPU 19% | RAM 118 MB | Skipped 2
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 3.7 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 106 ms | 0.34 Mbit/s | CPU 20% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 3.8 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 6 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 108 ms | 0.34 Mbit/s | CPU 20% | RAM 118 MB | Skipped 0
+Capture 27.6 | Encode 25.2 | Sent 25.2 FPS | Prep 4.3 ms | Encode 6.1 ms | Send 0.2 ms | Pipe 11 ms | RTT 214 ms | Tablet 27 FPS, decoder 103 ms | Est. latency 221 ms | 0.36 Mbit/s | CPU 13% | RAM 119 MB | Skipped 5
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.9 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 107 ms | 0.34 Mbit/s | CPU 17% | RAM 119 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Gesture: Cancelled
+Sender stopped.
+
+=== 2026-11-29 19:06:18 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 29.0 | Encode 14.5 | Sent 14.5 FPS | Prep 3.8 ms | Encode 5.2 ms | Send 0.2 ms | Pipe 9 ms | RTT 85 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 51 ms | 0.84 Mbit/s | CPU 31% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 6 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 110 ms | 0.34 Mbit/s | CPU 24% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.1 ms | Encode 5.0 ms | Send 0.2 ms | Pipe 10 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 108 ms | 0.33 Mbit/s | CPU 26% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.9 ms | Encode 4.7 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 110 ms | 0.33 Mbit/s | CPU 20% | RAM 118 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 3.7 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.33 Mbit/s | CPU 16% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.3 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 108 ms | 0.34 Mbit/s | CPU 19% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.7 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 109 ms | 0.34 Mbit/s | CPU 20% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.6 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.34 Mbit/s | CPU 18% | RAM 120 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 3.9 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 0.34 Mbit/s | CPU 18% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.2 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 107 ms | 0.34 Mbit/s | CPU 20% | RAM 115 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 109 ms | 0.33 Mbit/s | CPU 17% | RAM 115 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.2 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 110 ms | 0.33 Mbit/s | CPU 19% | RAM 116 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.3 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.37 Mbit/s | CPU 15% | RAM 116 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.4 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 107 ms | 0.37 Mbit/s | CPU 21% | RAM 116 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 106 ms | 0.34 Mbit/s | CPU 20% | RAM 116 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.9 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 30 FPS, decoder 102 ms | Est. latency 113 ms | 0.65 Mbit/s | CPU 24% | RAM 115 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Touch: pointer is at (1576, 32) but should be at (1433, 144). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 3.2 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.36 Mbit/s | CPU 37% | RAM 116 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 1.07 Mbit/s | CPU 24% | RAM 116 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 1.07 Mbit/s | CPU 20% | RAM 116 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000002047B717560>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000C00006
+No frames for 5 s, restarting capture...
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 8 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 4 ms | 0.00 Mbit/s | CPU 0% | RAM 112 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264 (CPU, 2 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 2 threads)
+Touch channel ready: Android handshake received.
+Capture 15.0 | Encode 13.0 | Sent 13.0 FPS | Prep 9.7 ms | Encode 11.3 ms | Send 0.5 ms | Pipe 21 ms | RTT 187 ms | Tablet 25 FPS, decoder 114 ms | Est. latency 228 ms | 0.01 Mbit/s | CPU 16% | RAM 117 MB | Skipped 4
+Touch: pointer is at (2129, 0) but should be at (1426, 174). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Touch: pointer is at (2269, 753) but should be at (2223, 742). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.8 ms | Encode 7.7 ms | Send 0.3 ms | Pipe 15 ms | RTT 8 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 116 ms | 0.32 Mbit/s | CPU 28% | RAM 117 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.3 ms | Encode 7.0 ms | Send 0.3 ms | Pipe 14 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 112 ms | 0.31 Mbit/s | CPU 26% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.3 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 0.31 Mbit/s | CPU 20% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.7 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.31 Mbit/s | CPU 16% | RAM 117 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264 (CPU, 2 threads)
+Touch channel ready: Android handshake received.
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.0 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 9 ms | RTT 8 ms | Tablet 25 FPS, decoder 116 ms | Est. latency 129 ms | 0.87 Mbit/s | CPU 20% | RAM 117 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Touch: pointer is at (790, 577) but should be at (2466, 498). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 19:19:19 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Touch channel ready: Android handshake received.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 11.0 | Encode 3.0 | Sent 3.0 FPS | Prep 7.3 ms | Encode 5.6 ms | Send 0.3 ms | Pipe 9 ms | RTT 98 ms | Tablet: no stats (old app?) | 0.41 Mbit/s | CPU 16% | RAM 94 MB | Skipped 0
+Capture 11.5 | Encode 11.5 | Sent 11.5 FPS | Prep 3.7 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 10 FPS, decoder 217 ms | Est. latency 229 ms | 0.00 Mbit/s | CPU 20% | RAM 94 MB | Skipped 0
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Capture 22.0 | Encode 21.5 | Sent 21.5 FPS | Prep 3.5 ms | Encode 5.2 ms | Send 0.2 ms | Pipe 9 ms | RTT 8 ms | Tablet 18 FPS, decoder 140 ms | Est. latency 154 ms | 0.75 Mbit/s | CPU 47% | RAM 94 MB | Skipped 1
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Capture 13.4 | Encode 10.4 | Sent 10.4 FPS | Prep 10.5 ms | Encode 9.4 ms | Send 0.3 ms | Pipe 26 ms | RTT 232 ms | Tablet 10 FPS, decoder 236 ms | Est. latency 377 ms | 0.01 Mbit/s | CPU 9% | RAM 95 MB | Skipped 6
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Right click
+Gesture: Right click
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Touch: pointer is at (1564, 439) but should be at (2203, 484). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Capture 15.0 | Encode 15.0 | Sent 15.0 FPS | Prep 3.5 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 15 FPS, decoder 167 ms | Est. latency 177 ms | 0.01 Mbit/s | CPU 26% | RAM 94 MB | Skipped 0
+Gesture: Drag
+Gesture: Drag end
+Capture 17.5 | Encode 16.0 | Sent 16.0 FPS | Prep 13.8 ms | Encode 13.6 ms | Send 0.4 ms | Pipe 33 ms | RTT 39 ms | Tablet 13 FPS, decoder 207 ms | Est. latency 259 ms | 0.91 Mbit/s | CPU 23% | RAM 95 MB | Skipped 3
+Capture 21.5 | Encode 18.5 | Sent 18.5 FPS | Prep 9.7 ms | Encode 11.7 ms | Send 0.3 ms | Pipe 22 ms | RTT 8 ms | Tablet 15 FPS, decoder 158 ms | Est. latency 185 ms | 0.03 Mbit/s | CPU 31% | RAM 95 MB | Skipped 7
+Capture 15.5 | Encode 14.0 | Sent 14.0 FPS | Prep 8.3 ms | Encode 10.8 ms | Send 0.3 ms | Pipe 21 ms | RTT 3 ms | Tablet 16 FPS, decoder 147 ms | Est. latency 170 ms | 0.32 Mbit/s | CPU 20% | RAM 95 MB | Skipped 3
+Capture 9.0 | Encode 9.0 | Sent 9.0 FPS | Prep 4.1 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 10 ms | RTT 6 ms | Tablet 10 FPS, decoder 223 ms | Est. latency 236 ms | 0.32 Mbit/s | CPU 9% | RAM 95 MB | Skipped 0
+Capture 9.5 | Encode 9.0 | Sent 9.0 FPS | Prep 3.5 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 9 FPS, decoder 240 ms | Est. latency 251 ms | 0.31 Mbit/s | CPU 12% | RAM 95 MB | Skipped 0
+Capture 10.0 | Encode 10.0 | Sent 10.0 FPS | Prep 3.6 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 8 ms | Tablet 10 FPS, decoder 228 ms | Est. latency 241 ms | 0.32 Mbit/s | CPU 18% | RAM 95 MB | Skipped 0
+Capture 12.0 | Encode 12.0 | Sent 12.0 FPS | Prep 3.6 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 11 ms | Tablet 12 FPS, decoder 194 ms | Est. latency 208 ms | 0.32 Mbit/s | CPU 29% | RAM 95 MB | Skipped 0
+Capture 10.5 | Encode 10.5 | Sent 10.5 FPS | Prep 3.5 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 10 FPS, decoder 214 ms | Est. latency 224 ms | 0.00 Mbit/s | CPU 16% | RAM 95 MB | Skipped 0
+Capture 9.5 | Encode 9.5 | Sent 9.5 FPS | Prep 3.4 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 9 FPS, decoder 246 ms | Est. latency 256 ms | 0.00 Mbit/s | CPU 13% | RAM 95 MB | Skipped 0
+Capture 9.5 | Encode 9.5 | Sent 9.5 FPS | Prep 3.7 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 10 FPS, decoder 229 ms | Est. latency 239 ms | 0.00 Mbit/s | CPU 16% | RAM 95 MB | Skipped 0
+Capture 10.0 | Encode 10.0 | Sent 10.0 FPS | Prep 3.6 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 10 FPS, decoder 235 ms | Est. latency 245 ms | 0.00 Mbit/s | CPU 19% | RAM 95 MB | Skipped 0
+Capture 9.5 | Encode 9.5 | Sent 9.5 FPS | Prep 3.5 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 7 ms | Tablet 9 FPS, decoder 239 ms | Est. latency 250 ms | 0.00 Mbit/s | CPU 16% | RAM 95 MB | Skipped 0
+Capture 10.5 | Encode 10.5 | Sent 10.5 FPS | Prep 3.6 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 10 FPS, decoder 209 ms | Est. latency 219 ms | 0.00 Mbit/s | CPU 14% | RAM 95 MB | Skipped 0
+Capture 11.5 | Encode 11.5 | Sent 11.5 FPS | Prep 3.6 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 12 FPS, decoder 187 ms | Est. latency 198 ms | 0.01 Mbit/s | CPU 20% | RAM 95 MB | Skipped 0
+Capture 10.5 | Encode 10.5 | Sent 10.5 FPS | Prep 3.5 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 10 FPS, decoder 222 ms | Est. latency 233 ms | 0.03 Mbit/s | CPU 16% | RAM 93 MB | Skipped 0
+Capture 10.5 | Encode 10.5 | Sent 10.5 FPS | Prep 3.4 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 11 FPS, decoder 210 ms | Est. latency 219 ms | 0.32 Mbit/s | CPU 22% | RAM 93 MB | Skipped 0
+Capture 11.7 | Encode 8.8 | Sent 8.8 FPS | Prep 7.0 ms | Encode 6.5 ms | Send 0.3 ms | Pipe 20 ms | RTT 159 ms | Tablet 9 FPS, decoder 257 ms | Est. latency 357 ms | 0.14 Mbit/s | CPU 4% | RAM 93 MB | Skipped 6
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000002C2BA557560>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF
+
+=== 2026-11-29 20:23:31 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-29 20:24:49 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: grab | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 11.5 | Encode 0.0 | Sent 0.0 FPS | Prep 4.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 15% | RAM 66 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 4 threads)
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Capture 5.0 | Encode 5.0 | Sent 5.0 FPS | Prep 4.3 ms | Encode 5.9 ms | Send 0.2 ms | Pipe 11 ms | RTT 3 ms | Tablet 3 FPS, decoder 547 ms | Est. latency 560 ms | 0.00 Mbit/s | CPU 5% | RAM 94 MB | Skipped 0
+Capture 10.5 | Encode 9.5 | Sent 9.5 FPS | Prep 3.6 ms | Encode 5.3 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 9 FPS, decoder 246 ms | Est. latency 258 ms | 1.03 Mbit/s | CPU 16% | RAM 94 MB | Skipped 2
+Capture 20.0 | Encode 19.5 | Sent 19.5 FPS | Prep 3.6 ms | Encode 5.0 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 20 FPS, decoder 127 ms | Est. latency 138 ms | 0.32 Mbit/s | CPU 26% | RAM 94 MB | Skipped 1
+Touch: pointer is at (120, 129) but should be at (1476, 186). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Touch: pointer is at (120, 129) but should be at (1494, 202). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-29 20:26:52 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 4 threads)
+Capture 28.5 | Encode 11.0 | Sent 11.0 FPS | Prep 4.3 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 9 ms | RTT 71 ms | Tablet: no stats (old app?) | 0.42 Mbit/s | CPU 22% | RAM 117 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 1.15 Mbit/s | CPU 12% | RAM 118 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001DF08AB7560>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF
+No frames for 5 s, restarting capture...
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 1 ms | 0.00 Mbit/s | CPU 0% | RAM 110 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 1 ms | 0.00 Mbit/s | CPU 0% | RAM 110 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 110 MB | Skipped 0
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 0% | RAM 110 MB | Skipped 0
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 1 ms | 0.00 Mbit/s | CPU 0% | RAM 110 MB | Skipped 0
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+No frames for 5 s, restarting capture...
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 4 threads)
+Touch channel ready: Android handshake received.
+Capture 0.0 | Encode 0.0 | Sent 0.0 FPS | Prep 0.0 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 3 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 1 ms | 0.00 Mbit/s | CPU 0% | RAM 110 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Capture stop warning: Capture thread did not stop within timeout; refusing to clear frame buffer before join.
+Capture restart failed (will retry): Capture is already running. Call stop() first.
+
+=== 2026-11-29 23:05:53 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-29 23:07:00 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+Waiting for the tablet... plug in USB and enable USB debugging.
+
+=== 2026-11-29 23:08:43 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 28.0 | Encode 0.0 | Sent 0.0 FPS | Prep 3.8 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 18% | RAM 90 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 2 threads)
+Touch channel ready: Android handshake received.
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 5.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 111 ms | 0.82 Mbit/s | CPU 45% | RAM 118 MB | Skipped 0
+Gesture: Drag
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 5.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 110 ms | 1.08 Mbit/s | CPU 8% | RAM 118 MB | Skipped 0
+Capture 29.7 | Encode 28.2 | Sent 28.2 FPS | Prep 5.0 ms | Encode 8.4 ms | Send 0.4 ms | Pipe 14 ms | RTT 25 ms | Tablet 29 FPS, decoder 112 ms | Est. latency 139 ms | 1.12 Mbit/s | CPU 22% | RAM 118 MB | Skipped 3
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 1.08 Mbit/s | CPU 11% | RAM 121 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.6 ms | Encode 6.3 ms | Send 0.2 ms | Pipe 10 ms | RTT 4 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 111 ms | 1.08 Mbit/s | CPU 10% | RAM 119 MB | Skipped 0
+
+=== 2026-11-30 00:09:45 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: mouse emulation
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 12.0 | Encode 0.0 | Sent 0.0 FPS | Prep 43.5 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 7% | RAM 91 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Gesture: Cancelled
+Sender stopped.
+
+=== 2026-11-30 00:12:24 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: mouse emulation
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 5.0 | Encode 0.0 | Sent 0.0 FPS | Prep 4.1 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 9% | RAM 94 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 1 thread)
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 1 thread)
+Touch channel ready: Android handshake received.
+Gesture: Cancelled
+Touch reader stopped.
+Connection to the tablet lost.
+Waiting for the tablet... plug in USB and enable USB debugging.
+Capture 15.7 | Encode 0.0 | Sent 0.0 FPS | Prep 5.6 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 5% | RAM 118 MB | Skipped 0
+Android receiver connected.
+H.264 encoder: libx264 (CPU, 1 thread)
+Touch reader started.
+Touch channel ready: Android handshake received.
+Tap on explorer.exe "" (not focused)
+Gesture: Drag
+Gesture: Drag end
+Tap on explorer.exe "" (focused)
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Tap on explorer.exe "" (focused)
+Gesture: Click
+Gesture: Click
+Tap on StartMenuExperienceHost.exe "Start" (not focused, brought to front)
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Tap on StartMenuExperienceHost.exe "Start" (focused)
+Gesture: Click
+Gesture: Click
+Capture 30.0 | Encode 27.5 | Sent 27.5 FPS | Prep 6.4 ms | Encode 12.2 ms | Send 0.4 ms | Pipe 20 ms | RTT 5 ms | Tablet 28 FPS, decoder 102 ms | Est. latency 125 ms | 0.61 Mbit/s | CPU 30% | RAM 118 MB | Skipped 5
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Click
+Tap on explorer.exe "" (not focused)
+Gesture: Click
+Tap on explorer.exe "" (not focused)
+Gesture: Click
+Tap on StartMenuExperienceHost.exe "Start" (not focused, brought to front)
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Tap on StartMenuExperienceHost.exe "Start" (focused)
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Capture 23.3 | Encode 22.3 | Sent 22.3 FPS | Prep 10.7 ms | Encode 19.9 ms | Send 0.5 ms | Pipe 32 ms | RTT 233 ms | Tablet 13 FPS, decoder 199 ms | Est. latency 347 ms | 1.35 Mbit/s | CPU 28% | RAM 118 MB | Skipped 1
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Tap on StartMenuExperienceHost.exe "PopupHost" (not focused, brought to front)
+Gesture: Scroll
+Tap on StartMenuExperienceHost.exe "Start" (focused)
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 19.0 | Encode 17.0 | Sent 17.0 FPS | Prep 13.2 ms | Encode 32.7 ms | Send 0.4 ms | Pipe 53 ms | RTT 500 ms | Tablet 10 FPS, decoder 240 ms | Est. latency 543 ms | 2.02 Mbit/s | CPU 16% | RAM 118 MB | Skipped 5
+Capture 9.5 | Encode 8.5 | Sent 8.5 FPS | Prep 44.5 ms | Encode 76.7 ms | Send 0.6 ms | Pipe 144 ms | RTT 212 ms | Tablet 5 FPS, decoder 213 ms | Est. latency 463 ms | 1.03 Mbit/s | CPU 9% | RAM 119 MB | Skipped 3
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 5.5 ms | Encode 11.0 ms | Send 0.8 ms | Pipe 19 ms | RTT 33 ms | Tablet 22 FPS, decoder 131 ms | Est. latency 166 ms | 0.93 Mbit/s | CPU 23% | RAM 119 MB | Skipped 0
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 10.8 ms | Encode 22.2 ms | Send 0.5 ms | Pipe 34 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 134 ms | 1.08 Mbit/s | CPU 10% | RAM 117 MB | Skipped 1
+Capture 25.5 | Encode 24.5 | Sent 24.5 FPS | Prep 12.8 ms | Encode 30.7 ms | Send 0.6 ms | Pipe 49 ms | RTT 96 ms | Tablet 24 FPS, decoder 108 ms | Est. latency 205 ms | 2.88 Mbit/s | CPU 28% | RAM 117 MB | Skipped 3
+Capture 28.2 | Encode 28.2 | Sent 28.2 FPS | Prep 11.1 ms | Encode 23.5 ms | Send 0.5 ms | Pipe 38 ms | RTT 23 ms | Tablet 15 FPS, decoder 174 ms | Est. latency 223 ms | 0.82 Mbit/s | CPU 30% | RAM 118 MB | Skipped 1
+Capture 28.6 | Encode 28.1 | Sent 28.1 FPS | Prep 12.1 ms | Encode 28.7 ms | Send 0.7 ms | Pipe 47 ms | RTT 90 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 191 ms | 2.84 Mbit/s | CPU 23% | RAM 118 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.6 ms | Encode 8.9 ms | Send 0.3 ms | Pipe 13 ms | RTT 4 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 114 ms | 1.08 Mbit/s | CPU 9% | RAM 118 MB | Skipped 0
+Capture 23.5 | Encode 21.5 | Sent 21.5 FPS | Prep 15.9 ms | Encode 39.8 ms | Send 0.6 ms | Pipe 72 ms | RTT 346 ms | Tablet 20 FPS, decoder 127 ms | Est. latency 372 ms | 1.31 Mbit/s | CPU 23% | RAM 118 MB | Skipped 6
+Capture 28.7 | Encode 29.2 | Sent 29.2 FPS | Prep 9.5 ms | Encode 21.0 ms | Send 0.6 ms | Pipe 33 ms | RTT 5 ms | Tablet 28 FPS, decoder 102 ms | Est. latency 138 ms | 1.07 Mbit/s | CPU 21% | RAM 118 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.8 ms | Encode 16.8 ms | Send 0.6 ms | Pipe 27 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 125 ms | 1.08 Mbit/s | CPU 26% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 7.1 ms | Encode 15.2 ms | Send 0.3 ms | Pipe 24 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 124 ms | 1.08 Mbit/s | CPU 17% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 7.6 ms | Encode 15.5 ms | Send 0.4 ms | Pipe 24 ms | RTT 6 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 124 ms | 1.08 Mbit/s | CPU 32% | RAM 105 MB | Skipped 1
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-30 00:21:00 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: mouse emulation
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Capture 21.4 | Encode 0.0 | Sent 0.0 FPS | Prep 10.3 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 17% | RAM 151 MB | Skipped 0
+H.264 encoder: libx264 (CPU, 4 threads)
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 7.5 ms | Encode 9.7 ms | Send 0.3 ms | Pipe 18 ms | RTT 5 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 118 ms | 1.05 Mbit/s | CPU 10% | RAM 119 MB | Skipped 1
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 7.5 ms | Encode 9.9 ms | Send 0.3 ms | Pipe 18 ms | RTT 8 ms | Tablet 16 FPS, decoder 155 ms | Est. latency 177 ms | 1.23 Mbit/s | CPU 19% | RAM 119 MB | Skipped 1
+Capture 28.9 | Encode 26.9 | Sent 26.9 FPS | Prep 9.5 ms | Encode 10.0 ms | Send 0.3 ms | Pipe 20 ms | RTT 34 ms | Tablet 26 FPS, decoder 108 ms | Est. latency 145 ms | 1.05 Mbit/s | CPU 18% | RAM 119 MB | Skipped 4
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 11 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 109 ms | 1.06 Mbit/s | CPU 13% | RAM 119 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.4 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 1.05 Mbit/s | CPU 25% | RAM 119 MB | Skipped 0
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 4.0 ms | Encode 5.2 ms | Send 0.2 ms | Pipe 10 ms | RTT 7 ms | Tablet 28 FPS, decoder 99 ms | Est. latency 112 ms | 1.04 Mbit/s | CPU 16% | RAM 120 MB | Skipped 1
+Capture 15.9 | Encode 14.4 | Sent 14.4 FPS | Prep 16.3 ms | Encode 25.9 ms | Send 0.4 ms | Pipe 50 ms | RTT 9 ms | Tablet 25 FPS, decoder 106 ms | Est. latency 160 ms | 0.39 Mbit/s | CPU 19% | RAM 119 MB | Skipped 3
+Capture 25.0 | Encode 24.0 | Sent 24.0 FPS | Prep 12.0 ms | Encode 15.7 ms | Send 0.7 ms | Pipe 30 ms | RTT 8 ms | Tablet 29 FPS, decoder 104 ms | Est. latency 137 ms | 2.86 Mbit/s | CPU 23% | RAM 119 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.9 ms | Encode 9.3 ms | Send 0.3 ms | Pipe 19 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 118 ms | 1.05 Mbit/s | CPU 23% | RAM 119 MB | Skipped 0
+Tap on brave.exe "All workflows - Brave" (focused)
+Gesture: Click
+Capture 28.0 | Encode 26.0 | Sent 26.0 FPS | Prep 9.0 ms | Encode 10.2 ms | Send 0.4 ms | Pipe 20 ms | RTT 13 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 125 ms | 0.36 Mbit/s | CPU 31% | RAM 119 MB | Skipped 3
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 4.0 ms | Encode 5.9 ms | Send 0.3 ms | Pipe 11 ms | RTT 7 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 112 ms | 0.30 Mbit/s | CPU 23% | RAM 119 MB | Skipped 1
+Tap on brave.exe "All workflows - Brave" (not focused, brought to front)
+Gesture: Scroll
+Tap on brave.exe "All workflows - Brave" (focused)
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Scroll
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 4.4 ms | Encode 5.8 ms | Send 0.2 ms | Pipe 11 ms | RTT 6 ms | Tablet 28 FPS, decoder 104 ms | Est. latency 117 ms | 1.60 Mbit/s | CPU 19% | RAM 122 MB | Skipped 1
+Tap on explorer.exe "" (not focused)
+Gesture: Drag
+Gesture: Drag end
+Tap on brave.exe "All workflows - Brave" (not focused, brought to front)
+Gesture: Drag
+Gesture: Drag end
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 8.8 ms | Encode 8.5 ms | Send 0.3 ms | Pipe 18 ms | RTT 5 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 120 ms | 0.32 Mbit/s | CPU 29% | RAM 119 MB | Skipped 2
+Capture 26.5 | Encode 23.5 | Sent 23.5 FPS | Prep 12.5 ms | Encode 13.1 ms | Send 0.3 ms | Pipe 28 ms | RTT 7 ms | Tablet 28 FPS, decoder 101 ms | Est. latency 132 ms | 0.32 Mbit/s | CPU 33% | RAM 119 MB | Skipped 5
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-30 00:28:37 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Capture 25.2 | Encode 0.0 | Sent 0.0 FPS | Prep 11.7 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 20% | RAM 150 MB | Skipped 0
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 21.6 | Encode 22.1 | Sent 22.1 FPS | Prep 17.1 ms | Encode 20.4 ms | Send 0.5 ms | Pipe 42 ms | RTT 70 ms | Tablet 22 FPS, decoder 117 ms | Est. latency 194 ms | 0.09 Mbit/s | CPU 20% | RAM 118 MB | Skipped 1
+Capture 25.8 | Encode 24.8 | Sent 24.8 FPS | Prep 14.9 ms | Encode 19.1 ms | Send 0.5 ms | Pipe 37 ms | RTT 149 ms | Tablet 25 FPS, decoder 110 ms | Est. latency 221 ms | 1.41 Mbit/s | CPU 28% | RAM 119 MB | Skipped 2
+Capture 27.0 | Encode 26.0 | Sent 26.0 FPS | Prep 10.2 ms | Encode 12.8 ms | Send 0.4 ms | Pipe 24 ms | RTT 39 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 143 ms | 0.42 Mbit/s | CPU 22% | RAM 121 MB | Skipped 2
+Capture 26.0 | Encode 22.0 | Sent 22.0 FPS | Prep 13.4 ms | Encode 12.6 ms | Send 0.4 ms | Pipe 28 ms | RTT 170 ms | Tablet 15 FPS, decoder 189 ms | Est. latency 302 ms | 0.28 Mbit/s | CPU 20% | RAM 119 MB | Skipped 8
+Capture 29.0 | Encode 26.0 | Sent 26.0 FPS | Prep 11.6 ms | Encode 14.0 ms | Send 0.6 ms | Pipe 28 ms | RTT 5 ms | Tablet 17 FPS, decoder 141 ms | Est. latency 171 ms | 0.54 Mbit/s | CPU 23% | RAM 119 MB | Skipped 6
+Capture 30.0 | Encode 28.0 | Sent 28.0 FPS | Prep 10.9 ms | Encode 11.1 ms | Send 0.4 ms | Pipe 23 ms | RTT 8 ms | Tablet 25 FPS, decoder 113 ms | Est. latency 140 ms | 0.59 Mbit/s | CPU 22% | RAM 119 MB | Skipped 4
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 4.3 ms | Encode 4.8 ms | Send 0.3 ms | Pipe 10 ms | RTT 4 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 111 ms | 0.30 Mbit/s | CPU 13% | RAM 119 MB | Skipped 0
+Capture 16.1 | Encode 14.6 | Sent 14.6 FPS | Prep 10.0 ms | Encode 14.1 ms | Send 0.3 ms | Pipe 27 ms | RTT 7 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 130 ms | 0.29 Mbit/s | CPU 21% | RAM 119 MB | Skipped 3
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 8.5 ms | Encode 11.1 ms | Send 0.4 ms | Pipe 20 ms | RTT 5 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 122 ms | 0.33 Mbit/s | CPU 30% | RAM 119 MB | Skipped 1
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 6.5 ms | Encode 7.6 ms | Send 0.3 ms | Pipe 15 ms | RTT 5 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 116 ms | 0.27 Mbit/s | CPU 17% | RAM 119 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.4 ms | Encode 7.5 ms | Send 0.3 ms | Pipe 14 ms | RTT 4 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 114 ms | 0.27 Mbit/s | CPU 12% | RAM 116 MB | Skipped 1
+Capture 29.7 | Encode 28.2 | Sent 28.2 FPS | Prep 5.5 ms | Encode 7.5 ms | Send 0.3 ms | Pipe 14 ms | RTT 4 ms | Tablet 26 FPS, decoder 106 ms | Est. latency 122 ms | 0.27 Mbit/s | CPU 12% | RAM 116 MB | Skipped 3
+Capture 30.0 | Encode 27.5 | Sent 27.5 FPS | Prep 3.7 ms | Encode 5.7 ms | Send 0.2 ms | Pipe 10 ms | RTT 7 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 111 ms | 0.01 Mbit/s | CPU 8% | RAM 117 MB | Skipped 5
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.0 ms | Encode 4.7 ms | Send 0.2 ms | Pipe 9 ms | RTT 6 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 111 ms | 0.27 Mbit/s | CPU 13% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 9.4 ms | Encode 9.4 ms | Send 0.3 ms | Pipe 20 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 119 ms | 0.27 Mbit/s | CPU 21% | RAM 117 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.4 ms | Encode 9.5 ms | Send 0.3 ms | Pipe 20 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 121 ms | 0.27 Mbit/s | CPU 20% | RAM 117 MB | Skipped 0
+Capture 27.5 | Encode 25.5 | Sent 25.5 FPS | Prep 13.3 ms | Encode 10.9 ms | Send 0.3 ms | Pipe 25 ms | RTT 293 ms | Tablet 29 FPS, decoder 96 ms | Est. latency 268 ms | 0.52 Mbit/s | CPU 20% | RAM 117 MB | Skipped 5
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.5 ms | Encode 9.3 ms | Send 0.3 ms | Pipe 18 ms | RTT 5 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 120 ms | 0.27 Mbit/s | CPU 20% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 3.7 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 106 ms | 0.27 Mbit/s | CPU 5% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.4 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 0.27 Mbit/s | CPU 8% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.1 ms | Encode 6.9 ms | Send 0.3 ms | Pipe 14 ms | RTT 8 ms | Tablet 30 FPS, decoder 95 ms | Est. latency 113 ms | 0.27 Mbit/s | CPU 20% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 8.5 ms | Encode 8.6 ms | Send 0.3 ms | Pipe 18 ms | RTT 10 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 122 ms | 0.27 Mbit/s | CPU 23% | RAM 117 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.3 ms | Encode 8.8 ms | Send 0.3 ms | Pipe 18 ms | RTT 8 ms | Tablet 29 FPS, decoder 96 ms | Est. latency 118 ms | 0.27 Mbit/s | CPU 16% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 3.8 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 108 ms | 0.27 Mbit/s | CPU 12% | RAM 117 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 3.2 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 110 ms | 0.27 Mbit/s | CPU 9% | RAM 117 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.2 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 108 ms | 0.30 Mbit/s | CPU 24% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.1 ms | Encode 8.7 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 118 ms | 0.30 Mbit/s | CPU 21% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.4 ms | Encode 8.5 ms | Send 0.4 ms | Pipe 18 ms | RTT 5 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 119 ms | 0.30 Mbit/s | CPU 21% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 9.7 ms | Encode 10.6 ms | Send 0.4 ms | Pipe 21 ms | RTT 12 ms | Tablet 30 FPS, decoder 100 ms | Est. latency 127 ms | 0.30 Mbit/s | CPU 17% | RAM 117 MB | Skipped 0
+Capture 29.7 | Encode 28.7 | Sent 28.7 FPS | Prep 10.2 ms | Encode 12.2 ms | Send 0.4 ms | Pipe 23 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 123 ms | 0.30 Mbit/s | CPU 29% | RAM 117 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.5 ms | Encode 8.9 ms | Send 0.3 ms | Pipe 18 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 118 ms | 0.30 Mbit/s | CPU 15% | RAM 117 MB | Skipped 0
+Capture 29.5 | Encode 28.0 | Sent 28.0 FPS | Prep 3.7 ms | Encode 4.7 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 107 ms | 0.30 Mbit/s | CPU 16% | RAM 117 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.8 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 107 ms | 0.30 Mbit/s | CPU 10% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.7 ms | Encode 7.0 ms | Send 0.2 ms | Pipe 13 ms | RTT 6 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 112 ms | 0.30 Mbit/s | CPU 16% | RAM 117 MB | Skipped 0
+Capture 14.6 | Encode 13.7 | Sent 13.7 FPS | Prep 14.0 ms | Encode 16.9 ms | Send 0.6 ms | Pipe 32 ms | RTT 74 ms | Tablet 29 FPS, decoder 96 ms | Est. latency 166 ms | 0.28 Mbit/s | CPU 17% | RAM 117 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.1 ms | Encode 8.6 ms | Send 0.3 ms | Pipe 17 ms | RTT 7 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 118 ms | 0.26 Mbit/s | CPU 16% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 8.2 ms | Encode 8.7 ms | Send 0.3 ms | Pipe 17 ms | RTT 4 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 119 ms | 0.32 Mbit/s | CPU 25% | RAM 117 MB | Skipped 1
+Capture 30.4 | Encode 28.4 | Sent 28.4 FPS | Prep 3.8 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 7 ms | Tablet 26 FPS, decoder 105 ms | Est. latency 117 ms | 0.62 Mbit/s | CPU 16% | RAM 117 MB | Skipped 4
+Capture 30.0 | Encode 27.5 | Sent 27.5 FPS | Prep 3.7 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 26 FPS, decoder 106 ms | Est. latency 116 ms | 0.62 Mbit/s | CPU 9% | RAM 117 MB | Skipped 6
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.2 ms | Encode 8.2 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 31 FPS, decoder 99 ms | Est. latency 118 ms | 0.32 Mbit/s | CPU 18% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.2 ms | Encode 8.3 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 29 FPS, decoder 95 ms | Est. latency 114 ms | 0.32 Mbit/s | CPU 24% | RAM 117 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 9.0 ms | Encode 9.5 ms | Send 0.4 ms | Pipe 19 ms | RTT 4 ms | Tablet 29 FPS, decoder 101 ms | Est. latency 123 ms | 0.32 Mbit/s | CPU 21% | RAM 117 MB | Skipped 1
+Capture 22.9 | Encode 22.4 | Sent 22.4 FPS | Prep 10.0 ms | Encode 10.7 ms | Send 0.4 ms | Pipe 22 ms | RTT 5 ms | Tablet 14 FPS, decoder 172 ms | Est. latency 197 ms | 0.30 Mbit/s | CPU 21% | RAM 117 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.0 ms | Encode 4.7 ms | Send 0.3 ms | Pipe 9 ms | RTT 4 ms | Tablet 25 FPS, decoder 110 ms | Est. latency 121 ms | 0.32 Mbit/s | CPU 11% | RAM 117 MB | Skipped 1
+Capture 29.7 | Encode 29.2 | Sent 29.2 FPS | Prep 4.2 ms | Encode 5.2 ms | Send 0.3 ms | Pipe 10 ms | RTT 6 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 112 ms | 0.31 Mbit/s | CPU 8% | RAM 109 MB | Skipped 0
+Capture 17.5 | Encode 16.5 | Sent 16.5 FPS | Prep 18.4 ms | Encode 15.8 ms | Send 0.5 ms | Pipe 30 ms | RTT 6 ms | Tablet 13 FPS, decoder 161 ms | Est. latency 193 ms | 1.10 Mbit/s | CPU 14% | RAM 108 MB | Skipped 2
+Capture 25.0 | Encode 24.0 | Sent 24.0 FPS | Prep 13.5 ms | Encode 11.9 ms | Send 0.3 ms | Pipe 26 ms | RTT 183 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 217 ms | 0.00 Mbit/s | CPU 18% | RAM 109 MB | Skipped 3
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.4 ms | Encode 9.5 ms | Send 0.3 ms | Pipe 19 ms | RTT 29 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 130 ms | 0.58 Mbit/s | CPU 20% | RAM 109 MB | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 9.3 ms | Encode 9.6 ms | Send 0.4 ms | Pipe 20 ms | RTT 6 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 122 ms | 0.30 Mbit/s | CPU 16% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.5 ms | Encode 7.3 ms | Send 0.3 ms | Pipe 14 ms | RTT 6 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 116 ms | 0.30 Mbit/s | CPU 15% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.1 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 0.30 Mbit/s | CPU 11% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 108 ms | 0.30 Mbit/s | CPU 15% | RAM 109 MB | Skipped 0
+Capture 28.9 | Encode 28.9 | Sent 28.9 FPS | Prep 8.1 ms | Encode 8.9 ms | Send 0.4 ms | Pipe 18 ms | RTT 11 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 122 ms | 0.29 Mbit/s | CPU 25% | RAM 109 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 7.4 ms | Encode 8.5 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 116 ms | 0.30 Mbit/s | CPU 15% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 7.8 ms | Encode 8.4 ms | Send 0.3 ms | Pipe 17 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 116 ms | 0.30 Mbit/s | CPU 27% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 7.7 ms | Encode 7.9 ms | Send 0.3 ms | Pipe 16 ms | RTT 7 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 118 ms | 0.30 Mbit/s | CPU 13% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 7.7 ms | Encode 7.6 ms | Send 0.3 ms | Pipe 16 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 115 ms | 0.30 Mbit/s | CPU 15% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 7 ms | Tablet 27 FPS, decoder 102 ms | Est. latency 113 ms | 0.30 Mbit/s | CPU 31% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 110 ms | 0.30 Mbit/s | CPU 12% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.4 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 108 ms | 0.30 Mbit/s | CPU 7% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 5.3 ms | Send 0.2 ms | Pipe 10 ms | RTT 5 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 109 ms | 0.58 Mbit/s | CPU 15% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.8 ms | Encode 4.7 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 108 ms | 0.30 Mbit/s | CPU 12% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.6 ms | Encode 5.5 ms | Send 0.2 ms | Pipe 11 ms | RTT 5 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 110 ms | 0.30 Mbit/s | CPU 12% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.3 ms | Encode 5.0 ms | Send 0.3 ms | Pipe 10 ms | RTT 7 ms | Tablet 29 FPS, decoder 101 ms | Est. latency 114 ms | 0.30 Mbit/s | CPU 18% | RAM 102 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 4.0 ms | Encode 4.9 ms | Send 0.3 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 110 ms | 0.30 Mbit/s | CPU 18% | RAM 97 MB | Skipped 0
+Capture 30.0 | Encode 28.0 | Sent 28.0 FPS | Prep 7.1 ms | Encode 7.2 ms | Send 0.3 ms | Pipe 16 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 116 ms | 0.30 Mbit/s | CPU 20% | RAM 97 MB | Skipped 4
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.3 ms | Encode 8.4 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 30 FPS, decoder 100 ms | Est. latency 120 ms | 0.30 Mbit/s | CPU 21% | RAM 97 MB | Skipped 1
+Capture 26.0 | Encode 25.0 | Sent 25.0 FPS | Prep 10.9 ms | Encode 11.9 ms | Send 0.4 ms | Pipe 24 ms | RTT 14 ms | Tablet 9 FPS, decoder 235 ms | Est. latency 265 ms | 0.28 Mbit/s | CPU 32% | RAM 97 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.7 ms | Encode 6.7 ms | Send 0.3 ms | Pipe 13 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 114 ms | 0.30 Mbit/s | CPU 12% | RAM 97 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 7.6 ms | Encode 7.9 ms | Send 0.3 ms | Pipe 16 ms | RTT 5 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 118 ms | 0.30 Mbit/s | CPU 17% | RAM 97 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.2 ms | Encode 8.3 ms | Send 0.3 ms | Pipe 17 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 117 ms | 0.30 Mbit/s | CPU 23% | RAM 97 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 8.1 ms | Encode 8.1 ms | Send 0.3 ms | Pipe 17 ms | RTT 9 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 118 ms | 0.30 Mbit/s | CPU 16% | RAM 97 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-30 01:05:05 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+60 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Touch reader started.
+Touch channel ready: Android handshake received.
+Capture 14.6 | Encode 0.0 | Sent 0.0 FPS | Prep 21.8 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 3% | RAM 91 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Capture 58.0 | Encode 0.0 | Sent 0.0 FPS | Prep 9.3 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 15% | RAM 100 MB | Skipped 0
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 1 thread)
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+H.264 encoder: libx264 (CPU, 1 thread)
+Capture 38.5 | Encode 37.5 | Sent 37.5 FPS | Prep 15.8 ms | Encode 18.2 ms | Send 1.3 ms | Pipe 38 ms | RTT 255 ms | Tablet 40 FPS, decoder 83 ms | Est. latency 249 ms | 0.51 Mbit/s | CPU 22% | RAM 118 MB | Skipped 3
+Capture 48.8 | Encode 45.3 | Sent 45.3 FPS | Prep 12.2 ms | Encode 19.2 ms | Send 0.7 ms | Pipe 37 ms | RTT 14 ms | Tablet 50 FPS, decoder 72 ms | Est. latency 117 ms | 1.63 Mbit/s | CPU 39% | RAM 118 MB | Skipped 7
+Capture 58.4 | Encode 57.9 | Sent 57.9 FPS | Prep 9.8 ms | Encode 14.5 ms | Send 0.4 ms | Pipe 28 ms | RTT 6 ms | Tablet 28 FPS, decoder 109 ms | Est. latency 140 ms | 1.21 Mbit/s | CPU 34% | RAM 118 MB | Skipped 2
+Capture 58.0 | Encode 56.0 | Sent 56.0 FPS | Prep 10.2 ms | Encode 15.4 ms | Send 0.6 ms | Pipe 30 ms | RTT 7 ms | Tablet 52 FPS, decoder 68 ms | Est. latency 101 ms | 0.58 Mbit/s | CPU 34% | RAM 118 MB | Skipped 4
+Capture 60.0 | Encode 60.0 | Sent 60.0 FPS | Prep 6.5 ms | Encode 10.3 ms | Send 0.4 ms | Pipe 18 ms | RTT 11 ms | Tablet 32 FPS, decoder 99 ms | Est. latency 122 ms | 0.29 Mbit/s | CPU 20% | RAM 119 MB | Skipped 0
+Capture 53.9 | Encode 52.4 | Sent 52.4 FPS | Prep 5.1 ms | Encode 6.9 ms | Send 0.3 ms | Pipe 13 ms | RTT 284 ms | Tablet 53 FPS, decoder 68 ms | Est. latency 223 ms | 0.29 Mbit/s | CPU 22% | RAM 118 MB | Skipped 3
+Capture 53.8 | Encode 53.8 | Sent 53.8 FPS | Prep 10.7 ms | Encode 15.9 ms | Send 0.6 ms | Pipe 31 ms | RTT 4 ms | Tablet 22 FPS, decoder 130 ms | Est. latency 163 ms | 0.85 Mbit/s | CPU 30% | RAM 118 MB | Skipped 0
+Capture 35.9 | Encode 33.9 | Sent 33.9 FPS | Prep 13.3 ms | Encode 17.8 ms | Send 0.5 ms | Pipe 33 ms | RTT 5 ms | Tablet 38 FPS, decoder 84 ms | Est. latency 120 ms | 0.00 Mbit/s | CPU 30% | RAM 118 MB | Skipped 1
+Capture 55.0 | Encode 55.0 | Sent 55.0 FPS | Prep 8.5 ms | Encode 13.4 ms | Send 0.4 ms | Pipe 24 ms | RTT 13 ms | Tablet 13 FPS, decoder 229 ms | Est. latency 259 ms | 0.27 Mbit/s | CPU 35% | RAM 121 MB | Skipped 0
+Gesture: CancelledGesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-30 01:10:37 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Capture 22.0 | Encode 0.0 | Sent 0.0 FPS | Prep 17.8 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 22% | RAM 141 MB | Skipped 0
+H.264 encoder: libx264 (CPU, 1 thread)
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 8.6 ms | Encode 13.2 ms | Send 0.4 ms | Pipe 22 ms | RTT 7 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 124 ms | 0.30 Mbit/s | CPU 19% | RAM 117 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 10.4 ms | Encode 15.2 ms | Send 0.5 ms | Pipe 27 ms | RTT 5 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 125 ms | 0.30 Mbit/s | CPU 16% | RAM 119 MB | Skipped 0
+Capture 28.5 | Encode 27.5 | Sent 27.5 FPS | Prep 9.8 ms | Encode 14.9 ms | Send 0.8 ms | Pipe 26 ms | RTT 18 ms | Tablet 28 FPS, decoder 103 ms | Est. latency 138 ms | 0.30 Mbit/s | CPU 25% | RAM 118 MB | Skipped 1
+Gesture: CancelledGesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-11-30 16:27:23 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+Waiting for the tablet... plug in USB and enable USB debugging.
+USB forwarding ready.
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch gestures: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Capture 20.5 | Encode 0.0 | Sent 0.0 FPS | Prep 4.4 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 9% | RAM 90 MB | Skipped 0
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+Gesture: Cancelled
+Touch reader stopped.
+H.264 encoder: libx264 (CPU, 1 thread)
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.H.264 encoder: libx264 (CPU, 1 thread)
+Touch channel ready: Android handshake received.
+Capture 30.5 | Encode 29.0 | Sent 29.0 FPS | Prep 3.6 ms | Encode 9.7 ms | Send 0.2 ms | Pipe 14 ms | RTT 248 ms | Tablet 13 FPS, decoder 168 ms | Est. latency 306 ms | 3.24 Mbit/s | CPU 16% | RAM 118 MB | Skipped 2
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
