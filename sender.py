@@ -56,6 +56,10 @@ enable_dpi_awareness()
 # --------------------------------------------------
 
 ADB = r"F:\platform-tools\adb.exe"      # falls back to "adb" on PATH if missing
+ADB_SERIAL = ""                         # empty = the first USB tablet adb finds; or the serial from `adb devices`
+ADB_POLL_SECONDS = 1.5                  # how often to look for the tablet while waiting
+ADB_RECONNECT_AFTER = 3.0               # tablet "offline" this long -> ask adb to reconnect it
+ADB_RESTART_AFTER = 10.0                # still offline -> restart the adb server
 PORT = 27183
 
 # None = auto-detect the P280 virtual monitor by resolution. Override with --device / --output.
@@ -318,6 +322,7 @@ class FramePreparer:
 
 CONFIG_FIELDS = {
     "adb": ("ADB", str),
+    "serial": ("ADB_SERIAL", str),
     "port": ("PORT", int),
     "device": ("DEVICE_IDX", int),
     "output": ("OUTPUT_IDX", int),
@@ -1695,45 +1700,155 @@ def resolve_adb():
     return shutil.which("adb") or ADB
 
 
-def adb_state():
+CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
+_adb_missing_reported = False
+
+
+def run_adb(*args, timeout=8):
+    """(exit code, output). Never raises, never hangs, never leaves a console window.
+    stdin is closed so adb cannot wait for input, and a timeout kills it without
+    blocking on any pipe a background adb server may still hold open."""
     try:
-        result = subprocess.run([resolve_adb(), "get-state"],
-                                capture_output=True, text=True, timeout=5)
-        return result.stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        return ""
+        process = subprocess.Popen(
+            [resolve_adb(), *args], stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, errors="replace", creationflags=CREATE_NO_WINDOW)
+    except OSError:
+        return -1, ""
+    try:
+        output, _ = process.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        try:
+            process.communicate(timeout=1)
+        except subprocess.TimeoutExpired:
+            pass
+        return -2, ""
+    return process.returncode, output or ""
 
 
-def setup_usb(quiet=False):
-    adb = resolve_adb()
+def ensure_adb_server():
+    """Start the adb server if it is not running, WITHOUT it inheriting our pipes.
+    (A server started by a command whose output we are capturing keeps those pipes
+    open, which used to make the first adb call after boot hang or fail.)"""
+    global _adb_missing_reported
+    try:
+        process = subprocess.Popen(
+            [resolve_adb(), "start-server"], stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            creationflags=CREATE_NO_WINDOW)
+    except OSError:
+        if not _adb_missing_reported:
+            _adb_missing_reported = True
+            print(f"Cannot run adb ({resolve_adb()}). Set \"adb\" in sender_config.json to the "
+                  f"full path of adb.exe, or add adb to your PATH.")
+        return False
+    try:
+        process.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        process.kill()
+        return False
+    return process.returncode == 0
 
-    if adb_state() != "device":
-        raise RuntimeError("Tablet not detected by ADB.")
 
-    subprocess.run([adb, "forward", "--remove", f"tcp:{PORT}"], capture_output=True)
-    subprocess.run([adb, "forward", f"tcp:{PORT}", f"tcp:{PORT}"],
-                   check=True, capture_output=True)
+def adb_devices():
+    """[(serial, state)] from `adb devices`: state is device / offline / unauthorized / ..."""
+    code, output = run_adb("devices")
+    devices = []
+    for line in output.splitlines():
+        line = line.strip()
+        if not line or line.startswith("List of devices") or line.startswith("*"):
+            continue
+        parts = line.split()
+        if len(parts) >= 2:
+            devices.append((parts[0], parts[1]))
+    return devices
+
+
+def pick_device(devices):
+    """The serial to use, or None. Prefers a USB tablet over emulators and Wi-Fi entries."""
+    ready = [serial for serial, state in devices if state == "device"]
+    if ADB_SERIAL:
+        return ADB_SERIAL if ADB_SERIAL in ready else None
+    usb = [serial for serial in ready if ":" not in serial and not serial.startswith("emulator-")]
+    return (usb or ready or [None])[0]
+
+
+def describe_devices(devices):
+    states = {state for _serial, state in devices}
+    if ADB_SERIAL and ADB_SERIAL not in [serial for serial, _state in devices]:
+        return f"Waiting for the tablet with serial {ADB_SERIAL} (not listed by adb)..."
+    if not devices:
+        return "Waiting for the tablet... plug in USB and enable USB debugging."
+    if "unauthorized" in states:
+        return ("The tablet is asking to allow USB debugging: tap OK on the tablet "
+                "(tick 'Always allow from this computer').")
+    if "offline" in states:
+        return "The tablet is listed as 'offline'. Trying to reconnect it..."
+    return "Tablet is not ready (adb says: " + ", ".join(sorted(states)) + ")."
+
+
+def setup_usb(serial, quiet=False):
+    run_adb("-s", serial, "forward", "--remove", f"tcp:{PORT}")
+    code, output = run_adb("-s", serial, "forward", f"tcp:{PORT}", f"tcp:{PORT}")
+    if code != 0:
+        raise RuntimeError("adb forward failed: " + output.strip()[:100])
     if not quiet:
-        print("USB forwarding ready.")
+        print(f"USB forwarding ready ({serial}).")
 
 
 def wait_for_tablet(quiet=False):
     """Block until adb sees the tablet, then (re)create the port forward.
-    Port forwards are lost whenever the cable is unplugged, so this runs at
-    startup and again after every dropped connection."""
-    announced = False
+    Port forwards are lost whenever the cable is unplugged, so this runs at start-up
+    and again after every dropped connection.
+
+    A tablet that is plugged in but listed 'offline' (typical after the adb server
+    was restarted by another tool) used to need a manual replug. Now: ask adb to
+    reconnect it, then restart the adb server, and only then ask for a replug."""
+    last_message = None
+    offline_since = None
+    reconnect_tried = restart_tried = told_replug = False
 
     while not stop_event.is_set():
-        if adb_state() == "device":
+        if not ensure_adb_server():
+            stop_event.wait(ADB_POLL_SECONDS * 2)
+            continue
+
+        devices = adb_devices()
+        serial = pick_device(devices)
+        if serial:
             try:
-                setup_usb(quiet=quiet)
+                setup_usb(serial, quiet=quiet)
                 return True
-            except (OSError, subprocess.SubprocessError, RuntimeError) as error:
-                print("adb forward failed:", error)
-        elif not announced:
-            print("Waiting for the tablet... plug in USB and enable USB debugging.")
-            announced = True
-        stop_event.wait(1.5)
+            except RuntimeError as error:
+                print(error)
+        else:
+            message = describe_devices(devices)
+            if message != last_message:
+                print(message)
+                last_message = message
+
+            if any(state == "offline" for _serial, state in devices):
+                if offline_since is None:
+                    offline_since = time.monotonic()
+                waited = time.monotonic() - offline_since
+
+                if waited >= ADB_RECONNECT_AFTER and not reconnect_tried:
+                    reconnect_tried = True
+                    run_adb("reconnect", "offline")
+                elif waited >= ADB_RESTART_AFTER and not restart_tried:
+                    restart_tried = True
+                    print("Still offline: restarting the adb server...")
+                    run_adb("kill-server")
+                elif waited >= ADB_RESTART_AFTER * 2.5 and not told_replug:
+                    told_replug = True
+                    print("Still offline: unplug and replug the cable, or switch USB debugging "
+                          "off and on again in the tablet's developer options.")
+            else:
+                offline_since = None
+                reconnect_tried = restart_tried = told_replug = False
+
+        stop_event.wait(ADB_POLL_SECONDS)
 
     return False
 
@@ -2646,6 +2761,7 @@ def parse_args():
     parser.add_argument("--cursor", choices=["on", "off"], help="draw the mouse pointer (default on)")
     parser.add_argument("--cursor-scale", type=float, help="pointer size multiplier (default 1.5)")
     parser.add_argument("--adb", help="path to adb.exe")
+    parser.add_argument("--serial", help="adb serial of the tablet (see `adb devices`), if several are attached")
     parser.add_argument("--control-stdin", action="store_true",
                         help="stop when 'quit' arrives on stdin or stdin closes (used by tray.py)")
     parser.add_argument("--config", help="path to a JSON config file (default: sender_config.json)")
@@ -2703,7 +2819,7 @@ def stdin_control_worker():
 def main():
     global ROTATION, JPEG_QUALITY, DEVICE_IDX, OUTPUT_IDX, ADB, DEBUG_TOUCH
     global CODEC, ENCODER, FPS, H264_CRF, CURSOR_OVERLAY, CURSOR_SCALE, cursor_overlay
-    global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING, ENCODER_THREADS, INPUT_MODE
+    global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING, ENCODER_THREADS, INPUT_MODE, ADB_SERIAL
     global mouse_controller, gesture_handler
 
     args = parse_args()
@@ -2755,6 +2871,8 @@ def main():
         CURSOR_SCALE = args.cursor_scale
     if args.adb:
         ADB = args.adb
+    if args.serial:
+        ADB_SERIAL = args.serial
     if args.debug_touch:
         DEBUG_TOUCH = True
 

@@ -1,10 +1,13 @@
 package com.voidcrew.micromaxdisplay;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.PixelFormat;
+import android.graphics.Point;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -13,6 +16,7 @@ import android.view.MotionEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
@@ -50,14 +54,54 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     private boolean idleShowing = false;
     private volatile int connState = UsbReceiver.STATE_STARTING;
 
-    // Three screen modes (Android 4.x has no true immersive mode, see forceHideSystemUi):
-    //   NORMAL     both system bars visible, the app fits between them
-    //   FULL       status bar and navigation bar hidden
-    //   NO_STATUS  only the status bar hidden; the navigation bar stays and never moves
+    // Two screen modes:
+    //   NORMAL  both system bars visible, the app fits between them
+    //   FULL    the app covers the whole display, bars included (see enterOverlay)
     private static final int SCREEN_NORMAL = 0;
     private static final int SCREEN_FULL = 1;
-    private static final int SCREEN_NO_STATUS = 2;
     private int screenMode = SCREEN_FULL;
+
+    // FULL mode: the whole UI (root) lives in its own window above the system bars.
+    private boolean overlayActive = false;
+    private boolean overlayUnavailable = false;
+    private boolean dimmedNow = false;
+
+    private interface TouchTarget {
+        boolean dispatch(MotionEvent event);
+    }
+
+    // Touches that arrive through the normal activity window.
+    private final TouchTarget activityTarget = new TouchTarget() {
+        @Override
+        public boolean dispatch(MotionEvent event) {
+            return MainActivity.super.dispatchTouchEvent(event);
+        }
+    };
+
+    /**
+     * The UI's root view. In FULL mode it sits in its own window, where the activity's
+     * dispatchTouchEvent() is not involved, so it feeds the same touch logic itself.
+     */
+    private final class TouchRoot extends FrameLayout {
+        private final TouchTarget selfTarget = new TouchTarget() {
+            @Override
+            public boolean dispatch(MotionEvent event) {
+                return TouchRoot.super.dispatchTouchEvent(event);
+            }
+        };
+
+        TouchRoot(Context context) {
+            super(context);
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(MotionEvent event) {
+            if (!overlayActive) {
+                return super.dispatchTouchEvent(event);
+            }
+            return processTouch(event, selfTarget);
+        }
+    }
     // Tracks the window flag so it is only changed when the mode changes.
     private boolean windowFullscreenSet = false;
 
@@ -179,6 +223,9 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         // "screen_mode" replaces the old on/off "fullscreen" preference.
         screenMode = uiPrefs.getInt("screen_mode",
                 uiPrefs.getBoolean("fullscreen", true) ? SCREEN_FULL : SCREEN_NORMAL);
+        if (screenMode != SCREEN_FULL) {
+            screenMode = SCREEN_NORMAL;   // the short-lived "no status bar" mode is gone
+        }
 
         topEdgePx = dp(TOP_EDGE_DP);
         swipeThresholdPx = dp(SWIPE_THRESHOLD_DP);
@@ -196,7 +243,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
                 new View.OnSystemUiVisibilityChangeListener() {
                     @Override
                     public void onSystemUiVisibilityChange(int visibility) {
-                        if (screenMode != SCREEN_FULL || destroyed) {
+                        if (screenMode != SCREEN_FULL || overlayActive || destroyed) {
                             return;
                         }
                         if ((visibility & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0) {
@@ -205,7 +252,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
                     }
                 });
 
-        root = new FrameLayout(this);
+        root = new TouchRoot(this);
         root.setBackgroundColor(Color.BLACK); // letterbox bars around the video
 
         videoDecoder = new VideoDecoder(new VideoDecoder.Listener() {
@@ -420,24 +467,99 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
      * Applies the current screen mode.
      * Window flags are only touched when they really change, because changing them
      * forces a re-layout (that was the idle-screen flicker).
+     *
+     * FULL puts the app's own window above the system bars (enterOverlay). The activity
+     * underneath also asks the system to hide the bars, which is all that is left if the
+     * overlay cannot be created.
      */
     private void applyFullscreen() {
         View decor = getWindow().getDecorView();
-        boolean hideStatusBar = screenMode != SCREEN_NORMAL;
+        boolean full = screenMode == SCREEN_FULL;
 
-        if (hideStatusBar && !windowFullscreenSet) {
+        if (full && !windowFullscreenSet) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
             windowFullscreenSet = true;
-        } else if (!hideStatusBar && windowFullscreenSet) {
+        } else if (!full && windowFullscreenSet) {
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
             windowFullscreenSet = false;
         }
 
-        if (screenMode == SCREEN_FULL) {
+        if (full) {
             forceHideSystemUi();
+            if (hasWindowFocus()) {
+                enterOverlay();
+            }
         } else {
+            exitOverlay();
             mainHandler.removeCallbacks(rehideSystemUiRunnable);
             decor.setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE);
+        }
+    }
+
+    private WindowManager overlayManager() {
+        return (WindowManager) getApplicationContext().getSystemService(Context.WINDOW_SERVICE);
+    }
+
+    /**
+     * Why an overlay: Android before 4.4 cannot keep the system bars hidden. Every touch
+     * brings the navigation bar back, it covers part of the picture and takes the touches
+     * near it, so things at the bottom edge (the Windows taskbar) cannot be used.
+     * Kiosk apps solve this by placing their own window above the bars. The bars may
+     * still pop up underneath, but nobody can see or touch them.
+     *
+     * Needs  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+     * in AndroidManifest.xml. Without it this fails and the flag-based hiding remains.
+     */
+    private void enterOverlay() {
+        if (overlayActive || overlayUnavailable || destroyed || root == null
+                || !(root.getParent() instanceof ViewGroup)) {
+            return;
+        }
+
+        ViewGroup oldParent = (ViewGroup) root.getParent();
+        Point size = new Point();
+        getWindowManager().getDefaultDisplay().getRealSize(size);
+
+        WindowManager.LayoutParams params = new WindowManager.LayoutParams(
+                size.x, size.y,
+                WindowManager.LayoutParams.TYPE_SYSTEM_ERROR,
+                WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
+                        | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+                        | WindowManager.LayoutParams.FLAG_FULLSCREEN
+                        | WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
+                PixelFormat.TRANSLUCENT);
+        params.gravity = Gravity.TOP | Gravity.LEFT;
+        params.x = 0;
+        params.y = 0;
+        params.screenBrightness = dimmedNow
+                ? 0.03f
+                : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+
+        oldParent.removeView(root);
+        try {
+            overlayManager().addView(root, params);
+            overlayActive = true;
+        } catch (RuntimeException exception) {
+            overlayUnavailable = true;
+            setContentView(root);
+            updateStatus("Full screen cover unavailable: add the SYSTEM_ALERT_WINDOW "
+                    + "permission to AndroidManifest.xml");
+        }
+    }
+
+    private void exitOverlay() {
+        if (!overlayActive) {
+            return;
+        }
+        overlayActive = false;   // first: touches go back to the activity path
+
+        try {
+            overlayManager().removeViewImmediate(root);
+        } catch (RuntimeException ignored) {
+        }
+        if (!destroyed) {
+            setContentView(root);
         }
     }
 
@@ -455,13 +577,13 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     }
 
     /**
-     * Hide the navigation bar again.
+     * Ask the system to hide the bars of the activity window (the fallback when the
+     * overlay is unavailable).
      *
      * Before Android 4.4 the system clears "hide navigation" on every touch, and it does
      * NOT change the flags the app has set. Setting the same flags again is therefore a
-     * no-op and the bar stays on screen, covering part of the picture and eating touches
-     * (this was the bug). Reporting a different value first, and the real one a moment
-     * later, makes the system act on it.
+     * no-op and the bar stays on screen. Reporting a different value first, and the real
+     * one a moment later, makes the system act on it.
      */
     private void forceHideSystemUi() {
         if (screenMode != SCREEN_FULL || destroyed) {
@@ -472,7 +594,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         boolean navigationVisible = (decor.getWindowSystemUiVisibility()
                 & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0;
 
-        if (Build.VERSION.SDK_INT >= 19 || !navigationVisible) {
+        if (Build.VERSION.SDK_INT >= 19 || overlayActive || !navigationVisible) {
             decor.setSystemUiVisibility(fullscreenFlags());
             return;
         }
@@ -507,33 +629,13 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     }
 
     private int nextScreenMode() {
-        switch (screenMode) {
-            case SCREEN_FULL:
-                return SCREEN_NO_STATUS;
-            case SCREEN_NO_STATUS:
-                return SCREEN_NORMAL;
-            default:
-                return SCREEN_FULL;
-        }
+        return screenMode == SCREEN_FULL ? SCREEN_NORMAL : SCREEN_FULL;
     }
 
     private void updateFullscreenLabel() {
-        if (fullscreenLabel == null) {
-            return;
+        if (fullscreenLabel != null) {
+            fullscreenLabel.setText(screenMode == SCREEN_FULL ? "Exit full screen" : "Full screen");
         }
-        String text;
-        switch (screenMode) {
-            case SCREEN_FULL:
-                text = "Screen: Full";
-                break;
-            case SCREEN_NO_STATUS:
-                text = "Screen: No status bar";
-                break;
-            default:
-                text = "Screen: Normal";
-                break;
-        }
-        fullscreenLabel.setText(text);
     }
 
     // ---------------------------------------------------------------- settings
@@ -590,11 +692,22 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     }
 
     private void applyBacklight(boolean dimmed) {
+        dimmedNow = dimmed;
+        float level = dimmed ? 0.03f : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+
         WindowManager.LayoutParams lp = getWindow().getAttributes();
-        lp.screenBrightness = dimmed
-                ? 0.03f
-                : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+        lp.screenBrightness = level;
         getWindow().setAttributes(lp);
+
+        if (overlayActive && root != null) {   // the overlay is the topmost window: it decides
+            try {
+                WindowManager.LayoutParams overlayParams =
+                        (WindowManager.LayoutParams) root.getLayoutParams();
+                overlayParams.screenBrightness = level;
+                overlayManager().updateViewLayout(root, overlayParams);
+            } catch (RuntimeException ignored) {
+            }
+        }
     }
 
     private void updateGear() {
@@ -688,6 +801,9 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         if (renderer != null) {
             renderer.cancelAllTouches();
         }
+
+        // Never leave a window above the system bars when another app is in front.
+        exitOverlay();
 
         if (idleView != null) {
             idleView.stop();
@@ -891,6 +1007,13 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
+        if (overlayActive) {
+            return super.dispatchTouchEvent(event);   // the overlay is on top; nothing real arrives here
+        }
+        return processTouch(event, activityTarget);
+    }
+
+    private boolean processTouch(MotionEvent event, TouchTarget target) {
         int action = event.getActionMasked();
 
         switch (action) {
@@ -941,12 +1064,12 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
                 break;
         }
 
-        boolean handled = super.dispatchTouchEvent(event);
+        boolean handled = target.dispatch(event);
 
         // Android 4.x: a touch brings the navigation bar back. Look again once the finger
         // is up (the system listener below is not always called) and hide it if needed.
         if (action == MotionEvent.ACTION_UP && screenMode == SCREEN_FULL
-                && Build.VERSION.SDK_INT < 19
+                && !overlayActive && Build.VERSION.SDK_INT < 19
                 && (getWindow().getDecorView().getWindowSystemUiVisibility()
                 & View.SYSTEM_UI_FLAG_HIDE_NAVIGATION) == 0) {
             scheduleHideSystemUi(120);
@@ -1056,6 +1179,14 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     @Override
     protected void onDestroy() {
         destroyed = true;
+
+        if (overlayActive) {
+            overlayActive = false;
+            try {
+                overlayManager().removeViewImmediate(root);
+            } catch (RuntimeException ignored) {
+            }
+        }
 
         mainHandler.removeCallbacksAndMessages(null);
 
