@@ -3632,3 +3632,76 @@ Touch reader stopped.
 Connection to the tablet lost.
 Gesture: Cancelled
 Sender stopped.
+
+=== 2026-11-30 17:00:16 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 28.5 | Encode 21.0 | Sent 21.0 FPS | Prep 3.2 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 7 ms | RTT 7 ms | Tablet: no stats (old app?) | 0.54 Mbit/s | CPU 19% | RAM 109 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.4 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 0.21 Mbit/s | CPU 14% | RAM 110 MB | Skipped 0
+Capture 30.5 | Encode 29.5 | Sent 29.5 FPS | Prep 3.2 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 110 ms | 0.21 Mbit/s | CPU 30% | RAM 110 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.21 Mbit/s | CPU 14% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.2 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 0.21 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 30 FPS, decoder 103 ms | Est. latency 114 ms | 0.85 Mbit/s | CPU 33% | RAM 110 MB | Skipped 0
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 101 ms | Est. latency 110 ms | 0.24 Mbit/s | CPU 23% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 3.7 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 106 ms | 0.24 Mbit/s | CPU 15% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.2 ms | Encode 5.0 ms | Send 0.2 ms | Pipe 10 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 0.25 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.4 ms | Encode 5.0 ms | Send 0.2 ms | Pipe 10 ms | RTT 5 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 108 ms | 0.24 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 30 FPS, decoder 101 ms | Est. latency 112 ms | 0.24 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 106 ms | 0.24 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.24 Mbit/s | CPU 16% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.6 ms | Encode 3.6 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 105 ms | 0.24 Mbit/s | CPU 16% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.24 Mbit/s | CPU 22% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 3.3 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.24 Mbit/s | CPU 19% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 28 FPS, decoder 100 ms | Est. latency 110 ms | 0.24 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.5 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.24 Mbit/s | CPU 20% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.3 ms | Encode 3.4 ms | Send 0.2 ms | Pipe 6 ms | RTT 8 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.24 Mbit/s | CPU 14% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.6 ms | Encode 3.6 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 106 ms | 0.24 Mbit/s | CPU 11% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 106 ms | 0.24 Mbit/s | CPU 7% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 3.5 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 107 ms | 0.24 Mbit/s | CPU 13% | RAM 111 MB | Skipped 0
+Capture 30.5 | Encode 30.0 | Sent 30.0 FPS | Prep 3.3 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 105 ms | 0.24 Mbit/s | CPU 5% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 3.0 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 107 ms | 0.24 Mbit/s | CPU 9% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 3.7 ms | Encode 5.8 ms | Send 0.3 ms | Pipe 10 ms | RTT 4 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 112 ms | 1.06 Mbit/s | CPU 28% | RAM 111 MB | Skipped 1
+Capture 26.9 | Encode 25.9 | Sent 25.9 FPS | Prep 3.9 ms | Encode 6.4 ms | Send 0.3 ms | Pipe 11 ms | RTT 18 ms | Tablet 25 FPS, decoder 115 ms | Est. latency 135 ms | 0.43 Mbit/s | CPU 44% | RAM 111 MB | Skipped 2
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 2.9 ms | Encode 3.6 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 28 FPS, decoder 100 ms | Est. latency 110 ms | 0.31 Mbit/s | CPU 17% | RAM 111 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.9 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 107 ms | 0.31 Mbit/s | CPU 17% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.8 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.31 Mbit/s | CPU 25% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.4 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 12 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 112 ms | 0.31 Mbit/s | CPU 22% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.4 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 45 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 130 ms | 0.60 Mbit/s | CPU 23% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.5 ms | Encode 3.5 ms | Send 0.2 ms | Pipe 6 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 105 ms | 0.31 Mbit/s | CPU 16% | RAM 114 MB | Skipped 0
+Capture 19.6 | Encode 18.1 | Sent 18.1 FPS | Prep 11.4 ms | Encode 13.3 ms | Send 0.4 ms | Pipe 26 ms | RTT 12 ms | Tablet 20 FPS, decoder 126 ms | Est. latency 159 ms | 0.30 Mbit/s | CPU 17% | RAM 111 MB | Skipped 4
+Capture 29.5 | Encode 29.5 | Sent 29.5 FPS | Prep 8.6 ms | Encode 10.5 ms | Send 0.3 ms | Pipe 20 ms | RTT 5 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 121 ms | 0.31 Mbit/s | CPU 7% | RAM 111 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 3.8 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 106 ms | 0.31 Mbit/s | CPU 15% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 3.7 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 105 ms | 0.31 Mbit/s | CPU 22% | RAM 111 MB | Skipped 0
+Capture 29.4 | Encode 28.4 | Sent 28.4 FPS | Prep 9.8 ms | Encode 11.7 ms | Send 0.4 ms | Pipe 23 ms | RTT 11 ms | Tablet 29 FPS, decoder 100 ms | Est. latency 128 ms | 0.31 Mbit/s | CPU 17% | RAM 111 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 6.5 ms | Encode 8.2 ms | Send 0.3 ms | Pipe 15 ms | RTT 8 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 116 ms | 0.31 Mbit/s | CPU 27% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.6 ms | Encode 6.7 ms | Send 0.3 ms | Pipe 13 ms | RTT 6 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 113 ms | 0.31 Mbit/s | CPU 30% | RAM 111 MB | Skipped 0
+Capture 28.5 | Encode 28.5 | Sent 28.5 FPS | Prep 3.7 ms | Encode 5.7 ms | Send 0.2 ms | Pipe 10 ms | RTT 3 ms | Tablet 28 FPS, decoder 100 ms | Est. latency 111 ms | 0.31 Mbit/s | CPU 62% | RAM 111 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 4.7 ms | Encode 7.2 ms | Send 0.3 ms | Pipe 12 ms | RTT 7 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 114 ms | 0.31 Mbit/s | CPU 65% | RAM 111 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.3 ms | Encode 6.2 ms | Send 0.2 ms | Pipe 12 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 111 ms | 0.30 Mbit/s | CPU 31% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 5.3 ms | Encode 6.3 ms | Send 0.2 ms | Pipe 12 ms | RTT 5 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 113 ms | 0.30 Mbit/s | CPU 24% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.5 | Sent 30.5 FPS | Prep 2.9 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 7 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 109 ms | 0.30 Mbit/s | CPU 20% | RAM 111 MB | Skipped 0
+Capture 30.5 | Encode 30.5 | Sent 30.5 FPS | Prep 3.6 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 110 ms | 0.30 Mbit/s | CPU 62% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.3 ms | Encode 4.2 ms | Send 0.3 ms | Pipe 8 ms | RTT 4 ms | Tablet 31 FPS, decoder 97 ms | Est. latency 107 ms | 0.29 Mbit/s | CPU 30% | RAM 111 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
