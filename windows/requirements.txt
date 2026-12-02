@@ -1,0 +1,10 @@
+# Runtime + build dependencies for the Windows side.
+# Unpinned on purpose for the first build: once it works, run `pip freeze` and pin these.
+dxcam
+av
+opencv-python
+numpy
+pystray
+pillow
+comtypes
+pyinstaller

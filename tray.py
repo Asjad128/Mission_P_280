@@ -209,6 +209,19 @@ class SenderProcess:
         time.sleep(0.3)
         self.start()
 
+    def send_command(self, text):
+        """Talk to the running sender without restarting it (e.g. "touch off")."""
+        with self.lock:
+            proc = self.proc
+        if proc is None or proc.poll() is not None or proc.stdin is None or proc.stdin.closed:
+            return False
+        try:
+            proc.stdin.write(text + "\n")
+            proc.stdin.flush()
+            return True
+        except (OSError, ValueError):
+            return False
+
     # ---- output ----
 
     def _read_output(self, proc):
@@ -257,7 +270,8 @@ class SenderProcess:
 DEFAULTS = {"fps": 30, "crf": 23, "cursor": True, "cursor_scale": 1.5,
             "natural_scroll": True, "boost": False, "capture_mode": "video",
             "disable_power_throttling": True, "encoder": "auto",
-            "input_mode": "touch", "focus_on_tap": True}
+            "input_mode": "touch", "focus_on_tap": True,
+            "touch_enabled": True, "screen": "", "device": None, "output": None}
 
 QUALITY_PRESETS = [
     ("Light  (24 FPS)", {"fps": 24, "crf": 26}),
@@ -286,6 +300,78 @@ def update_config(changes):
     data.update(changes)
     with open(CONFIG, "w", encoding="utf-8") as handle:
         json.dump(data, handle, indent=2)
+
+
+# --------------------------------------------------------------------------
+# Screens (which display to mirror)
+# --------------------------------------------------------------------------
+
+def fetch_screens():
+    """Ask sender.py which displays exist. None if that failed."""
+    try:
+        result = subprocess.run(
+            [sender_python(), "-u", SENDER, "--list-screens-json"],
+            stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8",
+            errors="replace", timeout=40, cwd=HERE,
+            creationflags=0x08000000 if os.name == "nt" else 0)
+        lines = [line for line in result.stdout.splitlines() if line.strip()]
+        return json.loads(lines[-1]) if lines else None
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+def screen_spec(screen):
+    """The text saved in the settings. Size + role let the sender find the screen again
+    if Windows renumbers the outputs."""
+    return (f"{screen['device']}:{screen['output']}:{screen['width']}x{screen['height']}:"
+            f"{1 if screen['primary'] else 0}")
+
+
+def selected_screen(screens, saved):
+    """Which listed screen the saved setting refers to (same rules as the sender)."""
+    parts = saved.split(":") if saved else []
+    if len(parts) != 4 or "x" not in parts[2]:
+        return None
+    try:
+        device, output = int(parts[0]), int(parts[1])
+        width, height = (int(v) for v in parts[2].split("x"))
+        primary = parts[3] == "1"
+    except ValueError:
+        return None
+
+    same_size = [s for s in screens if (s["width"], s["height"]) == (width, height)]
+    for screen in same_size:
+        if (screen["device"], screen["output"]) == (device, output):
+            return screen
+    same_role = [s for s in same_size if s["primary"] == primary]
+    if len(same_role) == 1:
+        return same_role[0]
+    return same_size[0] if len(same_size) == 1 else None
+
+
+def screen_label(screen, screens):
+    match = re.search(r"(\d+)$", screen.get("name") or "")
+    title = f"Screen {match.group(1)}" if match else f"Screen {screen['device']}.{screen['output']}"
+    notes = []
+
+    if screen["primary"]:
+        notes.append("main display")
+    else:
+        main = next((s for s in screens if s["primary"] and s.get("left") is not None), None)
+        if main is not None and screen.get("left") is not None:
+            if screen["left"] >= main["left"] + main["width"]:
+                notes.append("right of main")
+            elif screen["left"] + screen["width"] <= main["left"]:
+                notes.append("left of main")
+            elif screen["top"] >= main["top"] + main["height"]:
+                notes.append("below main")
+            elif screen["top"] + screen["height"] <= main["top"]:
+                notes.append("above main")
+    if screen.get("tablet_like"):
+        notes.append("tablet size")
+
+    text = f"{title}: {screen['width']}\u00d7{screen['height']}"
+    return text + (f" ({', '.join(notes)})" if notes else "")
 
 
 # --------------------------------------------------------------------------
@@ -372,6 +458,9 @@ class TrayApp:
         self.icon = None
         self.pystray = None
         self.notified_error = False
+        self.screens = None             # None = not loaded yet; [] = nothing found
+        self.screens_time = 0.0
+        self.screens_busy = False
 
     # ---- helpers ----
 
@@ -401,6 +490,71 @@ class TrayApp:
             self._async(self.sender.restart)
         else:
             self._on_sender_change(self.sender.state, self.sender.status_text())
+
+    def _refresh_screens(self):
+        """Look for displays in the background; the menu shows the old list meanwhile."""
+        if self.screens_busy:
+            return
+        self.screens_busy = True
+
+        def work():
+            try:
+                found = fetch_screens()
+                self.screens = found if found is not None else (self.screens or [])
+                self.screens_time = time.monotonic()
+            finally:
+                self.screens_busy = False
+                if self.icon is not None:
+                    try:
+                        self.icon.update_menu()
+                    except Exception:
+                        pass
+
+        self._async(work)
+
+    def _pick_screen(self, screen):
+        # device/output are cleared: the screen setting is the single source of truth
+        self._apply({"screen": screen_spec(screen) if screen else "",
+                     "device": None, "output": None})
+
+    def _screen_items(self):
+        Item, Menu = self.pystray.MenuItem, self.pystray.Menu
+
+        def action(screen):
+            return lambda icon, item: self._pick_screen(screen)
+
+        def checked(screen):
+            return lambda item: (screen is selected_screen(self.screens or [], setting("screen"))
+                                 if screen is not None else self._automatic_screen())
+
+        screens = self.screens          # one snapshot: the background load may finish any time
+        if screens is None or time.monotonic() - self.screens_time > 60:
+            self._refresh_screens()
+
+        items = [Item("Automatic (tablet display)", action(None), checked=checked(None), radio=True)]
+        if screens is None:
+            items.append(Item("Looking for screens...", None, enabled=False))
+        elif not screens:
+            items.append(Item("No screens found", None, enabled=False))
+        else:
+            for screen in screens:
+                items.append(Item(screen_label(screen, screens), action(screen),
+                                  checked=checked(screen), radio=True))
+        items.append(Menu.SEPARATOR)
+        items.append(Item("Refresh list", lambda icon, item: self._refresh_screens()))
+        return items
+
+    def _automatic_screen(self):
+        return (not setting("screen") and setting("device") is None
+                and setting("output") is None)
+
+    def _toggle_touch(self):
+        """Touch on/off takes effect immediately, without restarting the stream."""
+        value = not setting("touch_enabled")
+        update_config({"touch_enabled": value})
+        if self.sender.running:
+            self.sender.send_command("touch on" if value else "touch off")
+        self._on_sender_change(self.sender.state, self.sender.status_text())
 
     def _toggle_stream(self):
         self._async(self.sender.stop if self.sender.running else self.sender.start)
@@ -458,6 +612,10 @@ class TrayApp:
             Item(lambda item: self.sender.status_text(), None, enabled=False),
             Item(lambda item: "Stop streaming" if self.sender.running else "Start streaming",
                  lambda icon, item: self._toggle_stream(), default=True),
+            Item("Touch input",
+                 lambda icon, item: self._toggle_touch(),
+                 checked=lambda item: bool(setting("touch_enabled"))),
+            Item("Screen to mirror", Menu(lambda: self._screen_items())),
             Menu.SEPARATOR,
             Item("Quality", Menu(*quality_items)),
             Item("Show mouse pointer",
@@ -512,7 +670,7 @@ class TrayApp:
         self.pystray = pystray
         self.icon = pystray.Icon("p280display", make_icon(STOPPED), APP_NAME,
                                  self.build_menu())
-        self._async(self.sender.start)
+        self._refresh_screens()
         self.icon.run()
 
 

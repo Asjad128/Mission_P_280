@@ -97,7 +97,12 @@ DOUBLE_TAP_SLOP_PX = 24         # ... and this close in space are snapped to one
 SCROLL_PIXELS_PER_NOTCH = 50.0  # two-finger travel per wheel notch
 NATURAL_SCROLL = True           # True: content follows the fingers (phone style)
 
+# Which screen to mirror: "device:output:WxH:primary" as written by the tray, or "" = automatic
+# (the display that has one of the tablet's resolutions).
+SCREEN = ""
+
 # Input
+TOUCH_ENABLED = True            # False = view only: touches are received and ignored
 INPUT_MODE = "touch"            # "touch": real Windows touch injection (default; pinch, native
                                 #          scroll). Falls back to the mouse if Windows refuses it.
                                 # "mouse": gestures -> mouse clicks / drags / wheel
@@ -146,7 +151,10 @@ TOUCH_NAMES = {0: "HELLO", 1: "DOWN", 2: "MOVE", 3: "UP", 4: "CANCEL", 5: "KEYFR
 #   H264   payload: one access unit (Annex-B).  flags bit0 = keyframe
 #   JPEG   payload: one JPEG image
 VIDEO_HEADER = struct.Struct(">IBBH")
-PKT_CONFIG, PKT_H264, PKT_JPEG, PKT_PING = 1, 2, 3, 4   # PING payload: seq:u32, answered with TOUCH_PONG(x=seq)
+PKT_CONFIG, PKT_H264, PKT_JPEG, PKT_PING, PKT_CONTROL = 1, 2, 3, 4, 5
+# PING payload: seq:u32, answered with TOUCH_PONG(x=seq)
+# CONTROL payload: code:u8 value:u8.  code 1 = touch input enabled (value 1/0): the tablet shows "view only"
+CONTROL_TOUCH = 1
 FLAG_KEYFRAME = 1
 
 
@@ -344,6 +352,8 @@ CONFIG_FIELDS = {
     "drag_threshold_px": ("DRAG_THRESHOLD_PX", int),
     "long_press_seconds": ("LONG_PRESS_SECONDS", float),
     "scroll_pixels_per_notch": ("SCROLL_PIXELS_PER_NOTCH", float),
+    "screen": ("SCREEN", str),
+    "touch_enabled": ("TOUCH_ENABLED", bool),
     "input_mode": ("INPUT_MODE", str),
     "focus_on_tap": ("FOCUS_ON_TAP", bool),
     "click_hold_seconds": ("CLICK_HOLD_SECONDS", float),
@@ -508,8 +518,8 @@ class WindowsMouse:
         self._camera = camera
         self._layout = None
         self.layout_checked_at = 0.0
-        self._last_layout_warning = 0.0
-        self._last_pointer_warning = 0.0
+        self._last_layout_warning = float("-inf")      # "long ago", whatever the clock reads
+        self._last_pointer_warning = float("-inf")
         self._last_target = None
         self.refresh_monitor()
 
@@ -1286,7 +1296,7 @@ class TouchInjector:
 #   1 finger, hold still     -> right click
 #   2+ fingers, move up/down -> mouse wheel
 
-_last_input_error = 0.0
+_last_input_error = float("-inf")
 
 
 def report_input_error(error):
@@ -1497,6 +1507,7 @@ stop_event = threading.Event()
 condition = threading.Condition()
 stats_lock = threading.Lock()
 force_keyframe = threading.Event()
+control_event = threading.Event()   # something the tablet should be told (touch on/off)
 
 latest_frame = None         # newest capture, already fitted/rotated to WIDTH x HEIGHT
 latest_frame_time = 0.0     # perf_counter() when it was captured
@@ -2525,6 +2536,7 @@ def stream_worker():
             with condition:
                 last_generation = frame_generation
             ping_times.clear()
+            control_event.set()                 # tell the new connection the touch state
 
         with condition:
             while frame_generation == last_generation and not stop_event.is_set():
@@ -2590,6 +2602,10 @@ def stream_worker():
 
             sent_at = time.perf_counter()
             send_ms = (sent_at - send_start) * 1000
+
+            if control_event.is_set():
+                control_event.clear()
+                send_packet(sock, PKT_CONTROL, bytes([CONTROL_TOUCH, 1 if TOUCH_ENABLED else 0]))
 
             # Once a second: measure the round trip PC -> adb -> tablet -> PC.
             if time.monotonic() - last_ping >= 1.0:
@@ -2693,6 +2709,95 @@ def list_outputs():
     return info, rows
 
 
+OUTPUT_DETAIL = re.compile(r"Device\[(\d+)\]\s*Output\[(\d+)\]\s*:(.*)")
+SPEC_PATTERN = re.compile(r"^(\d+):(\d+):(\d+)x(\d+):([01])$")
+
+
+def describe_outputs(info=None):
+    """One dict per DXGI output: device, output, width, height, rotation, primary."""
+    if info is None:
+        info = dxcam.output_info()
+    details = []
+    for line in info.splitlines():
+        match = OUTPUT_DETAIL.search(line)
+        resolution = re.search(r"Res\s*:\s*\(\s*(\d+)\s*,\s*(\d+)\s*\)", line)
+        if not match or not resolution:
+            continue
+        rotation = re.search(r"Rot\s*:\s*(\d+)", line)
+        primary = re.search(r"Primary\s*:\s*(True|False)", line, re.I)
+        details.append({
+            "device": int(match.group(1)), "output": int(match.group(2)),
+            "width": int(resolution.group(1)), "height": int(resolution.group(2)),
+            "rotation": int(rotation.group(1)) if rotation else 0,
+            "primary": bool(primary and primary.group(1).lower() == "true"),
+        })
+    return details
+
+
+def windows_monitors():
+    """Name, position and size of every monitor as Windows sees them."""
+    found = []
+
+    def callback(hmonitor, hdc, rect, data):
+        info = MONITORINFOEX()
+        info.cbSize = ctypes.sizeof(info)
+        if user32.GetMonitorInfoW(hmonitor, ctypes.byref(info)):
+            r = info.rcMonitor
+            found.append({"name": info.szDevice, "left": r.left, "top": r.top,
+                          "width": r.right - r.left, "height": r.bottom - r.top,
+                          "primary": bool(info.dwFlags & 1)})
+        return True
+
+    user32.EnumDisplayMonitors(None, None, MONITORENUMPROC(callback), 0)
+    return found
+
+
+def list_screens():
+    """What the tray shows in 'Screen to mirror'. Position and Windows name are attached
+    when the DXGI output can be matched to exactly one monitor."""
+    try:
+        monitors = windows_monitors()
+    except Exception:
+        monitors = []
+
+    screens = []
+    for detail in describe_outputs():
+        width, height = detail["width"], detail["height"]
+        sizes = {(width, height), (height, width)} if detail["rotation"] in (90, 270) else {(width, height)}
+        matches = [m for m in monitors
+                   if (m["width"], m["height"]) in sizes and m["primary"] == detail["primary"]]
+
+        screen = dict(detail)
+        screen["tablet_like"] = (width, height) in P280_MODES
+        screen.update(name=None, left=None, top=None)
+        if len(matches) == 1:
+            screen.update(name=matches[0]["name"], left=matches[0]["left"], top=matches[0]["top"])
+        screens.append(screen)
+    return screens
+
+
+def parse_screen_spec(spec):
+    match = SPEC_PATTERN.match((spec or "").strip())
+    if not match:
+        return None
+    device, output, width, height, primary = match.groups()
+    return {"device": int(device), "output": int(output), "width": int(width),
+            "height": int(height), "primary": primary == "1"}
+
+
+def find_screen(spec, details):
+    """The screen the user picked, even if Windows renumbered the outputs since: first the
+    same index, then the one with the same size and role, then the only one of that size."""
+    same_size = [d for d in details if (d["width"], d["height"]) == (spec["width"], spec["height"])]
+    exact = [d for d in same_size if (d["device"], d["output"]) == (spec["device"], spec["output"])]
+    if exact:
+        return exact[0]
+    same_role = [d for d in same_size if d["primary"] == spec["primary"]]
+    if len(same_role) == 1:
+        return same_role[0]
+    return same_size[0] if len(same_size) == 1 else None
+
+
 def find_p280_output():
     _info, rows = list_outputs()
     for device, output, width, height in rows:
@@ -2703,6 +2808,17 @@ def find_p280_output():
 
 def resolve_output_selection():
     info, rows = list_outputs()
+
+    if SCREEN and DEVICE_IDX is None and OUTPUT_IDX is None:
+        spec = parse_screen_spec(SCREEN)
+        chosen = find_screen(spec, describe_outputs(info)) if spec else None
+        if chosen:
+            if spec and (chosen["device"], chosen["output"]) != (spec["device"], spec["output"]):
+                print(f"The screen you picked is now device {chosen['device']}, output "
+                      f"{chosen['output']} (Windows renumbered it): using it.")
+            return chosen["device"], chosen["output"], (chosen["width"], chosen["height"])
+        print(f"The screen picked in the tray ({SCREEN}) is not available any more: "
+              f"using automatic detection.")
 
     if DEVICE_IDX is None and OUTPUT_IDX is None:
         found = find_p280_output()
@@ -2752,6 +2868,9 @@ def parse_args():
                         help="CPU encoder threads (default 0 = automatic, half the logical cores)")
     parser.add_argument("--power-throttling", choices=["on", "off"],
                         help="'off' (default) opts out of Windows efficiency-mode throttling")
+    parser.add_argument("--list-screens-json", action="store_true",
+                        help="print the screens that can be mirrored as JSON (used by the tray) and exit")
+    parser.add_argument("--touch", choices=["on", "off"], help="off = view only (default on)")
     parser.add_argument("--input-mode", choices=["mouse", "touch"],
                         help="touch = Windows touch injection (default), mouse = mouse emulation")
     parser.add_argument("--boost", choices=["on", "off"],
@@ -2786,7 +2905,41 @@ def fall_back_to_mouse(error_code):
     gesture_handler = TouchGestureHandler(mouse_controller)
 
 
+class NullInput:
+    """View only: touches still arrive, but nothing is sent to Windows."""
+
+    def handle(self, *args):
+        pass
+
+    def handle_cancel(self):
+        pass
+
+    def abort(self):
+        pass
+
+    def reset(self):
+        pass
+
+
+def set_touch_enabled(enabled):
+    """Switch touch on/off while streaming (tray -> stdin), and tell the tablet."""
+    global TOUCH_ENABLED, gesture_handler
+    TOUCH_ENABLED = enabled
+    old, gesture_handler = gesture_handler, None
+    if old is not None:
+        try:
+            old.handle_cancel()                 # lift any finger that is down
+        except Exception:
+            pass
+    if mouse_controller is not None:
+        gesture_handler = create_input_handler(mouse_controller)
+    control_event.set()
+
+
 def create_input_handler(mouse):
+    if not TOUCH_ENABLED:
+        print("Input: off (view only)")
+        return NullInput()
     if INPUT_MODE == "touch":
         try:
             handler = TouchInjector(mouse, on_failure=fall_back_to_mouse)
@@ -2801,10 +2954,14 @@ def create_input_handler(mouse):
 
 
 def stdin_control_worker():
+    """Commands from the tray, one per line: quit | touch on | touch off"""
     try:
         for line in sys.stdin:
-            if line.strip().lower() == "quit":
+            command = line.strip().lower()
+            if command == "quit":
                 break
+            if command in ("touch on", "touch off"):
+                set_touch_enabled(command == "touch on")
     except (OSError, ValueError):
         pass
     stop_event.set()
@@ -2820,9 +2977,14 @@ def main():
     global ROTATION, JPEG_QUALITY, DEVICE_IDX, OUTPUT_IDX, ADB, DEBUG_TOUCH
     global CODEC, ENCODER, FPS, H264_CRF, CURSOR_OVERLAY, CURSOR_SCALE, cursor_overlay
     global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING, ENCODER_THREADS, INPUT_MODE, ADB_SERIAL
+    global TOUCH_ENABLED
     global mouse_controller, gesture_handler
 
     args = parse_args()
+
+    if args.list_screens_json:              # before anything else prints: stdout must be pure JSON
+        print(json.dumps(list_screens()))
+        return
 
     config_path = args.config or (default_config_path()
                                   if os.path.isfile(default_config_path()) else None)
@@ -2857,6 +3019,8 @@ def main():
         H264_CRF = args.crf
     if args.power_throttling:
         DISABLE_POWER_THROTTLING = args.power_throttling == "off"
+    if args.touch:
+        TOUCH_ENABLED = args.touch == "on"
     if args.input_mode:
         INPUT_MODE = args.input_mode
     if args.encoder_threads is not None:

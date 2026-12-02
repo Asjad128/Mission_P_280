@@ -6394,3 +6394,603 @@ Gesture: Cancelled
 Gesture: Cancelled
 Touch reader stopped.
 Sender stopped.
+
+=== 2026-12-02 14:38:32 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Sender stopped.
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 3165, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 3084, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 2826, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1366, 768) Rot:0 Primary:True
+
+=== 2026-12-02 14:38:49 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Sender stopped.
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 3165, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 3084, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 2826, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1366, 768) Rot:0 Primary:True
+
+=== 2026-12-02 14:39:40 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+24 FPS | H.264 auto CRF 26 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Capture 16.7 | Encode 0.0 | Sent 0.0 FPS | Prep 10.2 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet: no stats (old app?) | 0.00 Mbit/s | CPU 5% | RAM 94 MB | Skipped 0
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 24.0 | Encode 24.0 | Sent 24.0 FPS | Prep 2.7 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 24 FPS, decoder 117 ms | Est. latency 126 ms | 0.46 Mbit/s | CPU 9% | RAM 109 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:40:44 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 1, 1024x768
+Mouse target: Device 0, Output 1 -> \\.\DISPLAY2 | 1024x768 at (2646, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+24 FPS | H.264 auto CRF 26 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1024x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 23.0 | Encode 18.5 | Sent 18.5 FPS | Prep 3.4 ms | Encode 6.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 4 ms | Tablet: no stats (old app?) | 1.04 Mbit/s | CPU 19% | RAM 100 MB | Skipped 0
+Capture 24.0 | Encode 23.5 | Sent 23.5 FPS | Prep 3.0 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 24 FPS, decoder 116 ms | Est. latency 126 ms | 0.50 Mbit/s | CPU 16% | RAM 100 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1024x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF
+Capture size changed to 1280x1024
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x1024).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1280x1024).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=800x600).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Capture size changed to 800x600
+Capture 24.5 | Encode 24.0 | Sent 24.0 FPS | Prep 2.4 ms | Encode 5.2 ms | Send 0.2 ms | Pipe 8 ms | RTT 7 ms | Tablet 23 FPS, decoder 119 ms | Est. latency 130 ms | 0.51 Mbit/s | CPU 12% | RAM 90 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=800x600).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Capture size changed to 600x800
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=600x800).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Capture size changed to 800x600
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=800x600).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=800x600).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001D3F44A3880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000000000000000
+Capture 24.0 | Encode 24.0 | Sent 24.0 FPS | Prep 2.8 ms | Encode 5.5 ms | Send 0.2 ms | Pipe 9 ms | RTT 9 ms | Tablet 24 FPS, decoder 117 ms | Est. latency 130 ms | 0.50 Mbit/s | CPU 15% | RAM 92 MB | Skipped 0
+Capture 24.0 | Encode 24.0 | Sent 24.0 FPS | Prep 2.9 ms | Encode 6.0 ms | Send 0.2 ms | Pipe 9 ms | RTT 6 ms | Tablet 24 FPS, decoder 117 ms | Est. latency 129 ms | 0.50 Mbit/s | CPU 16% | RAM 93 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:43:12 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+24 FPS | H.264 auto CRF 26 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 23.0 | Encode 18.0 | Sent 18.0 FPS | Prep 4.3 ms | Encode 5.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet: no stats (old app?) | 1.26 Mbit/s | CPU 17% | RAM 110 MB | Skipped 0
+Capture 24.0 | Encode 23.5 | Sent 23.5 FPS | Prep 3.6 ms | Encode 6.2 ms | Send 0.2 ms | Pipe 10 ms | RTT 4 ms | Tablet 24 FPS, decoder 116 ms | Est. latency 128 ms | 1.29 Mbit/s | CPU 27% | RAM 110 MB | Skipped 1
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:44:09 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+24 FPS | H.264 auto CRF 26 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 22.0 | Encode 17.0 | Sent 17.0 FPS | Prep 4.0 ms | Encode 6.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 7 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 14 ms | 0.53 Mbit/s | CPU 14% | RAM 108 MB | Skipped 0
+Capture 24.0 | Encode 24.0 | Sent 24.0 FPS | Prep 2.9 ms | Encode 5.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 24 FPS, decoder 115 ms | Est. latency 125 ms | 1.47 Mbit/s | CPU 14% | RAM 109 MB | Skipped 0
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Windows touch injection failed (error 87); using mouse emulation instead.
+Tap on explorer.exe "" (not focused)
+Gesture: Right click
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Tap on pythonw.exe "" (not focused)
+Gesture: Click
+Gesture: Click
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Tap on pythonw.exe "" (not focused)
+Gesture: Click
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:45:11 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 19 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 28.0 | Encode 21.5 | Sent 21.5 FPS | Prep 3.7 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 10 ms | Tablet: no stats (old app?) | 0.69 Mbit/s | CPU 16% | RAM 111 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:45:21 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 29.5 | Encode 22.0 | Sent 22.0 FPS | Prep 4.3 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 8 ms | RTT 20 ms | Tablet: no stats (old app?) | 0.70 Mbit/s | CPU 20% | RAM 108 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:45:36 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 29.0 | Encode 22.5 | Sent 22.5 FPS | Prep 4.0 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 8 ms | RTT 6 ms | Tablet: no stats (old app?) | 0.57 Mbit/s | CPU 14% | RAM 110 MB | Skipped 0
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1366x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001C4FF543880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation reading 0xFFFFFFFFFFFFFFFF
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.5 ms | Encode 3.6 ms | Send 0.2 ms | Pipe 7 ms | RTT 7 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 106 ms | 0.29 Mbit/s | CPU 18% | RAM 109 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 14:46:11 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Sender stopped.
+Traceback (most recent call last):
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 3165, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 3084, in main
+    device, output, resolution = resolve_output_selection()
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Docs-Files\Mission_P_280\sender.py", line 2826, in resolve_output_selection
+    raise RuntimeError("No P280-compatible DXGI output found.\n" + info)
+RuntimeError: No P280-compatible DXGI output found.
+Device[0] Output[0]: Res:(1366, 768) Rot:0 Primary:True
+
+=== 2026-12-02 14:46:44 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: off (view only)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: on (x1.5)
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 27.5 | Encode 25.0 | Sent 25.0 FPS | Prep 5.5 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 6 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 10 ms | 0.57 Mbit/s | CPU 13% | RAM 108 MB | Skipped 0
+Input: Windows touch injection
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.9 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 9 ms | RTT 3 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 107 ms | 0.19 Mbit/s | CPU 23% | RAM 109 MB | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 9 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 112 ms | 1.11 Mbit/s | CPU 18% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.5 ms | Encode 3.7 ms | Send 0.2 ms | Pipe 7 ms | RTT 10 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 108 ms | 0.67 Mbit/s | CPU 15% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.3 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 107 ms | 0.18 Mbit/s | CPU 19% | RAM 110 MB | Skipped 0
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 3.7 ms | Encode 6.1 ms | Send 0.2 ms | Pipe 10 ms | RTT 3 ms | Tablet 26 FPS, decoder 116 ms | Est. latency 128 ms | 1.43 Mbit/s | CPU 4% | RAM 110 MB | Skipped 1
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Windows touch injection failed (error 87); using mouse emulation instead.
+Tap on SearchHost.exe "Search" (focused)
+Gesture: Click
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1366x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x0000023343B03880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x0000004EA715DAE0
+Touch input blocked (InjectTouchInput failed, error 5): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Touch: HWiNFO64.EXE "HWiNFO® 64" runs as administrator, so Windows ignores clicks from this program. Start the sender as administrator.
+Touch: pointer is at (617, 532) but should be at (690, 403). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.98 Mbit/s | CPU 17% | RAM 110 MB | Skipped 0
+Gesture: Click
+Gesture: Click
+Gesture: Click
+Touch: pointer is at (617, 532) but should be at (716, 393). Display layout changed or the pointer is confined; re-reading the layout.
+Gesture: Click
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Tap on explorer.exe "Program Manager" (not focused)
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Gesture: Cancelled
+Input: off (view only)
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Input: Windows touch injection
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.96 Mbit/s | CPU 19% | RAM 110 MB | Skipped 0
+Touch input blocked (InjectTouchInput failed, error 1460): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.3 ms | Encode 5.4 ms | Send 0.2 ms | Pipe 9 ms | RTT 11 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 113 ms | 1.08 Mbit/s | CPU 13% | RAM 111 MB | Skipped 0
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Windows touch injection failed (error 87); using mouse emulation instead.
+Tap on explorer.exe "" (not focused)
+Gesture: Click
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 20:57:09 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Capture 25.0 | Encode 0.0 | Sent 0.0 FPS | Prep 3.6 ms | Encode 0.0 ms | Send 0.0 ms | Pipe 0 ms | RTT 0 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 0 ms | 0.00 Mbit/s | CPU 4% | RAM 89 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Connection to the tablet lost.
+Android receiver connected.
+Touch reader started.
+H.264 encoder: libx264 (CPU, 2 threads)
+Touch channel ready: Android handshake received.
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 3.6 ms | Encode 5.3 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 110 ms | 0.38 Mbit/s | CPU 15% | RAM 109 MB | Skipped 1
+Capture 30.1 | Encode 29.6 | Sent 29.6 FPS | Prep 3.3 ms | Encode 4.3 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 20 FPS, decoder 128 ms | Est. latency 138 ms | 0.39 Mbit/s | CPU 11% | RAM 110 MB | Skipped 1
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Windows touch injection failed (error 87); using mouse emulation instead.
+Tap on Code.exe "tray.py - Mission_P_280 - Visual Studio Code" (focused)
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Gesture: Drag end
+Gesture: Click
+Gesture: Drag
+Gesture: Drag end
+Gesture: Drag
+Gesture: Drag end
+Gesture: Scroll
+Gesture: Scroll
+Gesture: Drag
+Gesture: Scroll
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.5 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 28 FPS, decoder 102 ms | Est. latency 111 ms | 0.83 Mbit/s | CPU 13% | RAM 109 MB | Skipped 0
+Gesture: Cancelled
+Touch reader stopped.
+Gesture: Cancelled
+Sender stopped.
+
+=== 2026-12-02 20:59:08 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 0, 1366x768
+Mouse target: Device 0, Output 0 -> \\.\DISPLAY1 | 1366x768 at (0, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1366x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 29.0 | Encode 22.5 | Sent 22.5 FPS | Prep 3.4 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 8 ms | RTT 9 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 12 ms | 1.46 Mbit/s | CPU 16% | RAM 108 MB | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 2.6 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.38 Mbit/s | CPU 12% | RAM 108 MB | Skipped 0
+Capture 29.5 | Encode 29.0 | Sent 29.0 FPS | Prep 2.6 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 29 FPS, decoder 101 ms | Est. latency 110 ms | 0.86 Mbit/s | CPU 16% | RAM 109 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.9 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 106 ms | 0.45 Mbit/s | CPU 20% | RAM 109 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 2.8 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 109 ms | 1.11 Mbit/s | CPU 17% | RAM 109 MB | Skipped 1
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 3.1 ms | Encode 4.9 ms | Send 0.2 ms | Pipe 9 ms | RTT 28 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 121 ms | 2.19 Mbit/s | CPU 20% | RAM 109 MB | Skipped 2
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 2.9 ms | Encode 4.6 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.46 Mbit/s | CPU 20% | RAM 110 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.8 ms | Encode 6.6 ms | Send 0.2 ms | Pipe 11 ms | RTT 4 ms | Tablet 19 FPS, decoder 145 ms | Est. latency 158 ms | 3.02 Mbit/s | CPU 15% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 3.1 ms | Encode 5.6 ms | Send 0.3 ms | Pipe 9 ms | RTT 32 ms | Tablet 31 FPS, decoder 95 ms | Est. latency 121 ms | 2.11 Mbit/s | CPU 16% | RAM 110 MB | Skipped 1
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 2.6 ms | Encode 4.0 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 106 ms | 0.35 Mbit/s | CPU 16% | RAM 112 MB | Skipped 1
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 3.4 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 108 ms | 0.45 Mbit/s | CPU 20% | RAM 110 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.8 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 105 ms | 0.45 Mbit/s | CPU 12% | RAM 110 MB | Skipped 0
+Capture 30.1 | Encode 29.2 | Sent 29.2 FPS | Prep 3.3 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 109 ms | 1.37 Mbit/s | CPU 17% | RAM 110 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.5 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 7 ms | RTT 7 ms | Tablet 30 FPS, decoder 96 ms | Est. latency 107 ms | 0.50 Mbit/s | CPU 11% | RAM 110 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 4.0 ms | Encode 6.3 ms | Send 0.3 ms | Pipe 11 ms | RTT 6 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 111 ms | 0.87 Mbit/s | CPU 14% | RAM 111 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 7 ms | RTT 5 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 107 ms | 0.28 Mbit/s | CPU 13% | RAM 111 MB | Skipped 0
+Capture 30.4 | Encode 29.9 | Sent 29.9 FPS | Prep 3.8 ms | Encode 4.8 ms | Send 0.2 ms | Pipe 9 ms | RTT 4 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 109 ms | 0.28 Mbit/s | CPU 11% | RAM 111 MB | Skipped 0
+Capture 30.4 | Encode 28.9 | Sent 28.9 FPS | Prep 3.4 ms | Encode 5.2 ms | Send 0.2 ms | Pipe 9 ms | RTT 5 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 111 ms | 0.24 Mbit/s | CPU 12% | RAM 111 MB | Skipped 2
+Capture 30.0 | Encode 28.0 | Sent 28.0 FPS | Prep 2.8 ms | Encode 3.9 ms | Send 0.2 ms | Pipe 7 ms | RTT 4 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 107 ms | 0.17 Mbit/s | CPU 11% | RAM 111 MB | Skipped 4
+Capture 29.7 | Encode 29.2 | Sent 29.2 FPS | Prep 2.7 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 107 ms | 0.26 Mbit/s | CPU 12% | RAM 111 MB | Skipped 1
+Capture 29.8 | Encode 29.3 | Sent 29.3 FPS | Prep 2.6 ms | Encode 3.5 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 29 FPS, decoder 99 ms | Est. latency 108 ms | 0.26 Mbit/s | CPU 15% | RAM 112 MB | Skipped 1
+Capture 29.9 | Encode 29.9 | Sent 29.9 FPS | Prep 2.4 ms | Encode 3.5 ms | Send 0.2 ms | Pipe 6 ms | RTT 10 ms | Tablet 29 FPS, decoder 97 ms | Est. latency 109 ms | 0.26 Mbit/s | CPU 14% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 2.7 ms | Encode 4.2 ms | Send 0.2 ms | Pipe 7 ms | RTT 8 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 109 ms | 0.26 Mbit/s | CPU 17% | RAM 111 MB | Skipped 1
+Touch input blocked (InjectTouchInput failed, error 87): lock screen, UAC prompt or an administrator window is in front. Run the sender as administrator to control those.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.7 ms | Encode 4.1 ms | Send 0.2 ms | Pipe 7 ms | RTT 3 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 106 ms | 0.79 Mbit/s | CPU 16% | RAM 111 MB | Skipped 0
+Capture 29.5 | Encode 30.0 | Sent 30.0 FPS | Prep 4.1 ms | Encode 7.1 ms | Send 0.3 ms | Pipe 12 ms | RTT 6 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 112 ms | 1.35 Mbit/s | CPU 11% | RAM 113 MB | Skipped 0
+Capture 30.4 | Encode 27.9 | Sent 27.9 FPS | Prep 7.0 ms | Encode 10.1 ms | Send 0.4 ms | Pipe 18 ms | RTT 21 ms | Tablet 28 FPS, decoder 101 ms | Est. latency 130 ms | 1.78 Mbit/s | CPU 19% | RAM 110 MB | Skipped 5
+Capture 29.0 | Encode 27.0 | Sent 27.0 FPS | Prep 4.1 ms | Encode 7.0 ms | Send 0.3 ms | Pipe 12 ms | RTT 7 ms | Tablet 27 FPS, decoder 102 ms | Est. latency 118 ms | 1.49 Mbit/s | CPU 12% | RAM 111 MB | Skipped 4
+Capture 30.0 | Encode 29.0 | Sent 29.0 FPS | Prep 6.7 ms | Encode 10.4 ms | Send 0.4 ms | Pipe 18 ms | RTT 14 ms | Tablet 29 FPS, decoder 98 ms | Est. latency 122 ms | 2.26 Mbit/s | CPU 25% | RAM 111 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.6 ms | Encode 5.0 ms | Send 0.2 ms | Pipe 9 ms | RTT 13 ms | Tablet 29 FPS, decoder 96 ms | Est. latency 112 ms | 1.23 Mbit/s | CPU 18% | RAM 111 MB | Skipped 0
+Capture 29.9 | Encode 29.4 | Sent 29.4 FPS | Prep 4.2 ms | Encode 7.9 ms | Send 0.3 ms | Pipe 13 ms | RTT 4 ms | Tablet 28 FPS, decoder 100 ms | Est. latency 115 ms | 3.06 Mbit/s | CPU 20% | RAM 111 MB | Skipped 1
+Capture 29.7 | Encode 29.2 | Sent 29.2 FPS | Prep 3.6 ms | Encode 6.8 ms | Send 0.3 ms | Pipe 11 ms | RTT 4 ms | Tablet 24 FPS, decoder 115 ms | Est. latency 128 ms | 1.66 Mbit/s | CPU 15% | RAM 111 MB | Skipped 1
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.0 ms | Encode 4.7 ms | Send 0.2 ms | Pipe 8 ms | RTT 8 ms | Tablet 29 FPS, decoder 101 ms | Est. latency 113 ms | 0.94 Mbit/s | CPU 20% | RAM 111 MB | Skipped 0
+Capture 30.0 | Encode 29.5 | Sent 29.5 FPS | Prep 3.2 ms | Encode 4.7 ms | Send 0.2 ms | Pipe 8 ms | RTT 3 ms | Tablet 30 FPS, decoder 99 ms | Est. latency 109 ms | 0.95 Mbit/s | CPU 14% | RAM 111 MB | Skipped 1
+Desktop duplication access loss/system transition detected (HRESULT=0x887A0026). Triggering output-change recovery.
+Output change/access loss detected (backend=dxgi, output=1366x768).
+Exception ignored in: <function _compointer_base.__del__ at 0x000001E94FF33880>
+Traceback (most recent call last):
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 288, in __del__
+    self.Release()  # type: ignore
+    ^^^^^^^^^^^^^^
+  File "F:\programs\Python\python312\Lib\site-packages\comtypes\_post_coinit\unknwn.py", line 420, in Release
+    return self.__com_Release()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^^^
+OSError: exception: access violation writing 0x000000000000015C
+Display layout changed: \\.\DISPLAY1 is now 1366x768 at (0, 0). Touch mapping updated.
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 2.7 ms | Encode 4.5 ms | Send 0.2 ms | Pipe 8 ms | RTT 16 ms | Tablet 30 FPS, decoder 97 ms | Est. latency 113 ms | 1.21 Mbit/s | CPU 13% | RAM 112 MB | Skipped 0
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.
+
+=== 2026-12-02 21:15:55 sender started ===
+Config loaded: F:\Docs-Files\Mission_P_280\sender_config.json
+Windows timer resolution: 1 ms
+Power throttling: disabled (efficiency mode + timer resolution)
+USB forwarding ready (200804115407093).
+Selected DXGI output: Device 0, Output 2, 1280x768
+Mouse target: Device 0, Output 2 -> \\.\DISPLAY3 | 1280x768 at (1366, 0)
+Input: Windows touch injection
+Cursor overlay: off (touch injection does not move the mouse pointer)
+Output: 800x480 | Rotation: auto | Fit: letterbox
+30 FPS | H.264 auto CRF 23 | capture: video | priority boost: off
+Touch input: enabled | Cursor overlay: off
+Android receiver connected.
+Touch reader started.
+Touch channel ready: Android handshake received.
+Source frame: 1280x768 | rotation applied: none | sent frame: 800x480
+Encoder h264_nvenc: not usable ([Errno 1] Operation not permitted: 'avcodec_open2("h264_nvenc", {})')
+Encoder h264_qsv: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_qsv", )
+Encoder h264_amf: not usable ([Errno 1313558101] Unknown error occurred: 'avcodec_open2("h264_amf", )
+H.264 encoder: libx264 (CPU, 2 threads)
+Capture 27.0 | Encode 18.0 | Sent 18.0 FPS | Prep 3.7 ms | Encode 5.1 ms | Send 0.2 ms | Pipe 8 ms | RTT 5 ms | Tablet 0 FPS, decoder 0 ms | Est. latency 11 ms | 1.50 Mbit/s | CPU 18% | RAM 110 MB | Skipped 0
+Capture 29.0 | Encode 28.5 | Sent 28.5 FPS | Prep 3.3 ms | Encode 5.6 ms | Send 0.2 ms | Pipe 9 ms | RTT 9 ms | Tablet 27 FPS, decoder 105 ms | Est. latency 119 ms | 0.14 Mbit/s | CPU 34% | RAM 111 MB | Skipped 2
+Capture 30.0 | Encode 30.0 | Sent 30.0 FPS | Prep 3.1 ms | Encode 4.4 ms | Send 0.2 ms | Pipe 8 ms | RTT 4 ms | Tablet 30 FPS, decoder 98 ms | Est. latency 108 ms | 0.41 Mbit/s | CPU 34% | RAM 111 MB | Skipped 1
+Gesture: Cancelled
+Gesture: Cancelled
+Touch reader stopped.
+Sender stopped.

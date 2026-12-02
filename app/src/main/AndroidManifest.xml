@@ -6,6 +6,7 @@
     
     <application
         android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
         android:label="Micromax USB Display"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
 

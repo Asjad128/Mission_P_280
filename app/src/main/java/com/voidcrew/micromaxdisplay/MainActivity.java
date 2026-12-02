@@ -393,6 +393,10 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         mainHandler.postDelayed(nightTick, NIGHT_TICK_MS);
 
         receiver = new UsbReceiver(this);
+        android.util.DisplayMetrics real = new android.util.DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getRealMetrics(real);
+        receiver.setDisplaySize(Math.max(real.widthPixels, real.heightPixels),
+                Math.min(real.widthPixels, real.heightPixels));
         receiver.start();
 
         showIdle();

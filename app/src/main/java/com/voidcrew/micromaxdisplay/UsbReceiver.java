@@ -8,6 +8,7 @@ import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
@@ -55,6 +56,11 @@ public final class UsbReceiver {
 
     private static final int TOUCH_PACKET_SIZE = 16;
 
+    // USB mode reaches us through `adb forward`, which arrives on the loopback interface.
+    // Listening on loopback only keeps other devices on the Wi-Fi from connecting and
+    // sending touch input. Set to false only if you stream over Wi-Fi.
+    private static final boolean LOOPBACK_ONLY = true;
+
     public static final int STATE_STARTING = 0;
     public static final int STATE_WAITING = 1;
     public static final int STATE_CONNECTED = 2;
@@ -84,6 +90,8 @@ public final class UsbReceiver {
     private Thread decoderThread;
     private volatile Thread touchWriterThread;
     private volatile Socket touchSocket;
+    private volatile int displayWidth;
+    private volatile int displayHeight;
 
     private final BlockingQueue<byte[]> touchQueue =
             new ArrayBlockingQueue<byte[]>(128);
@@ -147,6 +155,12 @@ public final class UsbReceiver {
         }
     }
 
+    /** Screen size (landscape) reported to the PC in the HELLO packet, so it can match it. */
+    public void setDisplaySize(int width, int height) {
+        displayWidth = width;
+        displayHeight = height;
+    }
+
     // ------------------------------------------------------------- lifecycle
 
     public synchronized void start() {
@@ -206,7 +220,9 @@ public final class UsbReceiver {
 
     private void runServer() {
         try {
-            serverSocket = new ServerSocket(PORT);
+            serverSocket = LOOPBACK_ONLY
+                    ? new ServerSocket(PORT, 1, InetAddress.getByName("127.0.0.1"))
+                    : new ServerSocket(PORT);
             listener.onStatus("Listening on port " + PORT);
 
             while (running) {
@@ -461,7 +477,8 @@ public final class UsbReceiver {
                     OutputStream output = socket.getOutputStream();
 
                     // Validates the Android -> Windows direction.
-                    output.write(createTouchPacket(TOUCH_HELLO, 0, 0.0f, 0.0f));
+                    output.write(createTouchPacket(TOUCH_HELLO, 0,
+                            (float) displayWidth, (float) displayHeight));
                     output.flush();
                     Log.i(TAG, "Touch channel handshake sent");
 
