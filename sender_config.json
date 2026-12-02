@@ -1,9 +1,10 @@
 {
-  "fps": 30,
-  "crf": 23,
+  "fps": 24,
+  "crf": 26,
   "cursor": true,
   "cursor_scale": 1.5,
   "natural_scroll": true,
   "capture_mode": "video",
-  "input_mode": "touch"
+  "input_mode": "touch",
+  "focus_on_tap": false
 }

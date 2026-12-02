@@ -62,6 +62,9 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     private int screenMode = SCREEN_FULL;
 
     // FULL mode: the whole UI (root) lives in its own window above the system bars.
+    // Set by the PC (tray "Touch input"). Off = view only: touches are not forwarded.
+    private volatile boolean touchAllowed = true;
+
     private boolean overlayActive = false;
     private boolean overlayUnavailable = false;
     private boolean dimmedNow = false;
@@ -972,7 +975,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
 
     /** Called by FrameRenderer for every accepted touch; forwards it to Windows. */
     private void handleRendererTouch(int action, int pointerId, float x, float y) {
-        if (receiver == null || !isLinkUp()) {
+        if (receiver == null || !isLinkUp() || !touchAllowed) {
             return;
         }
 
@@ -1098,6 +1101,10 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     public void onConnectionState(final int state) {
         connState = state;
 
+        if (state == UsbReceiver.STATE_CONNECTED) {
+            touchAllowed = true;   // until the PC says otherwise (an older PC program never will)
+        }
+
         if (state != UsbReceiver.STATE_CONNECTED
                 && state != UsbReceiver.STATE_STREAMING
                 && videoDecoder != null) {
@@ -1138,6 +1145,19 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
 
         // Runs on the network thread, so the decoder is ready before the first IDR is read.
         videoDecoder.onConfig(width, height, sps, pps);
+    }
+
+    @Override
+    public void onControl(int code, int value) {
+        if (code == 1) {   // touch input on/off, chosen in the PC tray
+            boolean allowed = value != 0;
+            boolean changed = allowed != touchAllowed;
+            touchAllowed = allowed;
+
+            if (changed || !allowed) {
+                updateStatus(allowed ? "Touch on" : "Touch off (view only)");
+            }
+        }
     }
 
     @Override

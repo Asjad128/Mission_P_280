@@ -33,6 +33,7 @@ public final class UsbReceiver {
     private static final int PKT_H264 = 2;     // one Annex-B access unit
     private static final int PKT_JPEG = 3;     // one JPEG image
     private static final int PKT_PING = 4;     // seq:u32, answered with TOUCH_PONG (link latency probe)
+    private static final int PKT_CONTROL = 5;  // code:u8 value:u8 - settings decided on the PC
     private static final int FLAG_KEYFRAME = 1;
 
     // Tablet -> PC: 16 bytes, big-endian.
@@ -66,6 +67,7 @@ public final class UsbReceiver {
         void onFrame(Bitmap frame);                       // JPEG path
         void onVideoConfig(int width, int height, byte[] sps, byte[] pps);
         void onVideoPacket(byte[] accessUnit, boolean keyframe);
+        void onControl(int code, int value);              // code 1: touch input on (1) / off (0)
         void onError(String message, Exception exception);
         void onConnectionState(int state);
     }
@@ -301,6 +303,12 @@ public final class UsbReceiver {
                 case PKT_H264:
                     receivedFrames.incrementAndGet();
                     listener.onVideoPacket(payload, (flags & FLAG_KEYFRAME) != 0);
+                    break;
+
+                case PKT_CONTROL:
+                    if (payload.length >= 2) {
+                        listener.onControl(payload[0] & 0xff, payload[1] & 0xff);
+                    }
                     break;
 
                 case PKT_PING:
