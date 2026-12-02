@@ -1,0 +1,89 @@
+name: Release
+
+# Push a tag like v1.0.0 to build the APK and the Windows package and publish both.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Decode signing key (if provided)
+        if: ${{ env.KEYSTORE_B64 != '' }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - name: Build APK
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "${GITHUB_REF_TYPE}" = "tag" ] || VERSION="0.0.0-dev"
+          chmod +x gradlew
+          ./gradlew assembleRelease -PversionCode=${{ github.run_number }} -PversionName="$VERSION"
+          mkdir -p out
+          cp "$(find app/build/outputs/apk/release -name '*.apk' | head -n1)" out/P280Display.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/P280Display.apk
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: windows/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Build executables
+        run: pyinstaller P280Display.spec --noconfirm
+      - name: Bundle adb
+        run: |
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile pt.zip
+          Expand-Archive pt.zip -DestinationPath dist/P280Display
+      - name: Smoke test (imports only)
+        continue-on-error: true
+        run: dist/P280Display/sender.exe --help
+      - name: Zip
+        run: Compress-Archive -Path dist/P280Display -DestinationPath P280Display-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: windows/P280Display-windows.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [apk, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/P280Display.apk
+            dist/P280Display-windows.zip
+          generate_release_notes: true
