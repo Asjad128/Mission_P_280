@@ -1,8 +1,10 @@
+
 package com.voidcrew.micromaxdisplay;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.security.SecureRandom;
 import java.util.Calendar;
 
 public final class AppSettings {
@@ -29,10 +31,10 @@ public final class AppSettings {
     public static final int THEME_COUNT = 4;
 
     public static final int[] NIGHT_COLORS = {
-            0xFFFF8C1A,   // amber
-            0xFFFFC266,   // warm white
-            0xFFFF2A1A,   // red
-            0xFFFF7FA8    // pink
+            0xFFFF8C1A,
+            0xFFFFC266,
+            0xFFFF2A1A,
+            0xFFFF7FA8
     };
 
     public static final String[] NIGHT_COLOR_NAMES = {
@@ -40,6 +42,8 @@ public final class AppSettings {
     };
 
     private static final float MAX_TINT = 0.75f;
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     private static AppSettings instance;
 
@@ -73,15 +77,19 @@ public final class AppSettings {
 
     // Night light
     public int nightMode;
-    public int nightStrength;   // 0..100
-    public int nightDim;        // 0..80
+    public int nightStrength;
+    public int nightDim;
     public int nightColor;
-    public int schedStart;      // minutes after midnight
+    public int schedStart;
     public int schedEnd;
     public int rampMinutes;
 
     // Startup
     public boolean autoLaunch;
+
+    // Wi-Fi network access
+    public boolean wifiEnabled;
+    public String wifiPin;
 
     private AppSettings(Context context) {
         prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -104,6 +112,24 @@ public final class AppSettings {
         rampMinutes = prefs.getInt("rampMinutes", 30);
 
         autoLaunch = prefs.getBoolean("autoLaunch", true);
+
+        // Wi-Fi settings
+        wifiEnabled = prefs.getBoolean("wifiEnabled", false);
+        wifiPin = prefs.getString("wifiPin", "");
+    }
+
+    /**
+     * Generates and persists a six-digit PIN if one does not exist.
+     */
+    public synchronized void ensurePin() {
+        if (wifiPin == null || !wifiPin.matches("\\d{6}")) {
+            int pin = 100000 + SECURE_RANDOM.nextInt(900000);
+            wifiPin = String.valueOf(pin);
+
+            prefs.edit()
+                    .putString("wifiPin", wifiPin)
+                    .apply();
+        }
     }
 
     public void save() {
@@ -123,12 +149,14 @@ public final class AppSettings {
                 .putInt("schedEnd", schedEnd)
                 .putInt("rampMinutes", rampMinutes)
                 .putBoolean("autoLaunch", autoLaunch)
+                .putBoolean("wifiEnabled", wifiEnabled)
+                .putString("wifiPin", wifiPin)
                 .apply();
     }
 
     /**
-     * One ARGB color that combines warm tint and dimming.
-     * 0 means "no filter right now".
+     * One ARGB color combining warm tint and dimming.
+     * 0 means no filter right now.
      */
     public int nightOverlayColor(long nowMillis) {
         float factor;
@@ -149,6 +177,7 @@ public final class AppSettings {
         float d = nightDim / 100f * factor;
 
         float alpha = 1f - (1f - a) * (1f - d);
+
         if (alpha < 0.004f) {
             return 0;
         }
@@ -160,12 +189,15 @@ public final class AppSettings {
         int g = Math.round(((t >> 8) & 0xFF) * k);
         int b = Math.round((t & 0xFF) * k);
 
-        return (Math.round(alpha * 255f) << 24) | (r << 16) | (g << 8) | b;
+        return (Math.round(alpha * 255f) << 24)
+                | (r << 16)
+                | (g << 8)
+                | b;
     }
 
     /**
-     * 0..1. Fades in after the start time and fades out before the end time.
-     * Works for overnight ranges such as 22:00 to 06:00.
+     * 0..1. Fades in after start and fades out before end.
+     * Supports overnight schedules such as 22:00 to 06:00.
      */
     private float scheduleFactor(long nowMillis) {
         if (schedStart == schedEnd) {
@@ -194,9 +226,11 @@ public final class AppSettings {
         float until = length - since;
 
         float f = Math.min(since / ramp, until / ramp);
+
         if (f > 1f) {
             f = 1f;
         }
+
         return f;
     }
 }
