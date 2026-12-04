@@ -9,3 +9,11 @@
 .windows/dist/
 
 .windows/dist/*
+
+driver/*
+
+driver
+
+.driver/
+
+.driver/*
