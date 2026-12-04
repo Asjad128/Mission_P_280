@@ -1,3 +1,11 @@
 .gradle/
 
 .gradle/*
+
+.windows/build/
+
+.windows/build/*
+
+.windows/dist/
+
+.windows/dist/*
