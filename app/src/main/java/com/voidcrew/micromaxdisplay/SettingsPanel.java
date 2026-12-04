@@ -196,6 +196,41 @@ public final class SettingsPanel extends FrameLayout {
         hint("Opens the app when the tablet detects a USB cable (power "
                 + "connected). The app must have been opened once.");
 
+
+        
+        // ---------------------------------------------------------- Wi-Fi connection
+        section("Wi-Fi connection");
+
+        s.ensurePin();
+
+        toggle("Allow connections over Wi-Fi", new BoolBinding() {
+            boolean get() {
+                return s.wifiEnabled;
+            }
+
+            void set(boolean v) {
+                s.wifiEnabled = v;
+            }
+        });
+
+        hint("Allows your PC to connect directly over the local Wi-Fi "
+                + "network without USB debugging or ADB.");
+
+        final TextView wifiPinView = text("", 14, true);
+        wifiPinView.setTextColor(0xFF8AB4FF);
+        add(wifiPinView, 8);
+
+        refreshers.add(new Runnable() {
+            @Override
+            public void run() {
+                wifiPinView.setVisibility(
+                        s.wifiEnabled ? VISIBLE : GONE);
+
+                wifiPinView.setText("Connection PIN: " + s.wifiPin);
+            }
+        });
+
+
         // --------------------------------------------------------------- About
         section("About");
         String version = "1.0";
