@@ -3,11 +3,15 @@ P280 Display - tray launcher
 ============================
 Runs sender.py in the background (no console window) and gives you a tray
 icon to start/stop it, see what it is doing, and change the common settings.
+The sender does NOT start by itself: click the tray icon (or "Start streaming").
 
     pythonw tray.py        no console window
     python tray.py         same, with a console
 
+Packaged build: P280Display.exe (this tray) + sender.exe in the same folder.
+
 Needs:  pip install pystray pillow
+Connection: USB cable (adb, USB debugging) or Wi-Fi (no USB debugging): tray menu > Connection.
 Icon colours:  grey = stopped | yellow = waiting | blue = connected |
                green = streaming | orange = reconnecting | red = error
 """
@@ -22,11 +26,16 @@ import time
 from collections import deque
 
 APP_NAME = "P280 Display"
+
+# Running from source, or from the PyInstaller build (tray exe + sender.exe side by side).
 FROZEN = getattr(sys, "frozen", False)
 HERE = os.path.dirname(sys.executable) if FROZEN else os.path.dirname(os.path.abspath(__file__))
-# Installed copies may live in a read-only folder: keep settings and log in %APPDATA%.
+# An installed copy may sit in a read-only folder: keep settings and log in %APPDATA%.
 DATA = os.path.join(os.environ.get("APPDATA") or HERE, "P280Display") if FROZEN else HERE
-os.makedirs(DATA, exist_ok=True)
+try:
+    os.makedirs(DATA, exist_ok=True)
+except OSError:
+    DATA = HERE
 SENDER = os.path.join(HERE, "sender.exe" if FROZEN else "sender.py")
 CONFIG = os.path.join(DATA, "sender_config.json")
 LOG = os.path.join(DATA, "sender.log")
@@ -73,6 +82,7 @@ RULES = [
                 r"No H\.264 encoder|Could not (read|uniquely)", re.I), ERROR),
 ]
 STATS = re.compile(r"Sent\s+([\d.]+)\s+FPS")
+ADAPT = re.compile(r"Adaptive: step (\d+)/(\d+)")
 
 
 def parse_line(line):
@@ -104,6 +114,7 @@ def sender_python():
 
 
 def sender_command(*args):
+    """Command line that runs the sender: sender.exe when packaged, python sender.py otherwise."""
     if FROZEN:
         return [SENDER, *args]
     return [sender_python(), "-u", SENDER, *args]
@@ -119,10 +130,8 @@ def rotate_log():
 
 class SenderProcess:
 
-    def __init__(self, on_change, sender_path=None, python=None):
+    def __init__(self, on_change):
         self.on_change = on_change
-        self.sender_path = sender_path or SENDER
-        self.python = python or sender_python()
         self.lock = threading.RLock()
         self.proc = None
         self.state = STOPPED
@@ -131,6 +140,7 @@ class SenderProcess:
         self.stopping = False
         self.tail = deque(maxlen=6)
         self.stats_lines = 0
+        self.step = 0                   # adaptive quality step (0 = best)
 
     @property
     def running(self):
@@ -158,6 +168,8 @@ class SenderProcess:
         text = STATE_TEXT[self.state]
         if self.state == STREAMING:
             text += f" - {self.fps:.0f} FPS"
+            if self.step:
+                text += f" (reduced, step {self.step})"
         if self.state == ERROR and self.detail:
             text += f": {self.detail}"
         return text[:90]
@@ -173,6 +185,7 @@ class SenderProcess:
             self.detail = ""
             self.tail.clear()
             self.stats_lines = 0
+            self.step = 0
 
         env = dict(os.environ, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
         flags = 0x08000000 if os.name == "nt" else 0       # CREATE_NO_WINDOW
@@ -253,6 +266,11 @@ class SenderProcess:
                         log.write(line + "\n")
                     log.flush()
 
+                    adapt = ADAPT.search(line)
+                    if adapt:
+                        self.step = int(adapt.group(1))
+                        self.on_change(self.state, self.status_text())
+
                     if fps is not None:
                         if fps >= 1.0:
                             self._set(STREAMING, fps=fps)
@@ -270,7 +288,7 @@ class SenderProcess:
         if requested or code == 0:
             self._set(STOPPED, fps=0.0)
         else:
-            self._set(ERROR, fps=0.0, detail=(last or f"exit code {code}")[:70])
+            self._set(ERROR, fps=0.0, detail=(self.detail or last or f"exit code {code}")[:70])
 
 
 # --------------------------------------------------------------------------
@@ -281,7 +299,9 @@ DEFAULTS = {"fps": 30, "crf": 23, "cursor": True, "cursor_scale": 1.5,
             "natural_scroll": True, "boost": False, "capture_mode": "video",
             "disable_power_throttling": True, "encoder": "auto",
             "input_mode": "touch", "focus_on_tap": True,
-            "touch_enabled": True, "screen": "", "device": None, "output": None}
+            "touch_enabled": True, "screen": "", "device": None, "output": None,
+            "auto_size": False, "adaptive": False,
+            "connection": "usb", "wifi_host": "", "wifi_pin": ""}
 
 QUALITY_PRESETS = [
     ("Light  (24 FPS)", {"fps": 24, "crf": 26}),
@@ -588,6 +608,34 @@ class TrayApp:
         if os.path.exists(LOG):
             open_file(LOG)
 
+    def _ask_wifi(self):
+        """Ask for the tablet's address and PIN (both are shown on the tablet's waiting screen)."""
+        def work():
+            try:
+                import tkinter as tk
+                from tkinter import simpledialog
+            except ImportError:                     # no Tk: edit the settings file instead
+                self._open_settings()
+                return
+            host = pin = None
+            root = tk.Tk()
+            root.withdraw()
+            try:
+                root.attributes("-topmost", True)
+                host = simpledialog.askstring(
+                    APP_NAME, "Tablet address, as shown on the tablet\n(for example 192.168.1.23):",
+                    initialvalue=setting("wifi_host"), parent=root)
+                if host is not None:
+                    pin = simpledialog.askstring(
+                        APP_NAME, "PIN shown on the tablet (6 digits):",
+                        initialvalue=setting("wifi_pin"), parent=root)
+            finally:
+                root.destroy()
+            if host is None or pin is None:
+                return
+            self._apply({"wifi_host": host.strip(), "wifi_pin": pin.strip(), "connection": "wifi"})
+        self._async(work)
+
     def _toggle_autostart(self):
         try:
             set_autostart(not autostart_enabled())
@@ -629,6 +677,16 @@ class TrayApp:
                  lambda icon, item: self._toggle_touch(),
                  checked=lambda item: bool(setting("touch_enabled"))),
             Item("Screen to mirror", Menu(lambda: self._screen_items())),
+            Item("Connection", Menu(
+                Item("USB cable (needs USB debugging)",
+                     lambda icon, item: self._apply({"connection": "usb"}),
+                     checked=lambda item: setting("connection") != "wifi", radio=True),
+                Item("Wi-Fi (no USB debugging)",
+                     lambda icon, item: self._apply({"connection": "wifi"}),
+                     checked=lambda item: setting("connection") == "wifi", radio=True),
+                Menu.SEPARATOR,
+                Item("Wi-Fi address and PIN...", lambda icon, item: self._ask_wifi()),
+            )),
             Menu.SEPARATOR,
             Item("Quality", Menu(*quality_items)),
             Item("Show mouse pointer",
@@ -667,6 +725,12 @@ class TrayApp:
                 Item("High process priority (boost)",
                      lambda icon, item: self._apply({"boost": not setting("boost")}),
                      checked=lambda item: bool(setting("boost"))),
+                Item("Adaptive quality (lower quality when slow)",
+                     lambda icon, item: self._apply({"adaptive": not setting("adaptive")}),
+                     checked=lambda item: bool(setting("adaptive"))),
+                Item("Match the tablet's screen size (needs the new app)",
+                     lambda icon, item: self._apply({"auto_size": not setting("auto_size")}),
+                     checked=lambda item: bool(setting("auto_size"))),
             )),
             Menu.SEPARATOR,
             Item("Start with Windows", lambda icon, item: self._toggle_autostart(),
@@ -683,6 +747,7 @@ class TrayApp:
         self.pystray = pystray
         self.icon = pystray.Icon("p280display", make_icon(STOPPED), APP_NAME,
                                  self.build_menu())
+        # The sender is NOT started here: it starts when you click the tray icon.
         self._refresh_screens()
         self.icon.run()
 

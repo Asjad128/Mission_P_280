@@ -7,6 +7,8 @@ Touch in : tablet sends 16-byte TCH1 packets on the same socket -> gestures -> S
 
 import argparse
 import ctypes
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -55,12 +57,20 @@ enable_dpi_awareness()
 # CONFIGURATION
 # --------------------------------------------------
 
-ADB = "adb"
+ADB = r"f:\platform-tools\adb.exe"                             # full path to adb.exe, or "adb" = look next to this program, then on PATH
 ADB_SERIAL = ""                         # empty = the first USB tablet adb finds; or the serial from `adb devices`
 ADB_POLL_SECONDS = 1.5                  # how often to look for the tablet while waiting
 ADB_RECONNECT_AFTER = 3.0               # tablet "offline" this long -> ask adb to reconnect it
 ADB_RESTART_AFTER = 10.0                # still offline -> restart the adb server
 PORT = 27183
+
+# How the PC reaches the tablet:
+#   "usb":  through adb and the USB cable (USB debugging must be on in the tablet)
+#   "wifi": straight over the network to WIFI_HOST. No adb, no USB debugging. In the app, switch on
+#           "Allow connections over Wi-Fi": the waiting screen then shows the tablet's address and PIN.
+CONNECTION = "usb"
+WIFI_HOST = ""                          # the tablet's IP address, e.g. 192.168.1.23
+WIFI_PIN = ""                           # the 6-digit PIN shown on the tablet
 
 # None = auto-detect the P280 virtual monitor by resolution. Override with --device / --output.
 DEVICE_IDX = None
@@ -69,6 +79,8 @@ OUTPUT_IDX = None
 # Frame sent to the tablet (always landscape, matches the tablet screen).
 WIDTH = 800
 HEIGHT = 480
+AUTO_SIZE = False           # True: use the screen size the tablet reports (needs the newer APK;
+                            # capped at 1280 wide). False: use WIDTH x HEIGHT above.
 
 # "auto": rotate ccw only when the captured frame is portrait. Also: "ccw", "cw", "none".
 ROTATION = "auto"
@@ -132,6 +144,13 @@ KEEP_AWAKE = True               # stop Windows sleeping while streaming
 CAPTURE_STALL_SECONDS = 5       # restart DXcam if no frame arrives for this long
 RX_TIMEOUT_SECONDS = 8.0        # drop the link if the tablet is silent this long
 
+# Adaptive quality: when latency or dropped frames pile up, step the frame rate and
+# quality down; when things are calm again, step back up (slowly).
+ADAPTIVE = False
+ADAPTIVE_LATENCY_MS = 120       # "too slow" above this (raised automatically if this PC / tablet
+                                # is slower than that even when everything is calm)
+BITRATE_SCALE = 1.0             # internal: the adaptive controller scales the bitrate caps with it
+
 DEBUG_TOUCH = False
 
 
@@ -144,6 +163,7 @@ TOUCH_PACKET = struct.Struct("!4sBBHff")
 
 TOUCH_HELLO, TOUCH_DOWN, TOUCH_MOVE, TOUCH_UP, TOUCH_CANCEL, TOUCH_KEYFRAME, TOUCH_PING, TOUCH_PONG, \
     TOUCH_STATS = range(9)      # STATS: x = decoder latency ms, y = decode FPS, pointer = dropped
+                                # HELLO: x, y = the tablet's screen size in pixels (0 from an old app)
 TOUCH_NAMES = {0: "HELLO", 1: "DOWN", 2: "MOVE", 3: "UP", 4: "CANCEL", 5: "KEYFRAME", 6: "PING", 7: "PONG", 8: "STATS"}
 
 # PC -> tablet video packets:  length:u32 | type:u8 | flags:u8 | reserved:u16 | payload
@@ -156,6 +176,7 @@ PKT_CONFIG, PKT_H264, PKT_JPEG, PKT_PING, PKT_CONTROL = 1, 2, 3, 4, 5
 # CONTROL payload: code:u8 value:u8.  code 1 = touch input enabled (value 1/0): the tablet shows "view only"
 CONTROL_TOUCH = 1
 FLAG_KEYFRAME = 1
+PKT_AUTH = 6               # Wi-Fi mode: HMAC-SHA256(PIN, challenge), the answer to the tablet's challenge
 
 
 # --------------------------------------------------
@@ -322,20 +343,28 @@ class FramePreparer:
 
 
 # --------------------------------------------------
-# CONFIG FILE (sender_config.json next to this script)
+# CONFIG FILE (sender_config.json)
 # --------------------------------------------------
 # Order of precedence: built-in defaults < config file < command line.
-# Create one with:  python sender.py --fps 30 --crf 22 --write-config
+# Normally the tray writes this file. Create one by hand with:
+#     python sender.py --fps 30 --crf 22 --write-config
+# Location: next to this script; for the packaged program: %APPDATA%\P280Display
 # CONFIG-FILE-BEGIN
 
 CONFIG_FIELDS = {
     "adb": ("ADB", str),
+    "connection": ("CONNECTION", str),
+    "wifi_host": ("WIFI_HOST", str),
+    "wifi_pin": ("WIFI_PIN", str),
     "serial": ("ADB_SERIAL", str),
     "port": ("PORT", int),
     "device": ("DEVICE_IDX", int),
     "output": ("OUTPUT_IDX", int),
     "width": ("WIDTH", int),
     "height": ("HEIGHT", int),
+    "auto_size": ("AUTO_SIZE", bool),
+    "adaptive": ("ADAPTIVE", bool),
+    "adaptive_latency_ms": ("ADAPTIVE_LATENCY_MS", int),
     "rotation": ("ROTATION", str),
     "fit_mode": ("FIT_MODE", str),
     "fps": ("FPS", int),
@@ -371,7 +400,8 @@ CONFIG_FIELDS = {
 
 def default_config_path():
     if getattr(sys, "frozen", False):
-        base = os.path.join(os.environ.get("APPDATA") or os.path.dirname(sys.executable), "P280Display")
+        base = os.path.join(os.environ.get("APPDATA") or os.path.dirname(sys.executable),
+                            "P280Display")
         return os.path.join(base, "sender_config.json")
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "sender_config.json")
 
@@ -1511,6 +1541,9 @@ condition = threading.Condition()
 stats_lock = threading.Lock()
 force_keyframe = threading.Event()
 control_event = threading.Event()   # something the tablet should be told (touch on/off)
+hello_event = threading.Event()     # the tablet's HELLO packet has arrived
+fatal_exit = threading.Event()      # a problem that restarting cannot fix: the program exits with code 1
+tablet_info = {"size": None}        # screen size reported in HELLO, None from an old app
 
 latest_frame = None         # newest capture, already fitted/rotated to WIDTH x HEIGHT
 latest_frame_time = 0.0     # perf_counter() when it was captured
@@ -1529,6 +1562,7 @@ stats = {
 mouse_controller = None
 gesture_handler = None
 cursor_overlay = None
+adaptive = None             # AdaptiveQuality, when switched on
 
 
 # --------------------------------------------------
@@ -1709,6 +1743,8 @@ def disable_high_resolution_timer():
 # --------------------------------------------------
 
 def resolve_adb():
+    """The adb to run: the configured path, then one bundled next to this program
+    (platform-tools folder or adb.exe), then whatever is on PATH."""
     here = os.path.dirname(sys.executable if getattr(sys, "frozen", False)
                            else os.path.abspath(__file__))
     for candidate in (ADB, os.path.join(here, "platform-tools", "adb.exe"),
@@ -1871,18 +1907,84 @@ def wait_for_tablet(quiet=False):
     return False
 
 
+def wait_for_link(quiet=False):
+    """USB: wait for the tablet in adb and rebuild the port forward. Wi-Fi: nothing to prepare."""
+    if CONNECTION == "wifi":
+        return not stop_event.is_set()
+    return wait_for_tablet(quiet)
+
+
+def recv_blocking(sock, size, timeout):
+    """Read exactly `size` bytes within `timeout` seconds. Raises OSError if the tablet is silent
+    or closes the connection."""
+    sock.settimeout(timeout)
+    data = bytearray()
+    while len(data) < size:
+        chunk = sock.recv(size - len(data))
+        if not chunk:
+            raise ConnectionError("the tablet closed the connection")
+        data.extend(chunk)
+    return bytes(data)
+
+
+def authenticate_wifi(sock):
+    """Answer the tablet's PIN challenge (the PIN itself is never sent).
+    Returns None when accepted, otherwise "closed" | "old" | "pin" | "locked"."""
+    try:
+        magic = recv_blocking(sock, 4, 4.0)
+        if magic == b"LOCK":            # too many wrong PINs: the tablet refuses for a while
+            return "locked"
+        if magic != b"AUTH":
+            return "old"                # an app without Wi-Fi support starts with its own packet
+        nonce = recv_blocking(sock, 16, 4.0)
+    except OSError:
+        return "closed"
+    proof = hmac.new(WIFI_PIN.strip().encode("utf-8"), nonce, hashlib.sha256).digest()
+    try:
+        send_packet(sock, PKT_AUTH, proof)
+        reply = recv_blocking(sock, 5, 5.0)
+    except OSError:
+        return "closed"
+    if reply[:4] != b"AUTH":
+        return "old"
+    return {0: None, 2: "locked"}.get(reply[4], "pin")
+
+
+WIFI_PROBLEMS = {
+    "pin": "Stream error: wrong PIN. Enter the PIN that the tablet shows (tray: Connection > Wi-Fi address and PIN).",
+    "locked": "Stream error: the tablet refuses connections for a minute after too many wrong PINs. Try again later.",
+    "old": "Stream error: the app on the tablet is too old for Wi-Fi mode. Install the newer app.",
+}
+
+
 def connect_receiver():
+    wifi = CONNECTION == "wifi"
+    host = WIFI_HOST.strip() if wifi else "127.0.0.1"
     while not stop_event.is_set():
         try:
-            sock = socket.create_connection(("127.0.0.1", PORT), timeout=5)
+            sock = socket.create_connection((host, PORT), timeout=5)
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, SEND_BUFFER)
             sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            if wifi:
+                problem = authenticate_wifi(sock)
+                if problem == "closed":
+                    sock.close()
+                    print(f"Waiting for Android receiver at {host}: the tablet closed the connection "
+                          f"(is 'Allow connections over Wi-Fi' switched on in the app?)")
+                    stop_event.wait(3.0)
+                    continue
+                if problem:
+                    sock.close()
+                    print(WIFI_PROBLEMS[problem])
+                    fatal_exit.set()
+                    stop_event.set()
+                    return None
             sock.settimeout(2)
             print("Android receiver connected.")
             return sock
         except OSError as error:
-            print("Waiting for Android receiver:", error)
-            wait_for_tablet(quiet=True)         # cable replugged? forward lost?
+            print("Waiting for Android receiver" + (f" at {host}:" if wifi else ":"), error)
+            wait_for_link(quiet=True)           # USB: cable replugged? forward lost?
             stop_event.wait(1.5)
     return None
 
@@ -2163,6 +2265,7 @@ class H264Encoder:
             # slices that are encoded in parallel, so latency drops too.
             ctx.thread_count = max(1, threads)
             self.yuv = np.empty((height * 3 // 2, width), np.uint8)
+            maxrate = max(500, int(H264_MAX_KBPS * BITRATE_SCALE))
             ctx.options = {
                 "preset": "ultrafast",
                 "tune": "zerolatency",
@@ -2171,12 +2274,12 @@ class H264Encoder:
                 "forced-idr": "1",
                 "x264-params": (
                     f"keyint={ctx.gop_size}:min-keyint={ctx.gop_size}:scenecut=0:"
-                    f"repeat-headers=1:vbv-maxrate={H264_MAX_KBPS}:"
-                    f"vbv-bufsize={H264_MAX_KBPS // fps * 2}"
+                    f"repeat-headers=1:vbv-maxrate={maxrate}:"
+                    f"vbv-bufsize={maxrate // fps * 2}"
                 ),
             }
         else:
-            ctx.bit_rate = min(H264_MAX_KBPS, 8000) * 1000
+            ctx.bit_rate = int(min(H264_MAX_KBPS, 8000) * BITRATE_SCALE) * 1000
             options = {} if minimal else dict(HW_OPTIONS.get(name, {}))
             if baseline:
                 options["profile"] = HW_PROFILE.get(name, "baseline")
@@ -2413,6 +2516,213 @@ def benchmark_encoders():
 
 
 # --------------------------------------------------
+# ADAPTIVE QUALITY
+# --------------------------------------------------
+# Watches what the tablet and this PC report once a second and moves along a ladder of
+# steps (frame rate, quality, bitrate cap):
+#   - congested (latency high, frames dropped, encoder or link too slow) for 3 seconds
+#     in a row -> one step down
+#   - calm for 15 seconds in a row -> one step up. If that step up has to be undone
+#     within a minute, the next wait is doubled (no ping-pong).
+# "Latency" is the same estimate the stats line shows. The first seconds after connecting
+# measure what is normal for THIS PC and tablet, and the limits are raised if needed.
+# A quality change re-creates the encoder (the tablet restarts its decoder: a short blink).
+# A frame-rate change only skips frames and is invisible.
+# ADAPTIVE-BEGIN
+
+class AdaptiveQuality:
+
+    TICK_SECONDS = 1.0
+    WARMUP_TICKS = 8
+    DOWN_AFTER = 3
+    UP_AFTER = 15
+    MIN_DOWN_GAP = 4.0
+    MIN_UP_GAP = 20.0
+    MAX_CRF = 38
+
+    def __init__(self, base_fps, base_crf, latency_ms):
+        self.base_fps = max(1, int(base_fps))
+        self.base_crf = int(base_crf)
+        self.configured_high = float(latency_ms)
+        self.ladder = self._build_ladder()
+        self.lock = threading.Lock()
+        self.encoder_dirty = threading.Event()
+        self.reset()
+
+    def _build_ladder(self):
+        f, c = self.base_fps, self.base_crf
+        steps = [(f, c, 1.0),
+                 (f, c + 3, 0.75),
+                 (min(f, 24), c + 3, 0.75),
+                 (min(f, 24), c + 6, 0.55),
+                 (min(f, 15), c + 8, 0.40)]
+        ladder = []
+        for fps, crf, scale in steps:
+            step = (fps, min(self.MAX_CRF, crf), scale)
+            if not ladder or step != ladder[-1]:
+                ladder.append(step)
+        return ladder
+
+    @staticmethod
+    def _empty():
+        return {"frames": 0, "pipe": 0.0, "encode": 0.0, "send": 0.0}
+
+    def reset(self):
+        """A new connection starts from the best step and measures the baseline again.
+        The caller creates the encoder right afterwards, so nothing is marked dirty."""
+        global H264_CRF, BITRATE_SCALE
+        with self.lock:
+            self.acc = self._empty()
+        self.level = 0
+        self.credit = 1.0
+        self.warmup = []
+        self.high = self.configured_high
+        self.low = self.configured_high * 0.5
+        self.congested_ticks = 0
+        self.healthy_ticks = 0
+        self.up_wait = self.UP_AFTER
+        self.last_change = time.monotonic()
+        self.last_up = None
+        self.last_stats_time = 0.0
+        self.recent_drops = 0
+        _fps, H264_CRF, BITRATE_SCALE = self.ladder[0]
+        self.encoder_dirty.clear()
+
+    @property
+    def send_fps(self):
+        return self.ladder[self.level][0]
+
+    def consume_dirty(self):
+        if self.encoder_dirty.is_set():
+            self.encoder_dirty.clear()
+            return True
+        return False
+
+    # ---- called from the stream thread ----
+
+    def admit(self, gap):
+        """Frame-rate step: True if this captured frame should be encoded and sent.
+        gap = seconds since the last frame that was sent. After a pause the first frame always
+        goes out at once, so a lower frame rate never adds delay to a single change."""
+        fps = self.send_fps
+        if fps >= self.base_fps:
+            return True
+        if gap > 2.5 / fps:
+            self.credit = 1.0
+        self.credit = min(2.0, self.credit + fps / self.base_fps)
+        if self.credit >= 1.0:
+            self.credit -= 1.0
+            return True
+        return False
+
+    def record(self, pipe_ms, encode_ms, send_ms):
+        with self.lock:
+            acc = self.acc
+            acc["frames"] += 1
+            acc["pipe"] += pipe_ms
+            acc["encode"] += encode_ms
+            acc["send"] += send_ms
+
+    # ---- called from the controller thread, once per TICK_SECONDS ----
+
+    def tick(self):
+        with self.lock:
+            acc, self.acc = self.acc, self._empty()
+        frames = acc["frames"]
+        if frames < 3:
+            return                                  # idle screen: nothing to judge
+        now = time.monotonic()
+        interval = 1000.0 / self.send_fps           # milliseconds per frame at this step
+        pipe = acc["pipe"] / frames
+        encode = acc["encode"] / frames
+        send = acc["send"] / frames
+
+        fresh = now - tablet_stats["time"] < 6.0
+        decoder = tablet_stats["latency_ms"] if fresh else 0.0
+        estimate = pipe + last_rtt_ms / 2.0 + decoder
+        if fresh and tablet_stats["time"] != self.last_stats_time:
+            self.last_stats_time = tablet_stats["time"]
+            self.recent_drops = tablet_stats["dropped"]     # per report interval, held until the next
+        elif not fresh:
+            self.recent_drops = 0
+        drops = self.recent_drops
+
+        busy = encode > 0.85 * interval or send > 0.6 * interval or drops >= 5
+        slow = False
+        if self.warmup is not None:
+            if not busy:
+                self.warmup.append(estimate)
+            if len(self.warmup) >= self.WARMUP_TICKS:
+                base = sorted(self.warmup)[len(self.warmup) // 2]
+                self.high = max(self.configured_high, base * 1.8 + 25.0)
+                self.low = min(self.high * 0.8, max(self.configured_high * 0.5, base * 1.25 + 10.0))
+                self.warmup = None
+                print(f"Adaptive: normal delay here is {base:.0f} ms "
+                      f"(slow above {self.high:.0f} ms, calm below {self.low:.0f} ms)")
+        else:
+            slow = estimate > self.high
+
+        congested = slow or busy
+        healthy = (self.warmup is None and not busy and estimate < self.low
+                   and encode < 0.5 * interval and send < 0.3 * interval and drops == 0)
+
+        if congested:
+            self.congested_ticks += 1
+            self.healthy_ticks = 0
+        elif healthy:
+            self.healthy_ticks += 1
+            self.congested_ticks = 0
+        else:
+            self.congested_ticks = 0
+            self.healthy_ticks = 0
+
+        top = len(self.ladder) - 1
+        if (congested and self.congested_ticks >= self.DOWN_AFTER and self.level < top
+                and now - self.last_change >= self.MIN_DOWN_GAP):
+            if self.last_up is not None and now - self.last_up < 60.0:
+                self.up_wait = min(120, self.up_wait * 2)       # that step up did not hold
+            if drops >= 5:
+                reason = f"{drops} frames dropped"
+            elif slow:
+                reason = f"delay {estimate:.0f} ms"
+            elif encode > 0.85 * interval:
+                reason = "the PC cannot encode fast enough"
+            else:
+                reason = "the link is too slow"
+            self._set_level(self.level + 1, reason, now)
+        elif (self.healthy_ticks >= self.up_wait and self.level > 0
+                and now - self.last_change >= self.MIN_UP_GAP):
+            self.last_up = now
+            self._set_level(self.level - 1, "calm again", now)
+        elif now - self.last_change > 300.0:
+            self.up_wait = self.UP_AFTER                        # stable for a long time
+
+    def _set_level(self, level, reason, now):
+        global H264_CRF, BITRATE_SCALE
+        _fps, old_crf, old_scale = self.ladder[self.level]
+        self.level = level
+        fps, crf, scale = self.ladder[level]
+        H264_CRF, BITRATE_SCALE = crf, scale
+        if (crf, scale) != (old_crf, old_scale):
+            self.encoder_dirty.set()
+        self.last_change = now
+        self.congested_ticks = 0
+        self.healthy_ticks = 0
+        print(f"Adaptive: step {level}/{len(self.ladder) - 1} - {fps} FPS, "
+              f"quality {crf} ({reason})")
+
+# ADAPTIVE-END
+
+
+def adaptive_worker(controller):
+    while not stop_event.wait(controller.TICK_SECONDS):
+        try:
+            controller.tick()
+        except Exception as error:
+            print("Adaptive quality problem (ignored):", error)
+
+
+# --------------------------------------------------
 # TOUCH RECEIVER
 # --------------------------------------------------
 
@@ -2459,6 +2769,9 @@ def touch_reader_worker(sock):
                 break
 
             if action == TOUCH_HELLO:
+                if x >= 64 and y >= 64:             # the newer app reports its screen size
+                    tablet_info["size"] = (int(x), int(y))
+                hello_event.set()
                 print("Touch channel ready: Android handshake received.")
                 continue
 
@@ -2517,6 +2830,22 @@ def send_packet(sock, packet_type, data, flags=0):
     sock.sendall(VIDEO_HEADER.pack(len(data), packet_type, flags, 0) + data)
 
 
+def apply_tablet_size():
+    """AUTO_SIZE: use the screen size the tablet reported in its HELLO packet.
+    Capped at 1280 wide (CPU cost), and kept even because H.264 needs even sizes.
+    An old app reports nothing: then the configured WIDTH x HEIGHT stays."""
+    global WIDTH, HEIGHT
+    size = tablet_info["size"]
+    if not size:
+        return
+    scale = min(1.0, 1280.0 / size[0])
+    width = max(64, int(size[0] * scale) // 2 * 2)
+    height = max(64, int(size[1] * scale) // 2 * 2)
+    if (width, height) != (WIDTH, HEIGHT):
+        print(f"Using the tablet's screen size: {width}x{height}")
+        WIDTH, HEIGHT = width, height
+
+
 def stream_worker():
     raise_thread_priority()
     sock = None
@@ -2534,8 +2863,14 @@ def stream_worker():
             sock = connect_receiver()
             if sock is None:
                 break
+            hello_event.clear()                 # BEFORE the reader thread starts
+            tablet_info["size"] = None
             threading.Thread(target=touch_reader_worker, args=(sock,),
                              daemon=True, name="TouchReader").start()
+            if AUTO_SIZE and hello_event.wait(1.5):
+                apply_tablet_size()
+            if adaptive is not None:
+                adaptive.reset()                # start from the best step on a new connection
             if CODEC == "h264":
                 encoder = create_encoder()      # fresh encoder = SPS/PPS + IDR first
             config_sent = False
@@ -2544,6 +2879,14 @@ def stream_worker():
                 last_generation = frame_generation
             ping_times.clear()
             control_event.set()                 # tell the new connection the touch state
+
+        if adaptive is not None and CODEC == "h264" and adaptive.consume_dirty():
+            try:
+                encoder = create_encoder()      # new quality step: new SPS/PPS, decoder restarts
+                config_sent = False
+                force_keyframe.set()
+            except Exception as error:
+                print("Adaptive: could not change the quality (keeping the current one):", error)
 
         with condition:
             while frame_generation == last_generation and not stop_event.is_set():
@@ -2559,6 +2902,10 @@ def stream_worker():
 
         now = time.perf_counter()
         if now - last_encode_time < min_interval:
+            with stats_lock:
+                stats["skipped"] += 1
+            continue
+        if adaptive is not None and not adaptive.admit(now - last_encode_time):
             with stats_lock:
                 stats["skipped"] += 1
             continue
@@ -2623,6 +2970,9 @@ def stream_worker():
                 ping_times[ping_seq] = time.perf_counter()
                 send_packet(sock, PKT_PING, struct.pack(">I", ping_seq))
 
+            if adaptive is not None:
+                adaptive.record((sent_at - frame_time) * 1000, encode_ms, send_ms)
+
             with stats_lock:
                 stats["pipe_ms"] += (sent_at - frame_time) * 1000
                 stats["encoded"] += 1
@@ -2641,10 +2991,11 @@ def stream_worker():
             sock.close()
             sock = None
             stop_event.wait(1.0)
-            wait_for_tablet(quiet=True)
+            wait_for_link(quiet=True)
 
         except RuntimeError as error:
             print("Stream error:", error)
+            fatal_exit.set()
             stop_event.set()
 
     if sock is not None:
@@ -2696,7 +3047,8 @@ def report_stats():
               f"RTT {last_rtt_ms:.0f} ms | " + tablet +
               f"{v['bytes'] * 8 / elapsed / 1e6:.2f} Mbit/s | "
               f"CPU {cpu:.0f}% | RAM {process_memory_mb():.0f} MB | "
-              f"Skipped {v['skipped']}")
+              f"Skipped {v['skipped']}" +
+              (f" | Step {adaptive.level}/{len(adaptive.ladder) - 1}" if adaptive is not None else ""))
 
 
 # --------------------------------------------------
@@ -2886,6 +3238,14 @@ def parse_args():
                         help="video = DXcam thread (default), grab = paced loop, lowest CPU")
     parser.add_argument("--cursor", choices=["on", "off"], help="draw the mouse pointer (default on)")
     parser.add_argument("--cursor-scale", type=float, help="pointer size multiplier (default 1.5)")
+    parser.add_argument("--auto-size", choices=["on", "off"],
+                        help="on = use the tablet's own screen size (needs the newer app)")
+    parser.add_argument("--adaptive", choices=["on", "off"],
+                        help="on = lower quality / frame rate when latency rises, restore when calm (H.264)")
+    parser.add_argument("--connection", choices=["usb", "wifi"],
+                        help="usb = adb + cable (default), wifi = over the network, no USB debugging")
+    parser.add_argument("--wifi-host", help="the tablet's IP address (Wi-Fi mode)")
+    parser.add_argument("--wifi-pin", help="the PIN shown on the tablet (Wi-Fi mode)")
     parser.add_argument("--adb", help="path to adb.exe")
     parser.add_argument("--serial", help="adb serial of the tablet (see `adb devices`), if several are attached")
     parser.add_argument("--control-stdin", action="store_true",
@@ -2984,7 +3344,8 @@ def main():
     global ROTATION, JPEG_QUALITY, DEVICE_IDX, OUTPUT_IDX, ADB, DEBUG_TOUCH
     global CODEC, ENCODER, FPS, H264_CRF, CURSOR_OVERLAY, CURSOR_SCALE, cursor_overlay
     global BOOST, CAPTURE_MODE, DISABLE_POWER_THROTTLING, ENCODER_THREADS, INPUT_MODE, ADB_SERIAL
-    global TOUCH_ENABLED
+    global TOUCH_ENABLED, AUTO_SIZE, ADAPTIVE, adaptive
+    global CONNECTION, WIFI_HOST, WIFI_PIN
     global mouse_controller, gesture_handler
 
     args = parse_args()
@@ -3040,6 +3401,16 @@ def main():
         CURSOR_OVERLAY = args.cursor == "on"
     if args.cursor_scale:
         CURSOR_SCALE = args.cursor_scale
+    if args.auto_size:
+        AUTO_SIZE = args.auto_size == "on"
+    if args.adaptive:
+        ADAPTIVE = args.adaptive == "on"
+    if args.connection:
+        CONNECTION = args.connection
+    if args.wifi_host:
+        WIFI_HOST = args.wifi_host
+    if args.wifi_pin:
+        WIFI_PIN = args.wifi_pin
     if args.adb:
         ADB = args.adb
     if args.serial:
@@ -3053,6 +3424,7 @@ def main():
 
     if args.write_config:
         target = args.config or default_config_path()
+        os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8") as handle:
             json.dump(dump_config(), handle, indent=2)
         print("Config written:", target)
@@ -3077,6 +3449,8 @@ def main():
             raise RuntimeError(f"Invalid CAPTURE_MODE '{CAPTURE_MODE}'.")
         if CODEC not in ("h264", "jpeg"):
             raise RuntimeError(f"Invalid CODEC '{CODEC}'.")
+        if CONNECTION not in ("usb", "wifi"):
+            raise RuntimeError(f"Invalid CONNECTION '{CONNECTION}'.")
         if not 1 <= FPS <= 120:
             raise RuntimeError("FPS must be between 1 and 120.")
         if not 1 <= JPEG_QUALITY <= 100:
@@ -3085,7 +3459,13 @@ def main():
         timer_enabled = enable_high_resolution_timer()
         apply_power_settings()
         cv2.setNumThreads(1)
-        if not wait_for_tablet():
+        if CONNECTION == "wifi":
+            if not WIFI_HOST.strip():
+                raise RuntimeError("Wi-Fi mode needs the tablet's address (wifi_host in the settings).")
+            if not WIFI_PIN.strip():
+                raise RuntimeError("Wi-Fi mode needs the PIN shown on the tablet (wifi_pin in the settings).")
+            print(f"Connection: Wi-Fi to {WIFI_HOST.strip()} (no USB debugging needed)")
+        elif not wait_for_tablet():
             return
 
         device, output, resolution = resolve_output_selection()
@@ -3118,6 +3498,14 @@ def main():
         print("Touch input: enabled | Cursor overlay:",
               f"on (x{CURSOR_SCALE})" if cursor_overlay is not None else "off")
 
+        if ADAPTIVE:
+            if CODEC == "h264":
+                adaptive = AdaptiveQuality(FPS, H264_CRF, ADAPTIVE_LATENCY_MS)
+                print(f"Adaptive quality: on ({len(adaptive.ladder)} steps from {FPS} FPS / quality {H264_CRF}, "
+                      f"slow above {ADAPTIVE_LATENCY_MS} ms)")
+            else:
+                print("Adaptive quality: works with H.264 only, so it is off")
+
         capture_target = capture_worker if CAPTURE_MODE == "video" else grab_capture_worker
         threads = [
             threading.Thread(target=capture_target, args=(camera,), daemon=True, name="CaptureWorker"),
@@ -3127,6 +3515,9 @@ def main():
         if CAPTURE_MODE == "video":     # grab mode has no DXcam thread that could stall
             threads.append(threading.Thread(target=capture_watchdog, args=(camera,),
                                             daemon=True, name="CaptureWatchdog"))
+        if adaptive is not None:
+            threads.append(threading.Thread(target=adaptive_worker, args=(adaptive,),
+                                            daemon=True, name="AdaptiveWorker"))
         for thread in threads:
             thread.start()
 
@@ -3166,6 +3557,8 @@ def main():
             disable_high_resolution_timer()
 
         print("Sender stopped.")
+
+    return 1 if fatal_exit.is_set() else None
 
 
 if __name__ == "__main__":

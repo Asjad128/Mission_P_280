@@ -8,7 +8,9 @@ import java.io.BufferedInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.InetAddress;
+import java.security.GeneralSecurityException;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
@@ -20,6 +22,9 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 
 public final class UsbReceiver {
 
@@ -56,10 +61,10 @@ public final class UsbReceiver {
 
     private static final int TOUCH_PACKET_SIZE = 16;
 
-    // USB mode reaches us through `adb forward`, which arrives on the loopback interface.
-    // Listening on loopback only keeps other devices on the Wi-Fi from connecting and
-    // sending touch input. Set to false only if you stream over Wi-Fi.
-    private static final boolean LOOPBACK_ONLY = true;
+    private static final int PKT_AUTH = 6;            // Wi-Fi mode: HMAC-SHA256(PIN, challenge)
+    private static final int AUTH_TIMEOUT_MS = 4000;
+    private static final int MAX_PIN_FAILURES = 5;
+    private static final long LOCKOUT_MS = 60000;
 
     public static final int STATE_STARTING = 0;
     public static final int STATE_WAITING = 1;
@@ -92,6 +97,11 @@ public final class UsbReceiver {
     private volatile Socket touchSocket;
     private volatile int displayWidth;
     private volatile int displayHeight;
+    private volatile boolean networkEnabled;
+    private volatile String networkPin = "";
+    private int pinFailures;
+    private long lockedUntil;
+    private final SecureRandom random = new SecureRandom();
 
     private final BlockingQueue<byte[]> touchQueue =
             new ArrayBlockingQueue<byte[]>(128);
@@ -220,9 +230,7 @@ public final class UsbReceiver {
 
     private void runServer() {
         try {
-            serverSocket = LOOPBACK_ONLY
-                    ? new ServerSocket(PORT, 1, InetAddress.getByName("127.0.0.1"))
-                    : new ServerSocket(PORT);
+            serverSocket = new ServerSocket(PORT);
             listener.onStatus("Listening on port " + PORT);
 
             while (running) {
@@ -235,6 +243,12 @@ public final class UsbReceiver {
                     clientSocket = serverSocket.accept();
                     clientSocket.setTcpNoDelay(true);
                     clientSocket.setSoTimeout(RX_TIMEOUT_MS);
+
+                    // adb forward arrives from this tablet itself; anything else (Wi-Fi) needs the PIN.
+                    if (!clientSocket.getInetAddress().isLoopbackAddress()
+                            && !authenticate(clientSocket)) {
+                        continue;                    // the finally block closes the socket
+                    }
 
                     wasConnected = true;
                     listener.onConnectionState(STATE_CONNECTED);
@@ -280,6 +294,98 @@ public final class UsbReceiver {
             synchronized (decodeLock) {
                 decodeLock.notifyAll();
             }
+        }
+    }
+
+    // ------------------------------------------------------------ Wi-Fi access
+
+    /**
+     * Wi-Fi mode (for when USB debugging is off). Connections that come from this tablet
+     * itself (adb forward) are trusted. Every other connection must prove it knows the PIN
+     * before anything else happens. The PIN is never sent: the tablet sends a random
+     * challenge and the PC answers with HMAC-SHA256(PIN, challenge).
+     */
+    public void setNetworkAccess(boolean enabled, String pin) {
+        networkEnabled = enabled;
+        networkPin = pin == null ? "" : pin;
+    }
+
+    private static byte[] authReply(int status) {
+        // Answer to the PC's proof: "AUTH" + status (0 = accepted, 1 = wrong PIN)
+        return new byte[]{'A', 'U', 'T', 'H', (byte) status};
+    }
+
+    private boolean authenticate(Socket socket) {
+        try {
+            String pin = networkPin;
+            if (!networkEnabled || pin.length() == 0) {
+                return false;                           // Wi-Fi is switched off: no answer at all
+            }
+
+            socket.setSoTimeout(AUTH_TIMEOUT_MS);
+            InputStream in = socket.getInputStream();    // unbuffered: nothing may be read ahead
+            OutputStream out = socket.getOutputStream();
+
+            if (System.currentTimeMillis() < lockedUntil) {
+                // Same size as a challenge, so the PC reads it the same way: "LOCK" + 16 zero bytes.
+                byte[] locked = new byte[20];
+                locked[0] = 'L';
+                locked[1] = 'O';
+                locked[2] = 'C';
+                locked[3] = 'K';
+                out.write(locked);
+                out.flush();
+                return false;
+            }
+
+            byte[] challenge = new byte[20];
+            challenge[0] = 'A';
+            challenge[1] = 'U';
+            challenge[2] = 'T';
+            challenge[3] = 'H';
+            byte[] nonce = new byte[16];
+            random.nextBytes(nonce);
+            System.arraycopy(nonce, 0, challenge, 4, 16);
+            out.write(challenge);
+            out.flush();
+
+            byte[] header = new byte[HEADER_SIZE];
+            if (!readFully(in, header, 0, HEADER_SIZE)) {
+                return false;
+            }
+            int size = ((header[0] & 0xff) << 24) | ((header[1] & 0xff) << 16)
+                    | ((header[2] & 0xff) << 8) | (header[3] & 0xff);
+            if ((header[4] & 0xff) != PKT_AUTH || size != 32) {
+                return false;
+            }
+            byte[] proof = new byte[32];
+            if (!readFully(in, proof, 0, 32)) {
+                return false;
+            }
+
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(pin.getBytes("UTF-8"), "HmacSHA256"));
+            boolean ok = MessageDigest.isEqual(mac.doFinal(nonce), proof);
+
+            out.write(authReply(ok ? 0 : 1));
+            out.flush();
+
+            if (ok) {
+                pinFailures = 0;
+                socket.setSoTimeout(RX_TIMEOUT_MS);
+                return true;
+            }
+            pinFailures++;
+            if (pinFailures >= MAX_PIN_FAILURES) {
+                pinFailures = 0;
+                lockedUntil = System.currentTimeMillis() + LOCKOUT_MS;
+            }
+            return false;
+
+        } catch (IOException exception) {
+            return false;
+        } catch (GeneralSecurityException exception) {
+            return false;
         }
     }
 

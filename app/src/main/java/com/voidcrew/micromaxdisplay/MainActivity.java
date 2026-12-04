@@ -8,6 +8,7 @@ import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.graphics.Point;
+import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -23,12 +24,18 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.util.Collections;
+
 public final class MainActivity extends Activity implements UsbReceiver.Listener {
 
     private final Handler mainHandler = new Handler();
     private final Object frameLock = new Object();
 
     private AppSettings settings;
+    private WifiManager.WifiLock wifiLock;
     private SharedPreferences uiPrefs;
 
     private FrameLayout root;
@@ -397,6 +404,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         getWindowManager().getDefaultDisplay().getRealMetrics(real);
         receiver.setDisplaySize(Math.max(real.widthPixels, real.heightPixels),
                 Math.min(real.widthPixels, real.heightPixels));
+        applyNetwork();
         receiver.start();
 
         showIdle();
@@ -651,6 +659,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         if (renderer != null) {
             renderer.setScaleMode(settings.scaleMode);
         }
+        applyNetwork();
         applyNightFilter();
         applyKeepAwake();
         if (idleView != null) {
@@ -1098,7 +1107,7 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
 
     @Override
     public void onStatus(final String status) {
-        updateStatus(status);
+        updateStatus(withNetworkInfo(status));
     }
 
     @Override
@@ -1204,6 +1213,14 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
     protected void onDestroy() {
         destroyed = true;
 
+        try {
+            if (wifiLock != null && wifiLock.isHeld()) {
+                wifiLock.release();
+            }
+        } catch (RuntimeException ignored) {
+        }
+        wifiLock = null;
+
         if (overlayActive) {
             overlayActive = false;
             try {
@@ -1240,6 +1257,67 @@ public final class MainActivity extends Activity implements UsbReceiver.Listener
         }
 
         super.onDestroy();
+    }
+
+    // ------------------------------------------------------------ Wi-Fi mode
+
+    /** Tells the receiver whether Wi-Fi connections are allowed and keeps the Wi-Fi radio awake. */
+    private void applyNetwork() {
+        boolean on = settings.wifiEnabled;
+        if (on) {
+            settings.ensurePin();
+        }
+        UsbReceiver r = receiver;
+        if (r != null) {
+            r.setNetworkAccess(on, settings.wifiPin);
+        }
+        try {
+            if (on && wifiLock == null) {
+                WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+                if (wm != null) {
+                    // Without this the Wi-Fi chip naps between packets and adds jumps of latency.
+                    wifiLock = wm.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "P280Display");
+                    wifiLock.setReferenceCounted(false);
+                    wifiLock.acquire();
+                }
+            } else if (!on && wifiLock != null) {
+                if (wifiLock.isHeld()) {
+                    wifiLock.release();
+                }
+                wifiLock = null;
+            }
+        } catch (RuntimeException ignored) {
+        }
+        if (connState == UsbReceiver.STATE_WAITING) {
+            updateStatus(withNetworkInfo("Waiting for Windows..."));
+        }
+    }
+
+    /** "Waiting for Windows...  Wi-Fi 192.168.1.23  PIN 482913" when Wi-Fi mode is on. */
+    private String withNetworkInfo(String status) {
+        if (settings == null || !settings.wifiEnabled || status == null
+                || !status.startsWith("Waiting")) {
+            return status;
+        }
+        StringBuilder addresses = new StringBuilder();
+        try {
+            for (NetworkInterface face : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!face.isUp() || face.isLoopback()) {
+                    continue;
+                }
+                for (InetAddress address : Collections.list(face.getInetAddresses())) {
+                    if (address instanceof Inet4Address && !address.isLoopbackAddress()) {
+                        if (addresses.length() > 0) {
+                            addresses.append(", ");
+                        }
+                        addresses.append(address.getHostAddress());
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        String where = addresses.length() > 0 ? addresses.toString() : "not on a network";
+        return status + "   Wi-Fi " + where + "   PIN " + settings.wifiPin;
     }
 
     private void updateStatus(final String status) {
