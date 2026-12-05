@@ -25,6 +25,11 @@ import threading
 import time
 from collections import deque
 
+try:
+    from version import __version__
+except ImportError:                 # running a loose copy of this file
+    __version__ = "dev"
+
 APP_NAME = "P280 Display"
 
 # Running from source, or from the PyInstaller build (tray exe + sender.exe side by side).
@@ -250,7 +255,7 @@ class SenderProcess:
     def _read_output(self, proc):
         try:
             with open(LOG, "a", encoding="utf-8") as log:
-                log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} sender started ===\n")
+                log.write(f"\n=== {time.strftime('%Y-%m-%d %H:%M:%S')} sender started (tray {__version__}) ===\n")
                 for raw in proc.stdout:
                     line = raw.rstrip()
                     if not line:
@@ -739,6 +744,7 @@ class TrayApp:
             Item("Open settings file", lambda icon, item: self._open_settings()),
             Item("Open log", lambda icon, item: self._open_log()),
             Menu.SEPARATOR,
+            Item(f"{APP_NAME} {__version__}", None, enabled=False),
             Item("Quit", lambda icon, item: self._quit()),
         )
 

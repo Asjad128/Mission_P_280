@@ -12,16 +12,18 @@ android {
         minSdk 17
         targetSdk 28
 
-        // CI sets these from the git tag
-        versionCode = (project.findProperty('versionCode') ?: '1').toString().toInteger()
-        versionName = (project.findProperty('versionName') ?: '1.0').toString()
+        // CI overrides both values using Git tags when supplied.
+        // Example: -PversionCode=12 -PversionName=2.0.0-rc1
+        versionCode = (project.findProperty('versionCode') ?: '2').toString().toInteger()
+        versionName = (project.findProperty('versionName') ?: '2.0.0').toString()
     }
 
     // Release signing comes from environment variables (GitHub secrets).
-    // Without them, assembleRelease still works but produces an unsigned APK.
+    // Without them, assembleRelease produces an unsigned APK.
     signingConfigs {
         release {
             def storePath = System.getenv('KEYSTORE_FILE')
+
             if (storePath) {
                 storeFile file(storePath)
                 storePassword System.getenv('KEYSTORE_PASSWORD')
@@ -34,13 +36,14 @@ android {
     buildTypes {
         release {
             minifyEnabled false
+
             if (System.getenv('KEYSTORE_FILE')) {
                 signingConfig signingConfigs.release
             }
         }
     }
 
-    // Java 8 compatibility
+    // Java 8 compatibility.
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8

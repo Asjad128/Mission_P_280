@@ -1,0 +1,47 @@
+# Wire protocol, version 2 (`PROTOCOL_VERSION = 2`)
+
+This is what v2.x of the PC program and the tablet app say to each other. It is written down
+so that v3 can keep reading old behaviour, and so a change to it is a deliberate decision.
+All numbers are big-endian.
+
+## Transport
+One TCP connection on port **27183**. The **PC connects to the tablet**; the tablet app listens.
+- USB: `adb forward tcp:27183 tcp:27183`, the PC connects to `127.0.0.1` (arrives on the tablet from loopback).
+- Wi-Fi: the PC connects to `<tablet address>:27183`.
+
+## Wi-Fi handshake (only for connections that do not come from the tablet itself)
+1. Tablet sends 20 bytes: `"AUTH"` + 16 random bytes (the challenge), or `"LOCK"` + 16 zero bytes
+   when it refuses for a minute after 5 wrong PINs, or nothing and closes when Wi-Fi is off in the app.
+2. PC sends one video-direction packet of type `6` (AUTH) with a 32-byte payload:
+   `HMAC-SHA256(key = PIN as UTF-8, message = the 16 random bytes)`. The PIN is never sent.
+3. Tablet sends 5 bytes: `"AUTH"` + status (`0` accepted, `1` wrong PIN), and closes on failure.
+4. On success the normal protocol below starts. Connections from loopback skip all of this.
+
+## Tablet -> PC: 16-byte packets (touch channel)
+`"TCH1"` (4) | action u8 | pointer_id u8 | reserved u16 | x f32 | y f32
+
+| action | name | meaning |
+|---|---|---|
+| 0 | HELLO | x, y = the tablet's screen size in pixels (0 from apps older than v2) |
+| 1, 2, 3 | DOWN, MOVE, UP | touch point, x and y normalised 0..1 over the video frame |
+| 4 | CANCEL | lift every finger |
+| 5 | KEYFRAME | ask for a new keyframe |
+| 6 | PING | keep-alive, about once a second (the PC drops the link after 8 s of silence) |
+| 7 | PONG | answer to the PC's PING, x = sequence number |
+| 8 | STATS | x = decoder delay in ms, y = decoded frames per second, pointer_id = frames dropped in the last interval (max 255) |
+
+## PC -> tablet: video-direction packets
+Header (8 bytes): length u32 | type u8 | flags u8 | reserved u16, then `length` bytes of payload.
+
+| type | name | payload |
+|---|---|---|
+| 1 | CONFIG | width u16, height u16, sps_len u16, pps_len u16, then SPS and PPS (Annex-B with start codes). A new CONFIG makes the tablet restart its decoder |
+| 2 | H264 | one access unit (Annex-B). flags bit 0 = keyframe |
+| 3 | JPEG | one JPEG image |
+| 4 | PING | sequence number u32, answered with PONG |
+| 5 | CONTROL | code u8, value u8. code 1 = touch input enabled (1) or view only (0) |
+| 6 | AUTH | see the Wi-Fi handshake |
+
+## Rules for changing it
+- Adding a packet type or an action that old programs ignore: MINOR release, same `PROTOCOL_VERSION`.
+- Changing the meaning or size of anything above: MAJOR release and `PROTOCOL_VERSION` + 1.

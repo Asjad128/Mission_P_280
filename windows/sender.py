@@ -26,6 +26,11 @@ import cv2
 import dxcam
 import numpy as np
 
+try:
+    from version import __version__, PROTOCOL_VERSION
+except ImportError:                 # running a loose copy of this file
+    __version__, PROTOCOL_VERSION = "dev", 2
+
 
 # --------------------------------------------------
 # DPI AWARENESS (must happen before any monitor / metric query)
@@ -57,7 +62,7 @@ enable_dpi_awareness()
 # CONFIGURATION
 # --------------------------------------------------
 
-ADB = r"f:\platform-tools\adb.exe"                             # full path to adb.exe, or "adb" = look next to this program, then on PATH
+ADB = "adb"                             # full path to adb.exe, or "adb" = look next to this program, then on PATH
 ADB_SERIAL = ""                         # empty = the first USB tablet adb finds; or the serial from `adb devices`
 ADB_POLL_SECONDS = 1.5                  # how often to look for the tablet while waiting
 ADB_RECONNECT_AFTER = 3.0               # tablet "offline" this long -> ask adb to reconnect it
@@ -3209,6 +3214,7 @@ def resolve_output_selection():
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Send the P280 virtual monitor to the tablet over USB.")
+    parser.add_argument("--version", action="store_true", help="print the version and exit")
     parser.add_argument("--list", action="store_true",
                         help="print the DXGI outputs DXcam can see and exit")
     parser.add_argument("--device", type=int, help="DXGI adapter index")
@@ -3350,9 +3356,15 @@ def main():
 
     args = parse_args()
 
+    if args.version:
+        print(f"P280 Display sender {__version__} (protocol {PROTOCOL_VERSION})")
+        return
+
     if args.list_screens_json:              # before anything else prints: stdout must be pure JSON
         print(json.dumps(list_screens()))
         return
+
+    print(f"P280 Display sender {__version__} (protocol {PROTOCOL_VERSION})")
 
     config_path = args.config or (default_config_path()
                                   if os.path.isfile(default_config_path()) else None)
