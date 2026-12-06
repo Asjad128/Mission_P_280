@@ -1,0 +1,132 @@
+name: Release
+
+# Push a tag to build the APK and the Windows package and publish both:
+#   v2.0.0-rc1   -> published as a PRE-release (a release candidate to test)
+#   v2.0.0       -> published as a normal release
+# The tag has to match the VERSION file and windows/version.py, so a release cannot be mislabelled.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag must match the VERSION file
+        if: github.ref_type == 'tag'
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          base="${tag%%-*}"
+          file="$(tr -d '[:space:]' < VERSION)"
+          py="$(grep -oP '__version__ = "\K[^"]+' windows/version.py)"
+          echo "tag=$base  VERSION=$file  version.py=$py"
+          if [ "$base" != "$file" ] || [ "$base" != "$py" ]; then
+            echo "::error::Tag, VERSION and windows/version.py must all say $base"
+            exit 1
+          fi
+
+  apk:
+    needs: verify
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "7.5"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
+      - name: Decode signing key (if provided)
+        if: ${{ env.KEYSTORE_B64 != '' }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+      - name: Build APK
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          [ "${GITHUB_REF_TYPE}" = "tag" ] || VERSION="$(tr -d '[:space:]' < VERSION)-dev"
+          mkdir -p out
+          if [ -n "$KEYSTORE_B64" ]; then
+            # signed with YOUR key: later versions install over this one
+            gradle assembleRelease -PversionCode=${{ github.run_number }} -PversionName="$VERSION"
+            cp "$(find app/build/outputs/apk/release -name '*.apk' | head -n1)" "out/P280Display-${VERSION}.apk"
+          else
+            # no signing key in the repository secrets: an unsigned release APK cannot be installed,
+            # so build the debug APK. Its signature differs on every build, so uninstall the old app first.
+            echo "::warning::No KEYSTORE_B64 secret: building a debug-signed APK"
+            gradle assembleDebug -PversionCode=${{ github.run_number }} -PversionName="$VERSION"
+            cp app/build/outputs/apk/debug/app-debug.apk "out/P280Display-${VERSION}-debug.apk"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: out/*.apk
+
+  windows:
+    needs: verify
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: windows
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: windows/requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Build executables
+        run: pyinstaller P280Display.spec --noconfirm
+      - name: Bundle adb
+        run: |
+          Invoke-WebRequest https://dl.google.com/android/repository/platform-tools-latest-windows.zip -OutFile pt.zip
+          Expand-Archive pt.zip -DestinationPath dist/P280Display
+      - name: Smoke test (imports only)
+        continue-on-error: true
+        run: dist/P280Display/sender.exe --version
+      - name: Zip
+        run: |
+          $v = (Get-Content ../VERSION).Trim()
+          if ($env:GITHUB_REF_TYPE -eq 'tag') { $v = $env:GITHUB_REF_NAME.TrimStart('v') }
+          Compress-Archive -Path dist/P280Display -DestinationPath "P280Display-windows-$v.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: windows/P280Display-windows-*.zip
+
+  release:
+    # publish whatever was built: a failed Windows build still shows as a red job in the run
+    if: ${{ always() && github.ref_type == 'tag' && needs.apk.result == 'success' }}
+    needs: [apk, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.apk
+            dist/*.zip
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}

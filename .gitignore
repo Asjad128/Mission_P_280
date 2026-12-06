@@ -1,19 +1,59 @@
+# ============================================================
+# Android / Gradle
+# ============================================================
 .gradle/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+# Keep the Gradle wrapper (gradlew, gradlew.bat, gradle/wrapper/*) in git.
 
-.gradle/*
+# ============================================================
+# Signing keys and secrets: NEVER commit these
+# ============================================================
+*.jks
+*.keystore
+keystore.properties
+release.b64
+*.pem
 
-.windows/build/
+# ============================================================
+# Python / PyInstaller (windows/)
+# ============================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+windows/dist/
+windows/build/
+*.egg-info/
+# Keep windows/P280Display.spec and windows/requirements.txt in git.
 
-.windows/build/*
+# ============================================================
+# Created when the program runs or the release is built
+# ============================================================
+# Settings file: holds the Wi-Fi address and PIN
+sender_config.json
+sender.log
+sender.log.old
+# adb downloaded by the release workflow
+windows/platform-tools/
+pt.zip
+P280Display-windows*.zip
 
-.windows/dist/
-
-.windows/dist/*
-
-driver/*
-
-driver
-
-.driver/
-
-.driver/
+# ============================================================
+# IDE / OS
+# ============================================================
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

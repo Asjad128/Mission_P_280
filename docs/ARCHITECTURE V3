@@ -1,0 +1,47 @@
+# Target architecture (v3)
+
+Status: **plan, nothing built yet.** v2 stays on `main` until v3 is tested.
+
+```
+[Windows]                                       [Android tablet]
+Installer EXE                                   APK
+ +- IDD driver (virtual display)                 +- Link manager (AOA / tether / Wi-Fi)
+ +- Service: capture -> HW encode -> transport   +- Decoder (MediaCodec) -> SurfaceView
+ |     link manager: AOA / tether / Wi-Fi        +- Touch / pen -> control channel
+ +- Control channel (TLS) <--------------------> 
+ +- Tray UI (status, settings, pairing)
+```
+
+## What v2 already gives v3
+| v3 part | In v2 today | Work left |
+|---|---|---|
+| Decoder -> SurfaceView | `VideoDecoder`, `FrameRenderer` | none to start with |
+| Touch -> control channel | touch packets, Windows touch injection | add pen (pressure, hover) |
+| Service: capture -> encode -> transport | `sender.py` (DXcam, PyAV, adaptive quality) | split from the tray; later a native service |
+| Tray UI | `tray.py` | talk to the service instead of starting a process |
+| Link manager | USB through adb, Wi-Fi with a PIN | one `Link` interface; add AOA and tethering |
+| Control channel (TLS) | PIN challenge-response (no encryption) | TLS with pairing |
+| IDD driver | none (needs a separate virtual display driver) | the big new piece |
+| Installer EXE | zip with two exes | real installer, driver install, service registration |
+
+## Risks to settle early
+1. **IDD driver.** An indirect display driver (IddCx) must be signed to install on other people's
+   PCs: test-signing is fine for development only; distribution needs a signing path (Microsoft
+   attestation signing requires an EV certificate and a Partner Center account). This decides whether v3 can be
+   "install and go" for others, so check it first.
+2. **AOA (wired without debugging).** Needs the tablet to support accessory mode, a generic USB driver
+   on the PC, and a prompt on the tablet. Test support with a tiny probe before building on it.
+3. **USB tethering** is missing on some tablets (yours has none); it can only be an optional link.
+4. **TLS pairing.** Decide the trust model first: pair once with a code, then pin each side's certificate.
+5. **Rewrite or evolve.** A native service (C++/Rust) is faster to run but a large rewrite; the Python
+   service can ship v3 first if the numbers are good enough. Decide by measuring on the target tablet.
+
+## Suggested order
+1. **Link interface** in the v2 code (USB-adb and Wi-Fi behind one class): no behaviour change, small, testable.
+2. **AOA probe** on your tablet: go / no-go for the wired no-debugging mode.
+3. **TLS control channel + pairing**, replacing the PIN handshake.
+4. **Service split**: tray <-> service over a local channel; service as a Windows service.
+5. **IDD driver** (after the signing question is answered).
+6. **Installer** that ties it together.
+
+Each step gets its own branch and release candidate, and v2 remains available at its tag.
