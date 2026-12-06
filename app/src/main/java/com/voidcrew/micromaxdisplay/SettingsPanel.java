@@ -2,8 +2,10 @@ package com.voidcrew.micromaxdisplay;
 
 import android.app.TimePickerDialog;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -196,40 +198,30 @@ public final class SettingsPanel extends FrameLayout {
         hint("Opens the app when the tablet detects a USB cable (power "
                 + "connected). The app must have been opened once.");
 
-
-        
-        // ---------------------------------------------------------- Wi-Fi connection
+        // ---------------------------------------------------------------- Wi-Fi
         section("Wi-Fi connection");
-
-        s.ensurePin();
-
         toggle("Allow connections over Wi-Fi", new BoolBinding() {
-            boolean get() {
-                return s.wifiEnabled;
-            }
-
+            boolean get() { return s.wifiEnabled; }
             void set(boolean v) {
                 s.wifiEnabled = v;
+                if (v) {
+                    s.ensurePin();
+                }
             }
         });
-
-        hint("Allows your PC to connect directly over the local Wi-Fi "
-                + "network without USB debugging or ADB.");
-
-        final TextView wifiPinView = text("", 14, true);
-        wifiPinView.setTextColor(0xFF8AB4FF);
-        add(wifiPinView, 8);
-
-        refreshers.add(new Runnable() {
+        hint("For when USB debugging is off. The tablet and the PC must be on the same "
+                + "network. The tablet's address and PIN are shown on the waiting screen; "
+                + "enter both in the PC program. Leave this off if you use USB.");
+        Button newPin = new Button(ctx);
+        newPin.setText("Make a new PIN");
+        newPin.setOnClickListener(new OnClickListener() {
             @Override
-            public void run() {
-                wifiPinView.setVisibility(
-                        s.wifiEnabled ? VISIBLE : GONE);
-
-                wifiPinView.setText("Connection PIN: " + s.wifiPin);
+            public void onClick(View v) {
+                s.newPin();
+                changed();
             }
         });
-
+        add(newPin, 8);
 
         // --------------------------------------------------------------- About
         section("About");
@@ -243,6 +235,17 @@ public final class SettingsPanel extends FrameLayout {
                 + UsbReceiver.PORT, 13, false);
         about.setTextColor(0x99FFFFFF);
         add(about, 4);
+
+        // What this tablet can do: the v3 plan depends on the Android version (TLS) and on
+        // USB accessory support (the wired link that needs no USB debugging).
+        boolean accessory = ctx.getPackageManager()
+                .hasSystemFeature(PackageManager.FEATURE_USB_ACCESSORY);
+        TextView device = text((Build.MANUFACTURER + " " + Build.MODEL).trim()
+                + "   \u2022   Android " + Build.VERSION.RELEASE
+                + " (API " + Build.VERSION.SDK_INT + ")"
+                + "   \u2022   USB accessory: " + (accessory ? "yes" : "no"), 13, false);
+        device.setTextColor(0x99FFFFFF);
+        add(device, 4);
 
         Button done = new Button(ctx);
         done.setText("Done");
